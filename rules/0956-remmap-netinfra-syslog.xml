@@ -1,4 +1,3 @@
-<!-- RemMap Wazuh Detection Rules: Network Infrastructure & Routing Syslog (IDs 100660-100679) -->
 <group name="remmap,network,routing,syslog,">
   <rule id="100660" level="2">
     <regex type="pcre2">%(?:BGP|OSPF|SYS|PARSER|SEC_LOGIN|SEC|SNMP|AAA|TCP|SSH)-[0-7]-[A-Z0-9_]+:</regex>
@@ -53,9 +52,7 @@
 
   <rule id="100667" level="9">
     <if_sid>100660,100661,100662</if_sid>
-    <regex type="pcre2">(?i)(?:%OSPF-5-ADJCHG:[^\n]*\bto\s+(?:DOWN|INIT)\b|RPD_OSPF_NBRDOWN:|ospfd\[[0-9]+\]:[^\n]*neighbor[^\n]*\bdown\b)</regex>
-    <regex type="pcre2" negate="yes">FULL\s+to\s+DOWN|RPD_OSPF_NBRDOWN</regex>
-    <description>RemMap Network: OSPF neighbor adjacency dropped to DOWN or INIT.</description>
+    <regex type="pcre2">(?i)(?=.*(?:(?:%OSPF-5-ADJCHG:[^\n]*\bto\s+(?:DOWN|INIT)\b|RPD_OSPF_NBRDOWN:|ospfd\[[0-9]+\]:[^\n]*neighbor[^\n]*\bdown\b)))(?!.*(?:FULL\s+to\s+DOWN|RPD_OSPF_NBRDOWN))</regex><description>RemMap Network: OSPF neighbor adjacency dropped to DOWN or INIT.</description>
     <mitre>
       <id>T1557</id>
     </mitre>

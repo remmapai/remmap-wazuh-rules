@@ -1,10 +1,7 @@
-<!-- RemMap Wazuh Detection Rules: Container & Kubernetes Security (IDs 100540-100559) -->
 <group name="remmap,container,kubernetes,">
   <rule id="100540" level="12">
     <if_group>syslog|docker|kubernetes|audit</if_group>
-    <regex type="pcre2">(?i)(?:--privileged\b|"privileged"\s*:\s*true|privileged:\s*true)</regex>
-    <regex type="pcre2" negate="yes">"apiVersion"\s*:\s*"audit\.k8s\.io/</regex>
-    <description>RemMap: Privileged container started with full host kernel access.</description>
+    <regex type="pcre2">(?i)(?=.*(?:(?:--privileged\b|"privileged"\s*:\s*true|privileged:\s*true)))(?!.*(?:"apiVersion"\s*:\s*"audit\.k8s\.io/))</regex><description>RemMap: Privileged container started with full host kernel access.</description>
     <mitre>
       <id>T1611</id>
     </mitre>
@@ -48,9 +45,7 @@
 
   <rule id="100545" level="11">
     <if_group>syslog|kubernetes|audit</if_group>
-    <regex type="pcre2">(?i)ClusterRoleBinding[^\n]*cluster-admin</regex>
-    <regex type="pcre2" negate="yes">"apiVersion"\s*:\s*"audit\.k8s\.io/</regex>
-    <description>RemMap: Kubernetes ClusterRoleBinding referencing cluster-admin created or modified.</description>
+    <regex type="pcre2">(?i)(?=.*(?:ClusterRoleBinding[^\n]*cluster-admin))(?!.*(?:"apiVersion"\s*:\s*"audit\.k8s\.io/))</regex><description>RemMap: Kubernetes ClusterRoleBinding referencing cluster-admin created or modified.</description>
     <mitre>
       <id>T1098</id>
     </mitre>

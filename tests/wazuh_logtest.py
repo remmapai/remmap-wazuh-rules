@@ -61,6 +61,12 @@ def main() -> int:
         print(started_svc.stderr)
         time.sleep(8)
 
+        listing = run(["docker", "exec", NAME, "ls", "-l", "/var/ossec/etc/rules", "/var/ossec/etc/decoders"])
+        print(listing.stdout)
+        print(listing.stderr)
+        conf = run(["docker", "exec", NAME, "grep", "-n", "rule", "/var/ossec/etc/ossec.conf"])
+        print(conf.stdout)
+
         check = run(["docker", "exec", NAME, "/var/ossec/bin/wazuh-analysisd", "-t"])
         print("analysisd -t exit", check.returncode)
         print(check.stdout)
@@ -81,7 +87,7 @@ def main() -> int:
             if missing:
                 failures += 1
                 print(f"FAIL positive {case['name']} missing {missing}")
-                print(out[-2500:])
+                print(out)
             else:
                 print(f"OK positive {case['name']}")
         for case in fixtures["negative"]:
@@ -94,7 +100,7 @@ def main() -> int:
             if bad:
                 failures += 1
                 print(f"FAIL negative {case['name']} fired {bad}")
-                print(out[-2000:])
+                print(out)
             else:
                 print(f"OK negative {case['name']}")
         print(f"failures={failures}")
