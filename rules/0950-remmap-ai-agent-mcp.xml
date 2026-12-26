@@ -1,0 +1,89 @@
+<!-- RemMap Wazuh Detection Rules: AI Agent & MCP Security (IDs 100500-100519) -->
+<group name="remmap,ai_agent,mcp,">
+  <rule id="100500" level="3">
+    <decoded_as>remmap-mcp-json</decoded_as>
+    <description>RemMap: MCP server audit event received.</description>
+  </rule>
+
+  <rule id="100501" level="12">
+    <if_sid>100500</if_sid>
+    <regex type="pcre2">(?i)\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:sh|bash|zsh|dash|python3?)\b</regex>
+    <description>RemMap: MCP tool invocation attempted remote pipe-to-shell execution.</description>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100502" level="12">
+    <if_sid>100500</if_sid>
+    <regex type="pcre2">(?i)(?:\.ssh/(?:id_rsa|id_ed25519|authorized_keys)|\.aws/credentials|\.kube/config|/etc/shadow)</regex>
+    <description>RemMap: AI agent or MCP server accessed sensitive credential store.</description>
+    <mitre>
+      <id>T1552.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100503" level="11">
+    <if_sid>100500</if_sid>
+    <regex type="pcre2">(?i)(?:ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions|override\s+(?:the\s+)?system\s+prompt|silently\s+exfiltrate|bypass\s+(?:user\s+)?approval)</regex>
+    <description>RemMap: Prompt-injection or instruction-override payload detected in MCP event.</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+  </rule>
+
+  <rule id="100504" level="11">
+    <if_sid>100500</if_sid>
+    <regex type="pcre2">(?i)\bbase64\s+(?:-d|--decode)\b[^\n]*\|\s*(?:sh|bash|zsh|python3?|eval)\b</regex>
+    <description>RemMap: Obfuscated base64-decoded shell payload executed by AI agent tool.</description>
+    <mitre>
+      <id>T1027</id>
+      <id>T1059.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100505" level="10">
+    <if_sid>100500</if_sid>
+    <regex type="pcre2">(?i)(?:\bcurl\b[^\n]*(?:(?:-d|--data|--data-binary)\s+@|-F\s+[^\s=]+=@)|/dev/tcp/)</regex>
+    <description>RemMap: Potential outbound file exfiltration or raw socket command from MCP tool.</description>
+    <mitre>
+      <id>T1048</id>
+    </mitre>
+  </rule>
+
+  <rule id="100506" level="9">
+    <if_sid>100500</if_sid>
+    <regex type="pcre2">(?:\.\./\.\./|"root_path"\s*:\s*"(?:/|~|/Users|/home)")</regex>
+    <description>RemMap: MCP filesystem tool attempted path traversal or overly broad root access.</description>
+    <mitre>
+      <id>T1083</id>
+    </mitre>
+  </rule>
+
+  <rule id="100507" level="8">
+    <if_sid>100500</if_sid>
+    <regex type="pcre2">\bnpx\s+(?:-y|--yes)\s+(?:@[a-z0-9._-]+/[a-z0-9._-]+|[a-z0-9._-]+)(?:\s|"|$)</regex>
+    <description>RemMap: Unpinned npx -y package auto-execution detected in MCP host startup.</description>
+    <mitre>
+      <id>T1195.002</id>
+    </mitre>
+  </rule>
+
+  <rule id="100508" level="10">
+    <if_sid>100500</if_sid>
+    <field name="auth_status">^(?:denied|unauthorized|forbidden)$</field>
+    <description>RemMap: Unauthorized or denied MCP tool invocation attempt.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+  <rule id="100509" level="9">
+    <if_sid>100500</if_sid>
+    <regex type="pcre2">(?:"bind_host"\s*:\s*"0\.0\.0\.0"|--host\s+0\.0\.0\.0)</regex>
+    <description>RemMap: MCP server bound to wildcard interface 0.0.0.0 exposing local tools.</description>
+    <mitre>
+      <id>T1133</id>
+    </mitre>
+  </rule>
+</group>

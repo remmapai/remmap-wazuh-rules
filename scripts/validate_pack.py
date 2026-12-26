@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Validate RemMap Wazuh rules, decoders, and MISP Galaxy 2.0 packs."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RULES_DIR = ROOT / "rules"
+DECODERS_DIR = ROOT / "decoders"
+MISP_DIR = ROOT / "misp"
+
+MITRE_RE = re.compile(r"^T\d{4}(?:\.\d{3})?$")
+UUID_V4_RE = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+    re.IGNORECASE,
+)
+
+
+def validate_rules() -> dict[int, dict]:
+    errors: list[str] = []
+    seen_ids: dict[int, dict] = {}
+
+    rule_files = sorted(RULES_DIR.glob("*.xml"))
+    if not rule_files:
+        raise SystemExit("ERROR: No rule XML files found in rules/")
+
+    for path in rule_files:
+        try:
+            tree = ET.parse(path)
+        except ET.ParseError as exc:
+            errors.append(f"{path.name}: XML parse error: {exc}")
+            continue
+
+        root = tree.getroot()
+        if root.tag != "group" or not root.attrib.get("name"):
+            errors.append(f"{path.name}: root element must be <group name='...'>")
+
+        for rule_el in root.findall("rule"):
+            raw_id = rule_el.attrib.get("id", "")
+            raw_level = rule_el.attrib.get("level", "")
+
+            if not raw_id.isdigit():
+                errors.append(f"{path.name}: non-integer rule id {raw_id!r}")
+                continue
+            rule_id = int(raw_id)
+
+            if not (100000 <= rule_id <= 120000):
+                errors.append(
+                    f"{path.name}: rule {rule_id} outside Wazuh custom range 100000-120000"
+                )
+            if rule_id in seen_ids:
+                errors.append(f"{path.name}: duplicate rule id {rule_id}")
+
+            if not raw_level.isdigit() or not (0 <= int(raw_level) <= 15):
+                errors.append(
+                    f"{path.name}: rule {rule_id} has invalid level {raw_level!r} (expected 0-15)"
+                )
+
+            desc = rule_el.find("description")
+            if desc is None or not (desc.text and desc.text.strip()):
+                errors.append(f"{path.name}: rule {rule_id} missing <description>")
+
+            regexes = []
+            for rx in rule_el.findall("regex"):
+                pattern = rx.text or ""
+                try:
+                    compiled = re.compile(pattern)
+                    regexes.append(compiled)
+                except re.error as exc:
+                    errors.append(f"{path.name}: rule {rule_id} invalid regex: {exc}")
+
+            fields = []
+            for fld in rule_el.findall("field"):
+                pattern = fld.text or ""
+                try:
+                    fields.append((fld.attrib.get("name", ""), re.compile(pattern)))
+                except re.error as exc:
+                    errors.append(f"{path.name}: rule {rule_id} invalid field regex: {exc}")
+
+            mitre_ids = []
+            mitre_el = rule_el.find("mitre")
+            if mitre_el is not None:
+                for mid in mitre_el.findall("id"):
+                    val = (mid.text or "").strip()
+                    if not MITRE_RE.match(val):
+                        errors.append(
+                            f"{path.name}: rule {rule_id} invalid MITRE ATT&CK ID {val!r}"
+                        )
+                    mitre_ids.append(val)
+
+            seen_ids[rule_id] = {
+                "file": path.name,
+                "level": int(raw_level) if raw_level.isdigit() else -1,
+                "description": desc.text.strip() if desc is not None and desc.text else "",
+                "regexes": regexes,
+                "fields": fields,
+                "mitre": mitre_ids,
+            }
+
+    if errors:
+        raise SystemExit("Rule validation failed:\n" + "\n".join(errors))
+    return seen_ids
+
+
+def validate_decoders() -> list[str]:
+    errors: list[str] = []
+    decoder_names: list[str] = []
+
+    decoder_files = sorted(DECODERS_DIR.glob("*.xml"))
+    if not decoder_files:
+        raise SystemExit("ERROR: No decoder XML files found in decoders/")
+
+    for path in decoder_files:
+        try:
+            tree = ET.parse(path)
+        except ET.ParseError as exc:
+            errors.append(f"{path.name}: XML parse error: {exc}")
+            continue
+
+        root = tree.getroot()
+        if root.tag != "decoder" or not root.attrib.get("name"):
+            errors.append(f"{path.name}: root element must be <decoder name='...'>")
+            continue
+
+        decoder_names.append(root.attrib["name"])
+        for rx in root.findall("regex"):
+            try:
+                re.compile(rx.text or "")
+            except re.error as exc:
+                errors.append(f"{path.name}: invalid decoder regex: {exc}")
+
+    if errors:
+        raise SystemExit("Decoder validation failed:\n" + "\n".join(errors))
+    return decoder_names
+
+
+def validate_misp(rule_ids: set[int]) -> tuple[dict, dict]:
+    errors: list[str] = []
+    galaxy_path = MISP_DIR / "remmap-ai-security-galaxy.json"
+    cluster_path = MISP_DIR / "remmap-ai-security-cluster.json"
+
+    galaxy = json.loads(galaxy_path.read_text(encoding="utf-8"))
+    cluster = json.loads(cluster_path.read_text(encoding="utf-8"))
+
+    for key in ("description", "icon", "name", "namespace", "type", "uuid", "version"):
+        if key not in galaxy:
+            errors.append(f"Galaxy missing required key: {key}")
+
+    for key in ("authors", "category", "description", "name", "source", "type", "uuid", "values", "version"):
+        if key not in cluster:
+            errors.append(f"Cluster missing required key: {key}")
+
+    if galaxy.get("type") != cluster.get("type"):
+        errors.append("Galaxy and Cluster 'type' fields do not match")
+
+    seen_uuids: set[str] = set()
+    for label, uid in [("galaxy", galaxy.get("uuid", "")), ("cluster", cluster.get("uuid", ""))]:
+        if not UUID_V4_RE.match(uid):
+            errors.append(f"{label} has invalid UUIDv4: {uid!r}")
+        if uid in seen_uuids:
+            errors.append(f"Duplicate UUID: {uid}")
+        seen_uuids.add(uid)
+
+    for idx, entry in enumerate(cluster.get("values", [])):
+        uid = entry.get("uuid", "")
+        if not UUID_V4_RE.match(uid):
+            errors.append(f"cluster.values[{idx}] invalid UUIDv4: {uid!r}")
+        if uid in seen_uuids:
+            errors.append(f"Duplicate UUID in cluster.values[{idx}]: {uid}")
+        seen_uuids.add(uid)
+
+        if not entry.get("value") or not entry.get("description"):
+            errors.append(f"cluster.values[{idx}] missing value or description")
+
+        meta = entry.get("meta", {})
+        for mid in meta.get("mitre_attack", []):
+            if not MITRE_RE.match(mid):
+                errors.append(f"cluster.values[{idx}] invalid MITRE ID: {mid!r}")
+        for rid in meta.get("remmap_rule_ids", []):
+            if int(rid) not in rule_ids:
+                errors.append(f"cluster.values[{idx}] references unknown rule ID: {rid}")
+
+    if errors:
+        raise SystemExit("MISP validation failed:\n" + "\n".join(errors))
+    return galaxy, cluster
+
+
+def main() -> int:
+    rules = validate_rules()
+    decoders = validate_decoders()
+    _, cluster = validate_misp(set(rules.keys()))
+    print(
+        f"OK: {len(rules)} Wazuh rules, {len(decoders)} decoders, "
+        f"and {len(cluster['values'])} MISP cluster entries validated cleanly."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

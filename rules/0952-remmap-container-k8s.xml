@@ -1,0 +1,83 @@
+<!-- RemMap Wazuh Detection Rules: Container & Kubernetes Security (IDs 100540-100559) -->
+<group name="remmap,container,kubernetes,">
+  <rule id="100540" level="12">
+    <if_group>syslog|docker|kubernetes|audit</if_group>
+    <regex type="pcre2">(?i)(?:--privileged\b|"privileged"\s*:\s*true|privileged:\s*true)</regex>
+    <description>RemMap: Privileged container started with full host kernel access.</description>
+    <mitre>
+      <id>T1611</id>
+    </mitre>
+  </rule>
+
+  <rule id="100541" level="12">
+    <if_group>syslog|docker|kubernetes|audit</if_group>
+    <regex type="pcre2">(?:/var/run/docker\.sock|/run/containerd/containerd\.sock|/var/run/crio/crio\.sock)</regex>
+    <description>RemMap: Container runtime socket mounted into container workload.</description>
+    <mitre>
+      <id>T1611</id>
+    </mitre>
+  </rule>
+
+  <rule id="100542" level="12">
+    <if_group>syslog|docker|kubernetes|audit</if_group>
+    <regex type="pcre2">(?:\bnsenter\b[^\n]*--target\s+1|\bchroot\s+/host\b)</regex>
+    <description>RemMap: Container escape attempt via nsenter to PID 1 or host chroot.</description>
+    <mitre>
+      <id>T1611</id>
+    </mitre>
+  </rule>
+
+  <rule id="100543" level="11">
+    <if_group>syslog|kubernetes|audit</if_group>
+    <regex type="pcre2">/var/run/secrets/kubernetes\.io/serviceaccount/token</regex>
+    <description>RemMap: Kubernetes service account bearer token accessed inside workload.</description>
+    <mitre>
+      <id>T1528</id>
+    </mitre>
+  </rule>
+
+  <rule id="100544" level="10">
+    <if_group>syslog|kubernetes|audit</if_group>
+    <regex type="pcre2">(?i)(?:"subresource"\s*:\s*"exec"|\bkubectl\s+exec\b)[^\n]*(?:/bin/sh|/bin/bash|ash)</regex>
+    <description>RemMap: Interactive shell spawned inside running Kubernetes pod via exec.</description>
+    <mitre>
+      <id>T1609</id>
+    </mitre>
+  </rule>
+
+  <rule id="100545" level="11">
+    <if_group>syslog|kubernetes|audit</if_group>
+    <regex type="pcre2">(?i)ClusterRoleBinding[^\n]*cluster-admin</regex>
+    <description>RemMap: Kubernetes ClusterRoleBinding referencing cluster-admin created or modified.</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+  </rule>
+
+  <rule id="100546" level="10">
+    <if_group>syslog|docker|kubernetes|audit</if_group>
+    <regex type="pcre2">(?:--cap-add(?:=|\s+)|"add"\s*:\s*\[[^\]]*)(?:SYS_ADMIN|SYS_PTRACE|SYS_MODULE|ALL)</regex>
+    <description>RemMap: Container launched with high-risk Linux kernel capability.</description>
+    <mitre>
+      <id>T1611</id>
+    </mitre>
+  </rule>
+
+  <rule id="100547" level="9">
+    <if_group>syslog|docker|kubernetes|audit</if_group>
+    <regex type="pcre2">(?i)(?:"image"\s*:\s*"[^"\s]+:latest"|\bimage_pull\b[^\n]*:latest\b)</regex>
+    <description>RemMap: Container workload deployed with unpinned :latest image tag.</description>
+    <mitre>
+      <id>T1525</id>
+    </mitre>
+  </rule>
+
+  <rule id="100548" level="10">
+    <if_group>syslog|docker|kubernetes|audit</if_group>
+    <regex type="pcre2">(?:-v\s+/:/(?:host|mnt|rootfs)|"hostPath"\s*:\s*\{\s*"path"\s*:\s*"/"\s*\})</regex>
+    <description>RemMap: Host root filesystem (/) mounted into container volume.</description>
+    <mitre>
+      <id>T1611</id>
+    </mitre>
+  </rule>
+</group>

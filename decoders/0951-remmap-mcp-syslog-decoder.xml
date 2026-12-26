@@ -1,0 +1,6 @@
+<!-- RemMap Wazuh Decoder: Syslog-formatted MCP Audit Logs -->
+<decoder name="remmap-mcp-syslog">
+  <program_name>^remmap-mcp$</program_name>
+  <regex type="pcre2">server=(\S+)\s+tool=(\S+)\s+actor=(\S+)\s+auth=(\S+)\s+cmd=(.+)$</regex>
+  <order>mcp_server, tool_name, actor, auth_status, command</order>
+</decoder>

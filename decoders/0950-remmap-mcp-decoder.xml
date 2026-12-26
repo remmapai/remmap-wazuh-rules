@@ -1,0 +1,5 @@
+<!-- RemMap Wazuh Decoder: Structured JSON MCP & AI Agent Audit Logs -->
+<decoder name="remmap-mcp-json">
+  <prematch>^{"remmap_source":"mcp"</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

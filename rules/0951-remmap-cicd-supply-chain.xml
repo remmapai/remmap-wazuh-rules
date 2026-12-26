@@ -1,0 +1,84 @@
+<!-- RemMap Wazuh Detection Rules: CI/CD & Supply Chain Security (IDs 100520-100539) -->
+<group name="remmap,cicd,supply_chain,">
+  <rule id="100520" level="12">
+    <if_group>syslog|audit|github|gitlab</if_group>
+    <regex type="pcre2">(?i)\b(?:ci_runner|github-runner|gitlab-runner)\b[^\n]*\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:sh|bash)\b</regex>
+    <description>RemMap: CI/CD runner executed remote pipe-to-shell command.</description>
+    <mitre>
+      <id>T1059.004</id>
+      <id>T1195.002</id>
+    </mitre>
+  </rule>
+
+  <rule id="100521" level="12">
+    <if_group>syslog|audit|github|gitlab</if_group>
+    <regex type="pcre2">(?i)\b(?:echo|printf|curl|wget|env)\b[^\n]*(?:GITHUB_TOKEN|AWS_SECRET_ACCESS_KEY|NPM_TOKEN|PYPI_API_TOKEN)</regex>
+    <description>RemMap: Potential CI/CD secret exfiltration via shell command.</description>
+    <mitre>
+      <id>T1552.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100522" level="10">
+    <if_group>syslog|audit|github</if_group>
+    <regex type="pcre2">\buses\s*:\s*[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@(?:main|master|HEAD)\b</regex>
+    <description>RemMap: Unpinned third-party GitHub Action branch reference detected in CI audit log.</description>
+    <mitre>
+      <id>T1195.002</id>
+    </mitre>
+  </rule>
+
+  <rule id="100523" level="12">
+    <if_group>syslog|audit|github</if_group>
+    <regex type="pcre2">pull_request_target[^\n]*github\.event\.pull_request\.head\.(?:sha|ref)</regex>
+    <description>RemMap: Dangerous pull_request_target checkout of untrusted PR head detected.</description>
+    <mitre>
+      <id>T1195.002</id>
+    </mitre>
+  </rule>
+
+  <rule id="100524" level="10">
+    <if_group>syslog|audit</if_group>
+    <regex type="pcre2">(?i)\b(?:preinstall|postinstall)\b[^\n]*\b(?:curl|wget|bash|sh|python3?|powershell)\b</regex>
+    <description>RemMap: Suspicious package manager install lifecycle hook spawning network or shell binary.</description>
+    <mitre>
+      <id>T1195.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100525" level="11">
+    <if_group>syslog|audit|github|gitlab</if_group>
+    <regex type="pcre2">(?i)(?:self_hosted_runner\.register|runner_registration_token_created|actions\.create_registration_token)</regex>
+    <description>RemMap: Self-hosted CI/CD runner registration or registration token creation observed.</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+  </rule>
+
+  <rule id="100526" level="10">
+    <if_group>syslog|audit|github</if_group>
+    <regex type="pcre2">\.github/workflows/[^\s]+\.(?:yml|yaml)[^\n]*(?:force_push|unprotected_branch|bypassed_protection)</regex>
+    <description>RemMap: GitHub Actions workflow modified via force push or bypassed branch protection.</description>
+    <mitre>
+      <id>T1554</id>
+    </mitre>
+  </rule>
+
+  <rule id="100527" level="9">
+    <if_group>syslog|audit|docker</if_group>
+    <regex type="pcre2">(?i)\b(?:image_push|registry_upload)\b[^\n]*\b(?:unsigned|no_digest_pin|cosign_skipped)\b</regex>
+    <description>RemMap: Unsigned container image pushed to registry without attestation.</description>
+    <mitre>
+      <id>T1525</id>
+    </mitre>
+  </rule>
+
+  <rule id="100528" level="11">
+    <if_group>syslog|audit|firewall</if_group>
+    <regex type="pcre2">(?i)\b(?:ci_build|github-runner)\b[^\n]*(?:webhook\.site|requestbin|pipedream\.net|ngrok-free\.app)</regex>
+    <description>RemMap: CI/CD build environment contacted known external webhook/exfiltration sink.</description>
+    <mitre>
+      <id>T1041</id>
+    </mitre>
+  </rule>
+</group>

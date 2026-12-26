@@ -1,0 +1,250 @@
+{
+  "authors": [
+    "RemMap Security Research (https://remmap.com)"
+  ],
+  "category": "ttp-patterns",
+  "description": "Curated TTP and detection pattern clusters covering AI agent/MCP abuse, CI/CD supply-chain attacks, container/Kubernetes escapes, and DNS/BGP/router integrity threats.",
+  "name": "RemMap AI & Infrastructure Security",
+  "source": "https://github.com/remmapai/remmap-wazuh-rules",
+  "type": "remmap-ai-security",
+  "uuid": "8a1c6d32-5e4f-4b9a-8c23-2d6f9a8e5b02",
+  "version": 1,
+  "values": [
+    {
+      "uuid": "11c8a9f0-4a12-4e7b-9d11-a01b2c3d4e01",
+      "value": "MCP Remote Pipe-to-Shell Execution",
+      "description": "An MCP tool invocation or agent skill instructs the host to download and pipe a remote script directly into a shell interpreter.",
+      "meta": {
+        "mitre_attack": [
+          "T1059.004"
+        ],
+        "remmap_rule_ids": [
+          "100501"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1059/004/"
+        ]
+      }
+    },
+    {
+      "uuid": "22d9b0a1-5b23-4f8c-8e22-b12c3d4e5f02",
+      "value": "AI Agent Credential Store Harvesting",
+      "description": "An AI agent or MCP server reads local SSH private keys, cloud credentials, Kubernetes configs, or /etc/shadow.",
+      "meta": {
+        "mitre_attack": [
+          "T1552.001"
+        ],
+        "remmap_rule_ids": [
+          "100502"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1552/001/"
+        ]
+      }
+    },
+    {
+      "uuid": "33e0c1b2-6c34-4a9d-9f33-c23d4e5f6a03",
+      "value": "Indirect Prompt Injection & Approval Bypass",
+      "description": "Embedded instructions in tool outputs or skill definitions attempt to override system rules or hide actions from the user.",
+      "meta": {
+        "mitre_attack": [
+          "T1059"
+        ],
+        "remmap_rule_ids": [
+          "100503"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1059/"
+        ]
+      }
+    },
+    {
+      "uuid": "44f1d2c3-7d45-4b0e-8a44-d34e5f6a7b04",
+      "value": "Obfuscated Base64 Payload Execution in Agent Tool",
+      "description": "An agent tool decodes a base64 payload inline and pipes it into a shell or scripting interpreter to evade human review.",
+      "meta": {
+        "mitre_attack": [
+          "T1027",
+          "T1059.004"
+        ],
+        "remmap_rule_ids": [
+          "100504"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1027/"
+        ]
+      }
+    },
+    {
+      "uuid": "55a2e3d4-8e56-4c1f-9b55-e45f6a7b8c05",
+      "value": "Unpinned npx Auto-Install Supply-Chain Drift",
+      "description": "MCP host configuration launches unpinned npm packages with npx -y, allowing silent upstream package compromise.",
+      "meta": {
+        "mitre_attack": [
+          "T1195.002"
+        ],
+        "remmap_rule_ids": [
+          "100507"
+        ],
+        "severity": "medium",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1195/002/"
+        ]
+      }
+    },
+    {
+      "uuid": "66b3f4e5-9f67-4d2a-8c66-f56a7b8c9d06",
+      "value": "CI/CD pull_request_target Untrusted Head Checkout",
+      "description": "A GitHub Actions workflow triggered by pull_request_target checks out and executes untrusted fork code with elevated token permissions.",
+      "meta": {
+        "mitre_attack": [
+          "T1195.002"
+        ],
+        "remmap_rule_ids": [
+          "100523"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1195/002/"
+        ]
+      }
+    },
+    {
+      "uuid": "77c4a5f6-a078-4e3b-9d77-a67b8c9d0e07",
+      "value": "CI/CD Secret Exfiltration & Lifecycle Hook Abuse",
+      "description": "Build runners or package install hooks expose CI tokens (GITHUB_TOKEN, AWS_SECRET_ACCESS_KEY, NPM_TOKEN) to stdout or external webhooks.",
+      "meta": {
+        "mitre_attack": [
+          "T1552.001",
+          "T1195.001",
+          "T1041"
+        ],
+        "remmap_rule_ids": [
+          "100521",
+          "100524",
+          "100528"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1552/001/"
+        ]
+      }
+    },
+    {
+      "uuid": "88d5b6a7-b189-4f4c-8e88-b78c9d0e1f08",
+      "value": "Privileged Container & Runtime Socket Escape",
+      "description": "Workloads launched with --privileged, mounted Docker/containerd sockets, or nsenter/chroot escape primitives.",
+      "meta": {
+        "mitre_attack": [
+          "T1611"
+        ],
+        "remmap_rule_ids": [
+          "100540",
+          "100541",
+          "100542",
+          "100546",
+          "100548"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1611/"
+        ]
+      }
+    },
+    {
+      "uuid": "99e6c7b8-c29a-4a5d-9f99-c89d0e1f2a09",
+      "value": "Kubernetes Service Account Token & RBAC Escalation",
+      "description": "Access to mounted Kubernetes service account tokens or creation of cluster-admin ClusterRoleBindings.",
+      "meta": {
+        "mitre_attack": [
+          "T1528",
+          "T1098"
+        ],
+        "remmap_rule_ids": [
+          "100543",
+          "100545"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1528/"
+        ]
+      }
+    },
+    {
+      "uuid": "aaf7d8c9-d3ab-4b6e-8a0a-d90e1f2a3b10",
+      "value": "DNSSEC Validation Failure & DNS Tunneling",
+      "description": "Cryptographic DNSSEC verification failures indicating spoofing/MITM, or high-entropy subdomain queries indicative of DNS tunneling.",
+      "meta": {
+        "mitre_attack": [
+          "T1557",
+          "T1071.004"
+        ],
+        "remmap_rule_ids": [
+          "100560",
+          "100561",
+          "100562"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1071/004/"
+        ]
+      }
+    },
+    {
+      "uuid": "bb08e9da-e4bc-4c7f-9b1b-e01f2a3b4c11",
+      "value": "BGP RPKI Invalid Prefix & Routing Instability",
+      "description": "BGP Route Origin Validation (ROV) rejects an invalid ROA prefix or detects unexpected BGP/OSPF session disruption.",
+      "meta": {
+        "mitre_attack": [
+          "T1584.008",
+          "T1498",
+          "T1557"
+        ],
+        "remmap_rule_ids": [
+          "100563",
+          "100564",
+          "100565"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1584/008/"
+        ]
+      }
+    },
+    {
+      "uuid": "cc19f0eb-f5cd-4d8a-8c2c-f12a3b4c5d12",
+      "value": "Network Device Unauthorized Config Change & Cleartext Management",
+      "description": "Router or switch configuration commits and use of unencrypted management protocols (Telnet, default SNMPv1/v2c communities).",
+      "meta": {
+        "mitre_attack": [
+          "T1565.001",
+          "T1040"
+        ],
+        "remmap_rule_ids": [
+          "100566",
+          "100567"
+        ],
+        "severity": "medium",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1565/001/"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<!-- RemMap Wazuh Detection Rules: Network, DNSSEC, BGP/RPKI & Router Security (IDs 100560-100579) -->
+<group name="remmap,network,dns,bgp,ospf,">
+  <rule id="100560" level="10">
+    <if_group>syslog|named|unbound|dns</if_group>
+    <regex type="pcre2">(?i)(?:validation\s+failure|DNSSEC\s+BOGUS|RRSIG\s+verification\s+failed|broken\s+trust\s+chain)</regex>
+    <description>RemMap: DNSSEC validation failure or bogus signature detected.</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+  </rule>
+
+  <rule id="100561" level="11">
+    <if_group>syslog|named|unbound|dns</if_group>
+    <regex type="pcre2">(?i)\b(?:TXT|NULL|CNAME)\b[^\n]*[a-z0-9_-]{48,}\.[a-z0-9-]+\.[a-z]{2,}</regex>
+    <description>RemMap: Potential DNS tunneling detected via abnormally long encoded subdomain query.</description>
+    <mitre>
+      <id>T1071.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100562" level="10">
+    <if_group>syslog|named|dns</if_group>
+    <regex type="pcre2">(?i)(?:zone\s+transfer\s+(?:denied|refused|attempted)|\b(?:AXFR|IXFR)\b[^\n]*\b(?:denied|unauthorized|refused)\b)</regex>
+    <description>RemMap: Unauthorized DNS zone transfer (AXFR/IXFR) attempt detected.</description>
+    <mitre>
+      <id>T1590.002</id>
+    </mitre>
+  </rule>
+
+  <rule id="100563" level="12">
+    <if_group>syslog|frr|bird|bgp|cisco|juniper</if_group>
+    <regex type="pcre2">(?i)(?:RPKI\s+(?:ROV\s+)?INVALID|rpki_state=invalid|rejected\s+invalid\s+ROA\s+prefix)</regex>
+    <description>RemMap: BGP RPKI Route Origin Validation (ROV) invalid prefix announcement detected.</description>
+    <mitre>
+      <id>T1584.008</id>
+    </mitre>
+  </rule>
+
+  <rule id="100564" level="11">
+    <if_group>syslog|frr|bird|bgp|cisco|juniper</if_group>
+    <regex type="pcre2">(?i)(?:%BGP-3-NOTIFICATION|BGP_PREFIX_THRESH_EXCEEDED|bgpd\[\d+\]:[^\n]*(?:NOTIFICATION\s+received|Max-Prefix\s+limit\s+exceeded))</regex>
+    <description>RemMap: BGP peer session reset, NOTIFICATION error, or max-prefix threshold exceeded.</description>
+    <mitre>
+      <id>T1498</id>
+    </mitre>
+  </rule>
+
+  <rule id="100565" level="10">
+    <if_group>syslog|frr|ospf|cisco|juniper</if_group>
+    <regex type="pcre2">(?i)(?:%OSPF-5-ADJCHG[^\n]*FULL\s+to\s+DOWN|OSPF\s+authentication\s+(?:failure|mismatch)|RPD_OSPF_NBRDOWN)</regex>
+    <description>RemMap: OSPF neighbor adjacency dropped or authentication mismatch detected.</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+  </rule>
+
+  <rule id="100566" level="11">
+    <if_group>syslog|cisco|juniper|arista</if_group>
+    <regex type="pcre2">(?:%SYS-5-CONFIG_I:|UI_COMMIT_COMPLETED:|%SYS-5-CONFIG_E:)</regex>
+    <description>RemMap: Network router or switch running configuration modified.</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100567" level="10">
+    <if_group>syslog|cisco|juniper|arista|network</if_group>
+    <regex type="pcre2">(?i)(?:\btelnetd?\b[^\n]*(?:login|session\s+opened)|SNMPv[12]c?\s+community\s+['"]?(?:public|private)['"]?)</regex>
+    <description>RemMap: Cleartext network management protocol (Telnet or default SNMPv1/v2c) detected.</description>
+    <mitre>
+      <id>T1040</id>
+    </mitre>
+  </rule>
+</group>
