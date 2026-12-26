@@ -103,7 +103,8 @@ class Engine:
         rule = self.rules[rule_id]
         fields = extract_fields(sample) if fields is None else fields
         if rule["parents"]:
-            if not any(self.matches(parent, sample, fields, stack + (rule_id,)) for parent in rule["parents"]):
+            known = [parent for parent in rule["parents"] if parent in self.rules]
+            if not any(self.matches(parent, sample, fields, stack + (rule_id,)) for parent in known):
                 return False
         return self._conditions(rule, sample, fields)
 
