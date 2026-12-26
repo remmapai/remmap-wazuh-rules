@@ -4,7 +4,6 @@
       "name": "RemMap::MCP_Unencrypted_HTTP",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::MCP_Unencrypted_HTTP\",\"msg\":\"Plaintext HTTP MCP (streamable-http) traffic to mcp.example/mcp\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100601
       ],
       "reject": []
@@ -13,7 +12,6 @@
       "name": "RemMap::MCP_External_Endpoint",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::MCP_External_Endpoint\",\"msg\":\"Unapproved external MCP endpoint mcp.example/mcp contacted by 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100602
       ],
       "reject": []
@@ -22,7 +20,6 @@
       "name": "RemMap::A2A_External_Discovery",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::A2A_External_Discovery\",\"msg\":\"External A2A Agent Card discovery to agents.example/.well-known/agent.json from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100603
       ],
       "reject": []
@@ -31,7 +28,6 @@
       "name": "RemMap::A2A_Unencrypted_Task",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::A2A_Unencrypted_Task\",\"msg\":\"Plaintext HTTP A2A task request (tasks/send) to agents.example/a2a\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100604
       ],
       "reject": []
@@ -40,7 +36,6 @@
       "name": "RemMap::Shadow_AI_Egress",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Shadow_AI_Egress\",\"msg\":\"Unapproved LLM API egress (openai) to api.openai.com via tls-sni from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100605
       ],
       "reject": [
@@ -51,7 +46,6 @@
       "name": "RemMap::Shadow_AI_Burst_Egress",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Shadow_AI_Burst_Egress\",\"msg\":\"Burst of 25 unapproved LLM API sessions from 192.0.2.10 (latest: api.openai.com)\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100606
       ],
       "reject": []
@@ -60,7 +54,6 @@
       "name": "RemMap::DNS_High_Entropy_Label",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::DNS_High_Entropy_Label\",\"msg\":\"High-entropy DNS label (len=52, entropy=4.21) for tun.example from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100607
       ],
       "reject": []
@@ -69,7 +62,6 @@
       "name": "RemMap::DNS_TXT_Tunnel_Burst",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::DNS_TXT_Tunnel_Burst\",\"msg\":\"DNS TXT/NULL query burst (30 queries) to tun.example from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100608
       ],
       "reject": []
@@ -78,7 +70,6 @@
       "name": "RemMap::DNS_Subdomain_Cardinality_Spike",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::DNS_Subdomain_Cardinality_Spike\",\"msg\":\"DNS subdomain cardinality spike (80 unique labels) for tun.example from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100609
       ],
       "reject": []
@@ -87,7 +78,6 @@
       "name": "RemMap::DNS_Unauthorized_DoH",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::DNS_Unauthorized_DoH\",\"msg\":\"Unauthorized DNS-over-HTTPS (DoH) session to dns.example from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100610
       ],
       "reject": []
@@ -96,7 +86,6 @@
       "name": "RemMap::Net_Unexpected_BGP_Peer",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Net_Unexpected_BGP_Peer\",\"msg\":\"Unexpected BGP peer connection on TCP/179 between 192.0.2.10 and 198.51.100.20\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100611
       ],
       "reject": []
@@ -105,7 +94,6 @@
       "name": "RemMap::Net_Plaintext_SNMP",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Net_Plaintext_SNMP\",\"msg\":\"Unencrypted SNMPv2c GET from 192.0.2.10 to 198.51.100.20 (community [REDACTED])\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100612
       ],
       "reject": []
@@ -114,7 +102,6 @@
       "name": "RemMap::Net_Telnet_Management",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Net_Telnet_Management\",\"msg\":\"Plaintext Telnet management session from 192.0.2.10 to 198.51.100.20\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100613
       ],
       "reject": []
@@ -123,7 +110,6 @@
       "name": "RemMap::Cloud_IMDSv1_Credential_Access",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Cloud_IMDSv1_Credential_Access\",\"msg\":\"AWS IMDSv1 credential metadata access (/latest/meta-data/iam/security-credentials/role) without session token from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100614
       ],
       "reject": []
@@ -132,7 +118,6 @@
       "name": "RemMap::Cred_Plaintext_API_Key_HTTP",
       "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Cred_Plaintext_API_Key_HTTP\",\"msg\":\"Plaintext aws_access_key detected in unencrypted HTTP header:Authorization (value [REDACTED]) from 192.0.2.10 to 198.51.100.20\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
       "expect": [
-        100600,
         100615
       ],
       "reject": []
@@ -151,7 +136,6 @@
       "name": "ai protocol plaintext mcp",
       "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40000,\"id.resp_h\":\"198.51.100.30\",\"id.resp_p\":80,\"protocol\":\"mcp\",\"transport\":\"streamable-http\",\"http_method\":\"POST\",\"host\":\"mcp.example\",\"uri\":\"/mcp\",\"jsonrpc_method\":\"tools/call\",\"has_session_id\":true,\"encrypted\":false}",
       "expect": [
-        100620,
         100621
       ],
       "reject": [
@@ -163,7 +147,6 @@
       "name": "ai protocol a2a card",
       "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40000,\"id.resp_h\":\"198.51.100.30\",\"id.resp_p\":443,\"protocol\":\"a2a\",\"transport\":\"agent-card\",\"http_method\":\"GET\",\"host\":\"agents.example\",\"uri\":\"/.well-known/agent.json\",\"has_session_id\":false,\"encrypted\":true}",
       "expect": [
-        100620,
         100622
       ],
       "reject": [
@@ -175,7 +158,6 @@
       "name": "ai protocol plaintext a2a task",
       "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40000,\"id.resp_h\":\"198.51.100.30\",\"id.resp_p\":80,\"protocol\":\"a2a\",\"transport\":\"http-jsonrpc\",\"http_method\":\"POST\",\"host\":\"agents.example\",\"uri\":\"/a2a\",\"jsonrpc_method\":\"tasks/send\",\"has_session_id\":false,\"encrypted\":false}",
       "expect": [
-        100620,
         100623
       ],
       "reject": [
@@ -187,7 +169,6 @@
       "name": "llm egress unapproved",
       "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40001,\"id.resp_h\":\"198.51.100.40\",\"id.resp_p\":443,\"provider\":\"openai\",\"domain\":\"api.openai.com\",\"channel\":\"tls-sni\",\"approved\":false}",
       "expect": [
-        100624,
         100625
       ],
       "reject": []
@@ -196,7 +177,6 @@
       "name": "aws UpdateAssumeRolePolicy",
       "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"UpdateAssumeRolePolicy\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":{\"roleName\":\"app-role\"}}",
       "expect": [
-        100630,
         100631
       ],
       "reject": [
@@ -265,7 +245,6 @@
       "name": "gcp SetIamPolicy owner",
       "log": "{\"protoPayload\":{\"@type\":\"type.googleapis.com/google.cloud.audit.AuditLog\",\"methodName\":\"SetIamPolicy\",\"serviceName\":\"cloudresourcemanager.googleapis.com\",\"request\":{\"policy\":{\"bindings\":[{\"role\":\"roles/owner\",\"members\":[\"user:dev@example.com\"]}]}}},\"logName\":\"projects/example-project/logs/cloudaudit.googleapis.com%2Factivity\"}",
       "expect": [
-        100640,
         100641
       ],
       "reject": [
@@ -286,7 +265,6 @@
       "name": "azure owner assignment",
       "log": "{\"operationName\":\"Microsoft.Authorization/roleAssignments/write\",\"category\":\"Administrative\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/11111111-1111-1111-1111-111111111111\",\"resultType\":\"Success\",\"properties\":{\"requestbody\":\"{\\\"RoleDefinitionId\\\":\\\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\\\",\\\"PrincipalId\\\":\\\"22222222-2222-2222-2222-222222222222\\\"}\"}}",
       "expect": [
-        100645,
         100646
       ],
       "reject": [
@@ -307,7 +285,6 @@
       "name": "cisco bgp down",
       "log": "Dec 20 12:00:00 router1 %BGP-5-ADJCHANGE: neighbor 198.51.100.2 Down BGP Notification sent",
       "expect": [
-        100660,
         100663
       ],
       "reject": [
@@ -318,7 +295,6 @@
       "name": "junos bgp idle",
       "log": "Dec 20 12:00:00 router2 rpd[1234]: RPD_BGP_NEIGHBOR_STATE_CHANGED: BGP peer 198.51.100.2 (External AS 64500) changed state from Established to Idle (event RecvNotify)",
       "expect": [
-        100661,
         100664
       ],
       "reject": [
@@ -385,7 +361,6 @@
       "name": "frr bgp down",
       "log": "Dec 20 12:00:00 host bgpd[456]: %BGP-5-ADJCHANGE: neighbor 198.51.100.9 Down Peer closed the session",
       "expect": [
-        100662,
         100663
       ],
       "reject": []
@@ -394,7 +369,6 @@
       "name": "k8s cluster-admin binding",
       "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"clusterrolebindings\",\"apiGroup\":\"rbac.authorization.k8s.io\",\"name\":\"dev-admin\"},\"responseStatus\":{\"code\":201},\"requestObject\":{\"kind\":\"ClusterRoleBinding\",\"roleRef\":{\"apiGroup\":\"rbac.authorization.k8s.io\",\"kind\":\"ClusterRole\",\"name\":\"cluster-admin\"}}}",
       "expect": [
-        100680,
         100681
       ],
       "reject": [

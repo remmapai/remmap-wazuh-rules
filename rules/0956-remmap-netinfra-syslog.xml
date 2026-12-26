@@ -1,15 +1,18 @@
 <group name="remmap,network,routing,syslog,">
   <rule id="100660" level="2">
+    <if_group>syslog</if_group>
     <regex type="pcre2">%(?:BGP|OSPF|SYS|PARSER|SEC_LOGIN|SEC|SNMP|AAA|TCP|SSH)-[0-7]-[A-Z0-9_]+:</regex>
     <description>RemMap: Cisco IOS/NX-OS or Arista EOS syslog message.</description>
   </rule>
 
   <rule id="100661" level="2">
+    <if_group>syslog</if_group>
     <regex type="pcre2">(?:RPD_BGP_[A-Z_]+|RPD_OSPF_[A-Z_]+|UI_COMMIT[_A-Z]*|UI_CFG_AUDIT|SNMPD_[A-Z_]+|mgd\[[0-9]+\]):</regex>
     <description>RemMap: Juniper Junos syslog message.</description>
   </rule>
 
   <rule id="100662" level="2">
+    <if_group>syslog</if_group>
     <regex type="pcre2">(?:bgpd|ospfd|zebra|watchfrr|staticd)\[[0-9]+\]:</regex>
     <description>RemMap: FRRouting syslog message.</description>
   </rule>
@@ -52,7 +55,7 @@
 
   <rule id="100667" level="9">
     <if_sid>100660,100661,100662</if_sid>
-    <regex type="pcre2">(?i)(?=.*(?:(?:%OSPF-5-ADJCHG:[^\n]*\bto\s+(?:DOWN|INIT)\b|RPD_OSPF_NBRDOWN:|ospfd\[[0-9]+\]:[^\n]*neighbor[^\n]*\bdown\b)))(?!.*(?:FULL\s+to\s+DOWN|RPD_OSPF_NBRDOWN))</regex><description>RemMap Network: OSPF neighbor adjacency dropped to DOWN or INIT.</description>
+    <regex type="pcre2">(?i)^(?=.*(?:(?:%OSPF-5-ADJCHG:[^\n]*\bto\s+(?:DOWN|INIT)\b|RPD_OSPF_NBRDOWN:|ospfd\[[0-9]+\]:[^\n]*neighbor[^\n]*\bdown\b)))(?!.*(?:FULL\s+to\s+DOWN|RPD_OSPF_NBRDOWN))</regex><description>RemMap Network: OSPF neighbor adjacency dropped to DOWN or INIT.</description>
     <mitre>
       <id>T1557</id>
     </mitre>
