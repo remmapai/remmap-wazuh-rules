@@ -71,7 +71,7 @@
 
   <rule id="100508" level="10">
     <if_sid>100500</if_sid>
-    <field name="auth_status" type="pcre2">^(?:denied|unauthorized|forbidden)$</field>
+    <regex type="pcre2">"auth_status"\s*:\s*"?(?:denied|unauthorized|forbidden)"?</regex>
     <description>RemMap: Unauthorized or denied MCP tool invocation attempt.</description>
     <mitre>
       <id>T1078</id>

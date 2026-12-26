@@ -8,7 +8,7 @@
 
   <rule id="100631" level="12">
     <if_sid>100630</if_sid>
-    <field name="eventName" type="pcre2">^UpdateAssumeRolePolicy$</field>
+    <regex type="pcre2">"eventName"\s*:\s*"?UpdateAssumeRolePolicy"?</regex>
     <description>RemMap AWS: IAM role trust policy modified (UpdateAssumeRolePolicy).</description>
     <mitre>
       <id>T1098.003</id>
@@ -17,7 +17,7 @@
 
   <rule id="100632" level="14">
     <if_sid>100630</if_sid>
-    <field name="eventName" type="pcre2">^(?:AttachRolePolicy|AttachUserPolicy|AttachGroupPolicy)$</field>
+    <regex type="pcre2">"eventName"\s*:\s*"?(?:AttachRolePolicy|AttachUserPolicy|AttachGroupPolicy)"?</regex>
     <regex type="pcre2">"policyArn"\s*:\s*"arn:aws[a-z-]*:iam::aws:policy/AdministratorAccess"</regex>
     <description>RemMap AWS: AdministratorAccess managed policy attached to a role, user, or group.</description>
     <mitre>
@@ -27,8 +27,8 @@
 
   <rule id="100633" level="14">
     <if_sid>100630</if_sid>
-    <field name="eventName" type="pcre2">^CreateAccessKey$</field>
-    <field name="userIdentity.type" type="pcre2">^Root$</field>
+    <regex type="pcre2">"eventName"\s*:\s*"?CreateAccessKey"?</regex>
+    <regex type="pcre2">"userIdentity"\s*:\s*\{[^{}]*"type"\s*:\s*"Root"</regex>
     <description>RemMap AWS: Access key created by the account root user.</description>
     <mitre>
       <id>T1098.001</id>
@@ -37,8 +37,8 @@
 
   <rule id="100634" level="12">
     <if_sid>100630</if_sid>
-    <field name="eventName" type="pcre2">^CreateAccessKey$</field>
-    <field name="requestParameters.userName" type="pcre2">.+</field>
+    <regex type="pcre2">"eventName"\s*:\s*"?CreateAccessKey"?</regex>
+    <regex type="pcre2">"requestParameters"\s*:\s*\{[^{}]*"userName"\s*:\s*"[^"]+"</regex>
     <description>RemMap AWS: Access key created for a named IAM user (confirm the caller is authorized to mint keys for that user).</description>
     <mitre>
       <id>T1098.001</id>
@@ -47,8 +47,8 @@
 
   <rule id="100635" level="14">
     <if_sid>100630</if_sid>
-    <field name="eventSource" type="pcre2">^cloudtrail\.amazonaws\.com$</field>
-    <field name="eventName" type="pcre2">^StopLogging$</field>
+    <regex type="pcre2">"eventSource"\s*:\s*"?cloudtrail\.amazonaws\.com"?</regex>
+    <regex type="pcre2">"eventName"\s*:\s*"?StopLogging"?</regex>
     <description>RemMap AWS: CloudTrail logging stopped (StopLogging).</description>
     <mitre>
       <id>T1562.008</id>
@@ -57,8 +57,8 @@
 
   <rule id="100636" level="14">
     <if_sid>100630</if_sid>
-    <field name="eventSource" type="pcre2">^cloudtrail\.amazonaws\.com$</field>
-    <field name="eventName" type="pcre2">^DeleteTrail$</field>
+    <regex type="pcre2">"eventSource"\s*:\s*"?cloudtrail\.amazonaws\.com"?</regex>
+    <regex type="pcre2">"eventName"\s*:\s*"?DeleteTrail"?</regex>
     <description>RemMap AWS: CloudTrail trail deleted (DeleteTrail).</description>
     <mitre>
       <id>T1562.008</id>
@@ -67,7 +67,7 @@
 
   <rule id="100637" level="12">
     <if_sid>100630</if_sid>
-    <field name="eventName" type="pcre2">^(?:PutRolePolicy|PutUserPolicy|PutGroupPolicy)$</field>
+    <regex type="pcre2">"eventName"\s*:\s*"?(?:PutRolePolicy|PutUserPolicy|PutGroupPolicy)"?</regex>
     <regex type="pcre2">(?i)(?:AdministratorAccess|"Action"\s*:\s*"\*"|\\"Action\\"\s*:\s*\\"\*\\")</regex>
     <description>RemMap AWS: Inline IAM policy with administrative or wildcard actions written to a role, user, or group.</description>
     <mitre>
@@ -82,7 +82,7 @@
 
   <rule id="100641" level="13">
     <if_sid>100640</if_sid>
-    <field name="protoPayload.methodName" type="pcre2">(?:^|\.)SetIamPolicy$</field>
+    <regex type="pcre2">"methodName"\s*:\s*"(?:[A-Za-z0-9_]+\.)*SetIamPolicy"</regex>
     <regex type="pcre2">"role"\s*:\s*"roles/owner"</regex>
     <description>RemMap GCP: IAM policy set granting the primitive roles/owner role.</description>
     <mitre>
@@ -92,7 +92,7 @@
 
   <rule id="100642" level="12">
     <if_sid>100640</if_sid>
-    <field name="protoPayload.methodName" type="pcre2">(?:^|\.)CreateServiceAccountKey$</field>
+    <regex type="pcre2">"methodName"\s*:\s*"(?:[A-Za-z0-9_]+\.)*CreateServiceAccountKey"</regex>
     <description>RemMap GCP: Service account key created (CreateServiceAccountKey).</description>
     <mitre>
       <id>T1098.001</id>
