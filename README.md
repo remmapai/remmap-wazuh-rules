@@ -2,27 +2,65 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a **MISP Galaxy 2.0 TTP pack** covering modern AI agent/MCP, CI/CD supply chain, container/Kubernetes, and DNS/BGP/router security.
+High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a **MISP Galaxy 2.0 TTP pack** covering AI agent/MCP, CI/CD supply chain, container/Kubernetes, DNS/BGP/router security, Zeek AI and network notices, cloud IAM escalation, network-device syslog, and Kubernetes audit events.
 
 ## Contents
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100567`)
+**v0.2.0 totals:** 90 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
+
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100685`)
+
+Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
+
 - `rules/0950-remmap-ai-agent-mcp.xml` (10 rules, `100500`–`100509`): MCP pipe-to-shell, credential store access, prompt injection/approval bypass, base64 shell payloads, outbound exfiltration, path traversal, unpinned `npx -y`, unauthorized tool calls, and `0.0.0.0` wildcard binding.
 - `rules/0951-remmap-cicd-supply-chain.xml` (9 rules, `100520`–`100528`): CI runner pipe-to-shell, secret exfiltration, unpinned `@main`/`@master` actions, `pull_request_target` fork head checkout, suspicious `preinstall`/`postinstall` hooks, runner registration, forced workflow edits, unsigned image pushes, and webhook exfiltration sinks.
-- `rules/0952-remmap-container-k8s.xml` (9 rules, `100540`–`100548`): Privileged containers, Docker/containerd socket mounts, `nsenter`/`chroot /host` escapes, Kubernetes service account token reads, interactive `kubectl exec`, `cluster-admin` RBAC bindings, high-risk Linux capabilities, `:latest` image pulls, and host `/` mounts.
+- `rules/0952-remmap-container-k8s.xml` (9 rules, `100540`–`100548`): Privileged containers, Docker/containerd socket mounts, `nsenter`/`chroot /host` escapes, Kubernetes service account token reads, interactive `kubectl exec`, `cluster-admin` RBAC bindings, high-risk Linux capabilities, `:latest` image pulls, and host `/` mounts. Rules `100540` and `100545` skip Kubernetes `audit.k8s.io` JSON so those events are alerted once by the audit rules below.
 - `rules/0953-remmap-network-dns-bgp.xml` (8 rules, `100560`–`100567`): DNSSEC validation failures, DNS tunneling, unauthorized AXFR/IXFR zone transfers, BGP RPKI ROV invalid prefixes, BGP NOTIFICATION/max-prefix resets, OSPF adjacency drops/auth mismatches, router config commits, and cleartext Telnet/SNMPv1/v2c.
 
-### Wazuh Custom Decoders (`decoders/`)
+Rules added in v0.2.0 (`100600`–`100685`, 54 rules):
+
+- `rules/0954-remmap-zeek-ai-network.xml` (22 rules, `100600`–`100625`): Zeek `notice.log` detections from [remmap-zeek-ai-security](https://github.com/remmapai/remmap-zeek-ai-security) for `RemMap::MCP_Unencrypted_HTTP`, `RemMap::MCP_External_Endpoint`, `RemMap::A2A_External_Discovery`, `RemMap::A2A_Unencrypted_Task`, `RemMap::Shadow_AI_Egress`, `RemMap::Shadow_AI_Burst_Egress`, `RemMap::DNS_High_Entropy_Label`, `RemMap::DNS_TXT_Tunnel_Burst`, `RemMap::DNS_Subdomain_Cardinality_Spike`, `RemMap::DNS_Unauthorized_DoH`, `RemMap::Net_Unexpected_BGP_Peer`, `RemMap::Net_Plaintext_SNMP`, `RemMap::Net_Telnet_Management`, `RemMap::Cloud_IMDSv1_Credential_Access`, and `RemMap::Cred_Plaintext_API_Key_HTTP`, plus JSON records from `remmap_ai_protocol.log` and unapproved `remmap_llm_egress.log` egress. Notice rules match both JSON and TSV notice lines.
+- `rules/0955-remmap-cloud-iam.xml` (14 rules, `100630`–`100647`): AWS CloudTrail `UpdateAssumeRolePolicy`, `AdministratorAccess` attachment, inline wildcard/admin policies, root or named-user `CreateAccessKey`, `StopLogging`, and `DeleteTrail`; Google Cloud `SetIamPolicy` granting `roles/owner` and `CreateServiceAccountKey`; Azure Owner role assignment and federated identity credential writes.
+- `rules/0956-remmap-netinfra-syslog.xml` (12 rules, `100660`–`100671`): Cisco IOS/NX-OS, Arista EOS, Juniper Junos, and FRRouting syslog for BGP adjacency drops (`%BGP-5-ADJCHANGE`, `RPD_BGP_NEIGHBOR_STATE_CHANGED`), BGP authentication failures, OSPF authentication failures and adjacency drops, SNMP community changes, privilege-15 / super-user creation, remote copies of the running configuration, and AAA or cleartext-management weakening.
+- `rules/0957-remmap-kubernetes-audit.xml` (6 rules, `100680`–`100685`): Kubernetes audit events for `cluster-admin` `ClusterRoleBinding` creation or modification, privileged pods, `hostPath` pods, `pods/exec` in `kube-system`, and deletion of `ValidatingWebhookConfiguration` or `MutatingWebhookConfiguration`. Denied requests (HTTP 4xx/5xx) are excluded.
+
+Rule ID ranges:
+
+| Range | Family | Rules |
+| --- | --- | --- |
+| `100500`–`100509` | AI agent & MCP | 10 |
+| `100520`–`100528` | CI/CD supply chain | 9 |
+| `100540`–`100548` | Container & Kubernetes | 9 |
+| `100560`–`100567` | DNS, BGP, OSPF, router | 8 |
+| `100600`–`100625` | Zeek AI & network security | 22 |
+| `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
+| `100660`–`100671` | Network infrastructure syslog | 12 |
+| `100680`–`100685` | Kubernetes audit | 6 |
+
+### Wazuh Custom Decoders (`decoders/`, 12 decoders)
+
 - `decoders/0950-remmap-mcp-decoder.xml`: Structured JSON MCP & AI agent audit log decoder (`JSON_Decoder`).
 - `decoders/0951-remmap-mcp-syslog-decoder.xml`: Syslog-formatted MCP audit log decoder.
+- `decoders/0952-remmap-zeek-notice-json-decoder.xml`: Zeek `notice.log` JSON records whose `note` starts with `RemMap::`.
+- `decoders/0953-remmap-zeek-ai-protocol-json-decoder.xml`: Zeek `remmap_ai_protocol.log` JSON records.
+- `decoders/0954-remmap-zeek-llm-egress-json-decoder.xml`: Zeek `remmap_llm_egress.log` JSON records.
+- `decoders/0955-remmap-cloudtrail-json-decoder.xml`: AWS CloudTrail JSON records.
+- `decoders/0956-remmap-gcp-audit-json-decoder.xml`: Google Cloud Audit Log JSON entries.
+- `decoders/0957-remmap-azure-activity-json-decoder.xml`: Azure Activity Log and directory audit JSON records.
+- `decoders/0958-remmap-k8s-audit-json-decoder.xml`: Kubernetes `audit.k8s.io` JSON events.
+- `decoders/0959-remmap-netinfra-syslog-decoder.xml`: Three decoders for Cisco/Arista, Junos, and FRRouting syslog.
 
-### MISP Galaxy 2.0 Pack (`misp/`)
+Enable Zeek JSON output (`redef LogAscii::use_json = T;`) when shipping `notice.log`, `remmap_ai_protocol.log`, and `remmap_llm_egress.log` to Wazuh. Notice-name rules also match default TSV notice lines.
+
+### MISP Galaxy 2.0 Pack (`misp/`, 25 clusters)
+
 - `misp/remmap-ai-security-galaxy.json`
-- `misp/remmap-ai-security-cluster.json` (12 MITRE ATT&CK-mapped TTP/pattern clusters, zero fabricated IOCs)
+- `misp/remmap-ai-security-cluster.json` (25 MITRE ATT&CK-mapped TTP/pattern clusters, zero fabricated IOCs)
 
 ## Installation
 
 ### Wazuh Manager
+
 ```bash
 sudo cp decoders/*.xml /var/ossec/etc/decoders/
 sudo cp rules/*.xml /var/ossec/etc/rules/
@@ -32,6 +70,7 @@ sudo systemctl restart wazuh-manager
 ```
 
 ### MISP Galaxy
+
 Copy `misp/remmap-ai-security-galaxy.json` to `app/files/misp-galaxy/galaxies/` and `misp/remmap-ai-security-cluster.json` to `app/files/misp-galaxy/clusters/`, then run MISP's galaxy update command.
 
 ## Local Validation & Testing
@@ -41,8 +80,12 @@ python3 scripts/validate_pack.py
 python3 -m unittest discover -s tests -v
 ```
 
+The test suite checks XML well-formedness, unique rule and decoder names, MITRE ATT&CK ID format, MISP Galaxy required fields and unique UUIDs, decoder prematches, and positive plus negative log fixtures in `tests/fixtures/log_samples.json`.
+
 ## Links
 
 - Website & Tool Catalog: [https://remmap.com/tools](https://remmap.com/tools)
+- Zeek package: [remmap-zeek-ai-security](https://github.com/remmapai/remmap-zeek-ai-security)
+- Sigma rules: [remmap-sigma-rules](https://github.com/remmapai/remmap-sigma-rules)
 - Contact: [contact@remmap.com](mailto:contact@remmap.com)
 - License: [MIT](LICENSE)

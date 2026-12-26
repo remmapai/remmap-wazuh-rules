@@ -1,0 +1,5 @@
+<!-- RemMap Wazuh Decoder: Zeek remmap_ai_protocol.log in JSON format (MCP / A2A protocol records) -->
+<decoder name="remmap-zeek-ai-protocol-json">
+  <prematch type="pcre2">^\{"ts":[^\n]*"protocol":"(?:mcp|a2a)"[^\n]*"transport":"</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

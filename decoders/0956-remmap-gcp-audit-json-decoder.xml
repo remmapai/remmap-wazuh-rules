@@ -1,0 +1,5 @@
+<!-- RemMap Wazuh Decoder: Google Cloud Audit Log entries in JSON format -->
+<decoder name="remmap-gcp-audit-json">
+  <prematch type="pcre2">^\{[^\n]*"logName":"projects/[^"\n]*/logs/cloudaudit\.googleapis\.com</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

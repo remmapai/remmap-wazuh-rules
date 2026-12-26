@@ -1,0 +1,99 @@
+<!-- RemMap Wazuh Detection Rules: Network Infrastructure & Routing Syslog (IDs 100660-100679) -->
+<group name="remmap,network,routing,syslog,">
+  <rule id="100660" level="2">
+    <regex type="pcre2">%(?:BGP|OSPF|SYS|PARSER|SEC_LOGIN|SEC|SNMP|AAA|TCP|SSH)-[0-7]-[A-Z0-9_]+:</regex>
+    <description>RemMap: Cisco IOS/NX-OS or Arista EOS syslog message.</description>
+  </rule>
+
+  <rule id="100661" level="2">
+    <regex type="pcre2">(?:RPD_BGP_[A-Z_]+|RPD_OSPF_[A-Z_]+|UI_COMMIT[_A-Z]*|UI_CFG_AUDIT|SNMPD_[A-Z_]+|mgd\[[0-9]+\]):</regex>
+    <description>RemMap: Juniper Junos syslog message.</description>
+  </rule>
+
+  <rule id="100662" level="2">
+    <regex type="pcre2">(?:bgpd|ospfd|zebra|watchfrr|staticd)\[[0-9]+\]:</regex>
+    <description>RemMap: FRRouting syslog message.</description>
+  </rule>
+
+  <rule id="100663" level="10">
+    <if_sid>100660,100662</if_sid>
+    <regex type="pcre2">%BGP-5-ADJCHANGE:[^\n]*(?:\bDown\b|new state (?:Idle|Active|Connect|OpenSent|OpenConfirm)\b)</regex>
+    <description>RemMap Network: BGP neighbor adjacency dropped (Cisco/Arista/FRR %BGP-5-ADJCHANGE to Down).</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+  </rule>
+
+  <rule id="100664" level="10">
+    <if_sid>100661</if_sid>
+    <regex type="pcre2">RPD_BGP_NEIGHBOR_STATE_CHANGED:[^\n]*changed state from Established to (?:Idle|Active|Connect|OpenSent|OpenConfirm|Down)\b</regex>
+    <description>RemMap Network: Junos BGP neighbor left the Established state.</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+  </rule>
+
+  <rule id="100665" level="11">
+    <if_sid>100660,100661,100662</if_sid>
+    <regex type="pcre2">(?i)(?:%TCP-6-BADAUTH:[^\n]*\(179\)|BGP[^\n]*(?:authentication|MD5)[^\n]*(?:fail|mismatch|invalid)|(?:authentication|MD5)[^\n]*fail[^\n]*BGP)</regex>
+    <description>RemMap Network: BGP session authentication (MD5/TCP-AO) failure, possible unauthorized peer.</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+  </rule>
+
+  <rule id="100666" level="10">
+    <if_sid>100660,100661,100662</if_sid>
+    <regex type="pcre2">(?i)(?:OSPF[^\n]*(?:authentication|auth)[^\n]*(?:fail|mismatch|invalid|error)|%OSPF-4-(?:ERRRCV|NOVALIDKEY|BADAUTH)|RPD_OSPF_[A-Z_]*(?:AUTH|MISMATCH))</regex>
+    <description>RemMap Network: OSPF authentication failure or authentication-type mismatch.</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+  </rule>
+
+  <rule id="100667" level="9">
+    <if_sid>100660,100661,100662</if_sid>
+    <regex type="pcre2">(?i)(?:%OSPF-5-ADJCHG:[^\n]*\bto\s+(?:DOWN|INIT)\b|RPD_OSPF_NBRDOWN:|ospfd\[[0-9]+\]:[^\n]*neighbor[^\n]*\bdown\b)</regex>
+    <regex type="pcre2" negate="yes">FULL\s+to\s+DOWN|RPD_OSPF_NBRDOWN</regex>
+    <description>RemMap Network: OSPF neighbor adjacency dropped to DOWN or INIT.</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+  </rule>
+
+  <rule id="100668" level="11">
+    <if_sid>100660,100661,100662</if_sid>
+    <regex type="pcre2">(?i)(?:snmp-server\s+community\s+\S+|set\s+snmp\s+community\s+\S+|SNMPD_AUTH_RESTRICTED|snmp\s+community\s+(?:added|changed|configured))</regex>
+    <description>RemMap Network: SNMP community string configured or changed on a network device.</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100669" level="12">
+    <if_sid>100660,100661,100662</if_sid>
+    <regex type="pcre2">(?i)(?:username\s+\S+\s+(?:privilege\s+15|priv(?:ilege)?\s+15)|username\s+privilege\s+15|class\s+super-user\b|set\s+system\s+login\s+user\s+\S+\s+class\s+super-user)</regex>
+    <description>RemMap Network: Local privilege-15 or Junos super-user account created or modified.</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100670" level="13">
+    <if_sid>100660,100661,100662</if_sid>
+    <regex type="pcre2">(?i)(?:copy\s+(?:running-config|startup-config|system:/running-config)\s+(?:tftp|scp|ftp|sftp|http|https|rcp):|file\s+copy\s+/config/\S+\s+(?:tftp|scp|ftp|sftp|http):|show\s+running-config\s*\|\s*redirect\s+(?:tftp|scp|ftp))</regex>
+    <description>RemMap Network: Device configuration copied to a remote destination (possible configuration exfiltration).</description>
+    <mitre>
+      <id>T1602.002</id>
+    </mitre>
+  </rule>
+
+  <rule id="100671" level="11">
+    <if_sid>100660,100661,100662</if_sid>
+    <regex type="pcre2">(?i)(?:no\s+aaa\s+new-model|aaa\s+authentication\s+login\s+\S+\s+none|no\s+service\s+password-encryption|transport\s+input\s+(?:telnet|all)\b)</regex>
+    <description>RemMap Network: AAA disabled or cleartext management access enabled on a network device.</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+  </rule>
+</group>

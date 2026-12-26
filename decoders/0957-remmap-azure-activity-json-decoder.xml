@@ -1,0 +1,5 @@
+<!-- RemMap Wazuh Decoder: Azure Activity Log / Entra ID audit records in JSON format -->
+<decoder name="remmap-azure-activity-json">
+  <prematch type="pcre2">^\{[^\n]*"(?:operationName|OperationName)":(?:"|\{)[^\n]*"(?:resourceId|ResourceId|category|Category)":</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

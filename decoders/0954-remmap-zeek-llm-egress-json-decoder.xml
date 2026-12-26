@@ -1,0 +1,5 @@
+<!-- RemMap Wazuh Decoder: Zeek remmap_llm_egress.log in JSON format (LLM provider egress records) -->
+<decoder name="remmap-zeek-llm-egress-json">
+  <prematch type="pcre2">^\{"ts":[^\n]*"provider":"[^"\n]*"[^\n]*"approved":(?:true|false)</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

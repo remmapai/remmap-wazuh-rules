@@ -1,0 +1,5 @@
+<!-- RemMap Wazuh Decoder: AWS CloudTrail records in JSON format -->
+<decoder name="remmap-cloudtrail-json">
+  <prematch type="pcre2">^\{"eventVersion":"[^"\n]+","userIdentity":\{</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

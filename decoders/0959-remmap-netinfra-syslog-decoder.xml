@@ -1,0 +1,12 @@
+<!-- RemMap Wazuh Decoder: Cisco IOS/NX-OS, Arista EOS, Juniper Junos, and FRRouting syslog messages -->
+<decoder name="remmap-netinfra-cisco-like">
+  <prematch type="pcre2">%(?:BGP|OSPF|SYS|PARSER|SEC_LOGIN|SEC|SNMP|SNMP-|AAA|LINEPROTO|PKI|SSH)-[0-7]-[A-Z0-9_]+:</prematch>
+</decoder>
+
+<decoder name="remmap-netinfra-junos">
+  <prematch type="pcre2">(?:RPD_BGP_[A-Z_]+|RPD_OSPF_[A-Z_]+|UI_COMMIT[_A-Z]*|UI_CFG_AUDIT|SNMPD_[A-Z_]+|mgd\[[0-9]+\]):</prematch>
+</decoder>
+
+<decoder name="remmap-netinfra-frr">
+  <prematch type="pcre2">(?:bgpd|ospfd|zebra|watchfrr|staticd)\[[0-9]+\]:</prematch>
+</decoder>

@@ -1,0 +1,66 @@
+<!-- RemMap Wazuh Detection Rules: Kubernetes Audit Security (IDs 100680-100699) -->
+<group name="remmap,kubernetes,audit,">
+  <rule id="100680" level="2">
+    <regex type="pcre2">"apiVersion"\s*:\s*"audit\.k8s\.io/</regex>
+    <description>RemMap: Kubernetes API server audit event.</description>
+  </rule>
+
+  <rule id="100681" level="12">
+    <if_sid>100680</if_sid>
+    <field name="verb">^(?:create|update|patch)$</field>
+    <field name="objectRef.resource">^clusterrolebindings$</field>
+    <regex type="pcre2">"roleRef"\s*:\s*\{[^}]*"name"\s*:\s*"cluster-admin"</regex>
+    <regex type="pcre2" negate="yes">"code"\s*:\s*(?:4[0-9]{2}|5[0-9]{2})</regex>
+    <description>RemMap Kubernetes: cluster-admin ClusterRoleBinding created or modified.</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+  </rule>
+
+  <rule id="100682" level="12">
+    <if_sid>100680</if_sid>
+    <field name="verb">^(?:create|update|patch)$</field>
+    <field name="objectRef.resource">^(?:pods|deployments|daemonsets|statefulsets|replicasets|jobs|cronjobs)$</field>
+    <regex type="pcre2">"privileged"\s*:\s*true</regex>
+    <regex type="pcre2" negate="yes">"code"\s*:\s*(?:4[0-9]{2}|5[0-9]{2})</regex>
+    <description>RemMap Kubernetes: Privileged pod or workload created or modified.</description>
+    <mitre>
+      <id>T1611</id>
+    </mitre>
+  </rule>
+
+  <rule id="100683" level="10">
+    <if_sid>100680</if_sid>
+    <field name="verb">^(?:create|update|patch)$</field>
+    <field name="objectRef.resource">^(?:pods|deployments|daemonsets|statefulsets|replicasets|jobs|cronjobs)$</field>
+    <regex type="pcre2">"hostPath"\s*:\s*\{</regex>
+    <regex type="pcre2" negate="yes">"code"\s*:\s*(?:4[0-9]{2}|5[0-9]{2})</regex>
+    <description>RemMap Kubernetes: Pod or workload created with a hostPath volume.</description>
+    <mitre>
+      <id>T1611</id>
+    </mitre>
+  </rule>
+
+  <rule id="100684" level="12">
+    <if_sid>100680</if_sid>
+    <field name="objectRef.subresource">^exec$</field>
+    <field name="objectRef.namespace">^kube-system$</field>
+    <regex type="pcre2" negate="yes">"code"\s*:\s*(?:4[0-9]{2}|5[0-9]{2})</regex>
+    <description>RemMap Kubernetes: pods/exec requested against a pod in the kube-system namespace.</description>
+    <mitre>
+      <id>T1609</id>
+    </mitre>
+  </rule>
+
+  <rule id="100685" level="13">
+    <if_sid>100680</if_sid>
+    <field name="verb">^delete$</field>
+    <field name="objectRef.resource">^(?:validatingwebhookconfigurations|mutatingwebhookconfigurations)$</field>
+    <regex type="pcre2" negate="yes">"code"\s*:\s*(?:4[0-9]{2}|5[0-9]{2})</regex>
+    <description>RemMap Kubernetes: Validating or mutating admission webhook configuration deleted.</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+  </rule>
+
+</group>

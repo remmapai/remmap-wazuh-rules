@@ -20,6 +20,27 @@ UUID_V4_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Parent / informational rules may omit MITRE. Detection rules must carry at least one ID.
+PARENT_RULE_IDS = {
+    100500,
+    100600,
+    100620,
+    100624,
+    100630,
+    100640,
+    100645,
+    100660,
+    100661,
+    100662,
+    100680,
+}
+
+
+def parse_fragment(path: Path) -> ET.Element:
+    """Parse a Wazuh XML file that may contain comments and multiple top-level elements."""
+    text = path.read_text(encoding="utf-8")
+    return ET.fromstring(f"<wazuh_fragment>{text}</wazuh_fragment>")
+
 
 def validate_rules() -> dict[int, dict]:
     errors: list[str] = []
@@ -31,76 +52,107 @@ def validate_rules() -> dict[int, dict]:
 
     for path in rule_files:
         try:
-            tree = ET.parse(path)
+            fragment = parse_fragment(path)
         except ET.ParseError as exc:
             errors.append(f"{path.name}: XML parse error: {exc}")
             continue
 
-        root = tree.getroot()
-        if root.tag != "group" or not root.attrib.get("name"):
-            errors.append(f"{path.name}: root element must be <group name='...'>")
+        groups = [el for el in fragment if el.tag == "group"]
+        if not groups:
+            errors.append(f"{path.name}: expected at least one <group name='...'>")
+        for root in groups:
+            if not root.attrib.get("name"):
+                errors.append(f"{path.name}: <group> missing name attribute")
 
-        for rule_el in root.findall("rule"):
-            raw_id = rule_el.attrib.get("id", "")
-            raw_level = rule_el.attrib.get("level", "")
+            for rule_el in root.findall("rule"):
+                raw_id = rule_el.attrib.get("id", "")
+                raw_level = rule_el.attrib.get("level", "")
 
-            if not raw_id.isdigit():
-                errors.append(f"{path.name}: non-integer rule id {raw_id!r}")
-                continue
-            rule_id = int(raw_id)
+                if not raw_id.isdigit():
+                    errors.append(f"{path.name}: non-integer rule id {raw_id!r}")
+                    continue
+                rule_id = int(raw_id)
 
-            if not (100000 <= rule_id <= 120000):
-                errors.append(
-                    f"{path.name}: rule {rule_id} outside Wazuh custom range 100000-120000"
-                )
-            if rule_id in seen_ids:
-                errors.append(f"{path.name}: duplicate rule id {rule_id}")
+                if not (100000 <= rule_id <= 120000):
+                    errors.append(
+                        f"{path.name}: rule {rule_id} outside Wazuh custom range 100000-120000"
+                    )
+                if rule_id in seen_ids:
+                    errors.append(f"{path.name}: duplicate rule id {rule_id}")
 
-            if not raw_level.isdigit() or not (0 <= int(raw_level) <= 15):
-                errors.append(
-                    f"{path.name}: rule {rule_id} has invalid level {raw_level!r} (expected 0-15)"
-                )
+                if not raw_level.isdigit() or not (0 <= int(raw_level) <= 15):
+                    errors.append(
+                        f"{path.name}: rule {rule_id} has invalid level {raw_level!r} (expected 0-15)"
+                    )
 
-            desc = rule_el.find("description")
-            if desc is None or not (desc.text and desc.text.strip()):
-                errors.append(f"{path.name}: rule {rule_id} missing <description>")
+                desc = rule_el.find("description")
+                if desc is None or not (desc.text and desc.text.strip()):
+                    errors.append(f"{path.name}: rule {rule_id} missing <description>")
 
-            regexes = []
-            for rx in rule_el.findall("regex"):
-                pattern = rx.text or ""
-                try:
-                    compiled = re.compile(pattern)
-                    regexes.append(compiled)
-                except re.error as exc:
-                    errors.append(f"{path.name}: rule {rule_id} invalid regex: {exc}")
-
-            fields = []
-            for fld in rule_el.findall("field"):
-                pattern = fld.text or ""
-                try:
-                    fields.append((fld.attrib.get("name", ""), re.compile(pattern)))
-                except re.error as exc:
-                    errors.append(f"{path.name}: rule {rule_id} invalid field regex: {exc}")
-
-            mitre_ids = []
-            mitre_el = rule_el.find("mitre")
-            if mitre_el is not None:
-                for mid in mitre_el.findall("id"):
-                    val = (mid.text or "").strip()
-                    if not MITRE_RE.match(val):
-                        errors.append(
-                            f"{path.name}: rule {rule_id} invalid MITRE ATT&CK ID {val!r}"
+                regexes = []
+                for rx in rule_el.findall("regex"):
+                    pattern = rx.text or ""
+                    try:
+                        compiled = re.compile(pattern)
+                        regexes.append(
+                            {
+                                "pattern": compiled,
+                                "negate": rx.attrib.get("negate", "no") == "yes",
+                            }
                         )
-                    mitre_ids.append(val)
+                    except re.error as exc:
+                        errors.append(f"{path.name}: rule {rule_id} invalid regex: {exc}")
 
-            seen_ids[rule_id] = {
-                "file": path.name,
-                "level": int(raw_level) if raw_level.isdigit() else -1,
-                "description": desc.text.strip() if desc is not None and desc.text else "",
-                "regexes": regexes,
-                "fields": fields,
-                "mitre": mitre_ids,
-            }
+                fields = []
+                for fld in rule_el.findall("field"):
+                    pattern = fld.text or ""
+                    try:
+                        fields.append(
+                            {
+                                "name": fld.attrib.get("name", ""),
+                                "pattern": re.compile(pattern),
+                                "negate": fld.attrib.get("negate", "no") == "yes",
+                            }
+                        )
+                    except re.error as exc:
+                        errors.append(f"{path.name}: rule {rule_id} invalid field regex: {exc}")
+
+                mitre_ids = []
+                mitre_el = rule_el.find("mitre")
+                if mitre_el is not None:
+                    for mid in mitre_el.findall("id"):
+                        val = (mid.text or "").strip()
+                        if not MITRE_RE.match(val):
+                            errors.append(
+                                f"{path.name}: rule {rule_id} invalid MITRE ATT&CK ID {val!r}"
+                            )
+                        mitre_ids.append(val)
+
+                if rule_id not in PARENT_RULE_IDS and not mitre_ids:
+                    errors.append(f"{path.name}: detection rule {rule_id} missing MITRE ATT&CK id")
+
+                parents: list[int] = []
+                for sid_el in rule_el.findall("if_sid"):
+                    for part in (sid_el.text or "").split(","):
+                        part = part.strip()
+                        if part.isdigit():
+                            parents.append(int(part))
+
+                seen_ids[rule_id] = {
+                    "file": path.name,
+                    "level": int(raw_level) if raw_level.isdigit() else -1,
+                    "description": desc.text.strip() if desc is not None and desc.text else "",
+                    "regexes": regexes,
+                    "fields": fields,
+                    "mitre": mitre_ids,
+                    "parents": parents,
+                    "decoded_as": (rule_el.findtext("decoded_as") or "").strip(),
+                }
+
+    for rule_id, meta in seen_ids.items():
+        for parent in meta["parents"]:
+            if parent not in seen_ids:
+                errors.append(f"rule {rule_id} references missing parent if_sid {parent}")
 
     if errors:
         raise SystemExit("Rule validation failed:\n" + "\n".join(errors))
@@ -117,22 +169,29 @@ def validate_decoders() -> list[str]:
 
     for path in decoder_files:
         try:
-            tree = ET.parse(path)
+            fragment = parse_fragment(path)
         except ET.ParseError as exc:
             errors.append(f"{path.name}: XML parse error: {exc}")
             continue
 
-        root = tree.getroot()
-        if root.tag != "decoder" or not root.attrib.get("name"):
+        decoders = [el for el in fragment if el.tag == "decoder"]
+        if not decoders:
             errors.append(f"{path.name}: root element must be <decoder name='...'>")
             continue
 
-        decoder_names.append(root.attrib["name"])
-        for rx in root.findall("regex"):
-            try:
-                re.compile(rx.text or "")
-            except re.error as exc:
-                errors.append(f"{path.name}: invalid decoder regex: {exc}")
+        for root in decoders:
+            name = root.attrib.get("name", "")
+            if not name:
+                errors.append(f"{path.name}: decoder missing name attribute")
+                continue
+            if name in decoder_names:
+                errors.append(f"{path.name}: duplicate decoder name {name}")
+            decoder_names.append(name)
+            for rx in list(root.findall("regex")) + list(root.findall("prematch")):
+                try:
+                    re.compile(rx.text or "")
+                except re.error as exc:
+                    errors.append(f"{path.name}: invalid decoder regex: {exc}")
 
     if errors:
         raise SystemExit("Decoder validation failed:\n" + "\n".join(errors))
@@ -166,6 +225,7 @@ def validate_misp(rule_ids: set[int]) -> tuple[dict, dict]:
             errors.append(f"Duplicate UUID: {uid}")
         seen_uuids.add(uid)
 
+    seen_values: set[str] = set()
     for idx, entry in enumerate(cluster.get("values", [])):
         uid = entry.get("uuid", "")
         if not UUID_V4_RE.match(uid):
@@ -173,6 +233,11 @@ def validate_misp(rule_ids: set[int]) -> tuple[dict, dict]:
         if uid in seen_uuids:
             errors.append(f"Duplicate UUID in cluster.values[{idx}]: {uid}")
         seen_uuids.add(uid)
+
+        value = entry.get("value", "")
+        if value in seen_values:
+            errors.append(f"cluster.values[{idx}] duplicate value {value!r}")
+        seen_values.add(value)
 
         if not entry.get("value") or not entry.get("description"):
             errors.append(f"cluster.values[{idx}] missing value or description")

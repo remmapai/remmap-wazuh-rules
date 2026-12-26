@@ -1,0 +1,646 @@
+{
+  "positive": [
+    {
+      "name": "RemMap::MCP_Unencrypted_HTTP",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::MCP_Unencrypted_HTTP\",\"msg\":\"Plaintext HTTP MCP (streamable-http) traffic to mcp.example/mcp\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100601
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::MCP_External_Endpoint",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::MCP_External_Endpoint\",\"msg\":\"Unapproved external MCP endpoint mcp.example/mcp contacted by 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100602
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::A2A_External_Discovery",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::A2A_External_Discovery\",\"msg\":\"External A2A Agent Card discovery to agents.example/.well-known/agent.json from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100603
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::A2A_Unencrypted_Task",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::A2A_Unencrypted_Task\",\"msg\":\"Plaintext HTTP A2A task request (tasks/send) to agents.example/a2a\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100604
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::Shadow_AI_Egress",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Shadow_AI_Egress\",\"msg\":\"Unapproved LLM API egress (openai) to api.openai.com via tls-sni from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100605
+      ],
+      "reject": [
+        100606
+      ]
+    },
+    {
+      "name": "RemMap::Shadow_AI_Burst_Egress",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Shadow_AI_Burst_Egress\",\"msg\":\"Burst of 25 unapproved LLM API sessions from 192.0.2.10 (latest: api.openai.com)\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100606
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::DNS_High_Entropy_Label",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::DNS_High_Entropy_Label\",\"msg\":\"High-entropy DNS label (len=52, entropy=4.21) for tun.example from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100607
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::DNS_TXT_Tunnel_Burst",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::DNS_TXT_Tunnel_Burst\",\"msg\":\"DNS TXT/NULL query burst (30 queries) to tun.example from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100608
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::DNS_Subdomain_Cardinality_Spike",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::DNS_Subdomain_Cardinality_Spike\",\"msg\":\"DNS subdomain cardinality spike (80 unique labels) for tun.example from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100609
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::DNS_Unauthorized_DoH",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::DNS_Unauthorized_DoH\",\"msg\":\"Unauthorized DNS-over-HTTPS (DoH) session to dns.example from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100610
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::Net_Unexpected_BGP_Peer",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Net_Unexpected_BGP_Peer\",\"msg\":\"Unexpected BGP peer connection on TCP/179 between 192.0.2.10 and 198.51.100.20\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100611
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::Net_Plaintext_SNMP",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Net_Plaintext_SNMP\",\"msg\":\"Unencrypted SNMPv2c GET from 192.0.2.10 to 198.51.100.20 (community [REDACTED])\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100612
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::Net_Telnet_Management",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Net_Telnet_Management\",\"msg\":\"Plaintext Telnet management session from 192.0.2.10 to 198.51.100.20\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100613
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::Cloud_IMDSv1_Credential_Access",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Cloud_IMDSv1_Credential_Access\",\"msg\":\"AWS IMDSv1 credential metadata access (/latest/meta-data/iam/security-credentials/role) without session token from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100614
+      ],
+      "reject": []
+    },
+    {
+      "name": "RemMap::Cred_Plaintext_API_Key_HTTP",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Cred_Plaintext_API_Key_HTTP\",\"msg\":\"Plaintext aws_access_key detected in unencrypted HTTP header:Authorization (value [REDACTED]) from 192.0.2.10 to 198.51.100.20\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "expect": [
+        100600,
+        100615
+      ],
+      "reject": []
+    },
+    {
+      "name": "zeek notice tsv shadow ai",
+      "log": "1766700000.123456\tCHhAvVGS1DHFjwGM9\t192.0.2.10\t51515\t198.51.100.20\t443\t-\tRemMap::Shadow_AI_Egress\tUnapproved LLM API egress (anthropic) to api.anthropic.com via tls-sni from 192.0.2.10\t-\t192.0.2.10\tzeek\tNotice::ACTION_LOG\t3600.000000",
+      "expect": [
+        100605
+      ],
+      "reject": [
+        100606
+      ]
+    },
+    {
+      "name": "ai protocol plaintext mcp",
+      "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40000,\"id.resp_h\":\"198.51.100.30\",\"id.resp_p\":80,\"protocol\":\"mcp\",\"transport\":\"streamable-http\",\"http_method\":\"POST\",\"host\":\"mcp.example\",\"uri\":\"/mcp\",\"jsonrpc_method\":\"tools/call\",\"has_session_id\":true,\"encrypted\":false}",
+      "expect": [
+        100620,
+        100621
+      ],
+      "reject": [
+        100622,
+        100623
+      ]
+    },
+    {
+      "name": "ai protocol a2a card",
+      "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40000,\"id.resp_h\":\"198.51.100.30\",\"id.resp_p\":443,\"protocol\":\"a2a\",\"transport\":\"agent-card\",\"http_method\":\"GET\",\"host\":\"agents.example\",\"uri\":\"/.well-known/agent.json\",\"has_session_id\":false,\"encrypted\":true}",
+      "expect": [
+        100620,
+        100622
+      ],
+      "reject": [
+        100621,
+        100623
+      ]
+    },
+    {
+      "name": "ai protocol plaintext a2a task",
+      "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40000,\"id.resp_h\":\"198.51.100.30\",\"id.resp_p\":80,\"protocol\":\"a2a\",\"transport\":\"http-jsonrpc\",\"http_method\":\"POST\",\"host\":\"agents.example\",\"uri\":\"/a2a\",\"jsonrpc_method\":\"tasks/send\",\"has_session_id\":false,\"encrypted\":false}",
+      "expect": [
+        100620,
+        100623
+      ],
+      "reject": [
+        100621,
+        100622
+      ]
+    },
+    {
+      "name": "llm egress unapproved",
+      "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40001,\"id.resp_h\":\"198.51.100.40\",\"id.resp_p\":443,\"provider\":\"openai\",\"domain\":\"api.openai.com\",\"channel\":\"tls-sni\",\"approved\":false}",
+      "expect": [
+        100624,
+        100625
+      ],
+      "reject": []
+    },
+    {
+      "name": "aws UpdateAssumeRolePolicy",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"UpdateAssumeRolePolicy\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":{\"roleName\":\"app-role\"}}",
+      "expect": [
+        100630,
+        100631
+      ],
+      "reject": [
+        100632
+      ]
+    },
+    {
+      "name": "aws AttachRolePolicy AdministratorAccess",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"AttachRolePolicy\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":{\"roleName\":\"app-role\",\"policyArn\":\"arn:aws:iam::aws:policy/AdministratorAccess\"}}",
+      "expect": [
+        100632
+      ],
+      "reject": [
+        100631
+      ]
+    },
+    {
+      "name": "aws root CreateAccessKey",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"Root\",\"arn\":\"arn:aws:iam::123456789012:root\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"CreateAccessKey\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":null}",
+      "expect": [
+        100633
+      ],
+      "reject": [
+        100634
+      ]
+    },
+    {
+      "name": "aws CreateAccessKey named user",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"CreateAccessKey\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":{\"userName\":\"bob\"}}",
+      "expect": [
+        100634
+      ],
+      "reject": [
+        100633
+      ]
+    },
+    {
+      "name": "aws StopLogging",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"cloudtrail.amazonaws.com\",\"eventName\":\"StopLogging\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":{\"name\":\"org-trail\"}}",
+      "expect": [
+        100635
+      ],
+      "reject": [
+        100636
+      ]
+    },
+    {
+      "name": "aws DeleteTrail",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"cloudtrail.amazonaws.com\",\"eventName\":\"DeleteTrail\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":{\"name\":\"org-trail\"}}",
+      "expect": [
+        100636
+      ],
+      "reject": [
+        100635
+      ]
+    },
+    {
+      "name": "aws PutRolePolicy wildcard",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"PutRolePolicy\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":{\"roleName\":\"app-role\",\"policyName\":\"inline\",\"policyDocument\":\"{\\\"Statement\\\":[{\\\"Effect\\\":\\\"Allow\\\",\\\"Action\\\":\\\"*\\\",\\\"Resource\\\":\\\"*\\\"}]}\"}}",
+      "expect": [
+        100637
+      ],
+      "reject": []
+    },
+    {
+      "name": "gcp SetIamPolicy owner",
+      "log": "{\"protoPayload\":{\"@type\":\"type.googleapis.com/google.cloud.audit.AuditLog\",\"methodName\":\"SetIamPolicy\",\"serviceName\":\"cloudresourcemanager.googleapis.com\",\"request\":{\"policy\":{\"bindings\":[{\"role\":\"roles/owner\",\"members\":[\"user:dev@example.com\"]}]}}},\"logName\":\"projects/example-project/logs/cloudaudit.googleapis.com%2Factivity\"}",
+      "expect": [
+        100640,
+        100641
+      ],
+      "reject": [
+        100642
+      ]
+    },
+    {
+      "name": "gcp CreateServiceAccountKey",
+      "log": "{\"protoPayload\":{\"@type\":\"type.googleapis.com/google.cloud.audit.AuditLog\",\"methodName\":\"google.iam.admin.v1.CreateServiceAccountKey\",\"serviceName\":\"iam.googleapis.com\"},\"logName\":\"projects/example-project/logs/cloudaudit.googleapis.com%2Factivity\"}",
+      "expect": [
+        100642
+      ],
+      "reject": [
+        100641
+      ]
+    },
+    {
+      "name": "azure owner assignment",
+      "log": "{\"operationName\":\"Microsoft.Authorization/roleAssignments/write\",\"category\":\"Administrative\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/11111111-1111-1111-1111-111111111111\",\"resultType\":\"Success\",\"properties\":{\"requestbody\":\"{\\\"RoleDefinitionId\\\":\\\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\\\",\\\"PrincipalId\\\":\\\"22222222-2222-2222-2222-222222222222\\\"}\"}}",
+      "expect": [
+        100645,
+        100646
+      ],
+      "reject": [
+        100647
+      ]
+    },
+    {
+      "name": "azure federated credential",
+      "log": "{\"operationName\":\"Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write\",\"category\":\"Administrative\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/app/federatedIdentityCredentials/gh\",\"resultType\":\"Success\"}",
+      "expect": [
+        100647
+      ],
+      "reject": [
+        100646
+      ]
+    },
+    {
+      "name": "cisco bgp down",
+      "log": "Dec 20 12:00:00 router1 %BGP-5-ADJCHANGE: neighbor 198.51.100.2 Down BGP Notification sent",
+      "expect": [
+        100660,
+        100663
+      ],
+      "reject": [
+        100664
+      ]
+    },
+    {
+      "name": "junos bgp idle",
+      "log": "Dec 20 12:00:00 router2 rpd[1234]: RPD_BGP_NEIGHBOR_STATE_CHANGED: BGP peer 198.51.100.2 (External AS 64500) changed state from Established to Idle (event RecvNotify)",
+      "expect": [
+        100661,
+        100664
+      ],
+      "reject": [
+        100663
+      ]
+    },
+    {
+      "name": "cisco bgp badauth",
+      "log": "Dec 20 12:00:00 router1 %TCP-6-BADAUTH: No MD5 digest from 198.51.100.2(179) to 192.0.2.1(23456)",
+      "expect": [
+        100665
+      ],
+      "reject": []
+    },
+    {
+      "name": "cisco ospf auth",
+      "log": "Dec 20 12:00:00 router1 %OSPF-4-ERRRCV: Received invalid packet: mismatch authentication type. Input packet specified type 0, we use type 2",
+      "expect": [
+        100666
+      ],
+      "reject": []
+    },
+    {
+      "name": "cisco ospf init",
+      "log": "Dec 20 12:00:00 router1 %OSPF-5-ADJCHG: Process 1, Nbr 10.0.0.2 on GigabitEthernet0/0 from LOADING to INIT, Neighbor Down",
+      "expect": [
+        100667
+      ],
+      "reject": []
+    },
+    {
+      "name": "snmp community change",
+      "log": "Dec 20 12:00:00 router1 %PARSER-5-CFGLOG_LOGGEDCMD: User:netops logged command:snmp-server community monitor RO",
+      "expect": [
+        100668
+      ],
+      "reject": []
+    },
+    {
+      "name": "priv 15 user",
+      "log": "Dec 20 12:00:00 router1 %PARSER-5-CFGLOG_LOGGEDCMD: User:netops logged command:username backup privilege 15 secret 5 [REDACTED]",
+      "expect": [
+        100669
+      ],
+      "reject": []
+    },
+    {
+      "name": "copy running-config tftp",
+      "log": "Dec 20 12:00:00 router1 %PARSER-5-CFGLOG_LOGGEDCMD: User:netops logged command:copy running-config tftp://198.51.100.80/run.cfg",
+      "expect": [
+        100670
+      ],
+      "reject": []
+    },
+    {
+      "name": "aaa disabled",
+      "log": "Dec 20 12:00:00 router1 %PARSER-5-CFGLOG_LOGGEDCMD: User:netops logged command:no aaa new-model",
+      "expect": [
+        100671
+      ],
+      "reject": []
+    },
+    {
+      "name": "frr bgp down",
+      "log": "Dec 20 12:00:00 host bgpd[456]: %BGP-5-ADJCHANGE: neighbor 198.51.100.9 Down Peer closed the session",
+      "expect": [
+        100662,
+        100663
+      ],
+      "reject": []
+    },
+    {
+      "name": "k8s cluster-admin binding",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"clusterrolebindings\",\"apiGroup\":\"rbac.authorization.k8s.io\",\"name\":\"dev-admin\"},\"responseStatus\":{\"code\":201},\"requestObject\":{\"kind\":\"ClusterRoleBinding\",\"roleRef\":{\"apiGroup\":\"rbac.authorization.k8s.io\",\"kind\":\"ClusterRole\",\"name\":\"cluster-admin\"}}}",
+      "expect": [
+        100680,
+        100681
+      ],
+      "reject": [
+        100682
+      ]
+    },
+    {
+      "name": "k8s privileged pod",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"pods\",\"namespace\":\"default\",\"name\":\"debug\"},\"responseStatus\":{\"code\":201},\"requestObject\":{\"kind\":\"Pod\",\"spec\":{\"containers\":[{\"name\":\"c\",\"securityContext\":{\"privileged\":true}}]}}}",
+      "expect": [
+        100682
+      ],
+      "reject": [
+        100683
+      ]
+    },
+    {
+      "name": "k8s hostpath pod",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"pods\",\"namespace\":\"default\",\"name\":\"hostmount\"},\"responseStatus\":{\"code\":201},\"requestObject\":{\"kind\":\"Pod\",\"spec\":{\"volumes\":[{\"name\":\"host\",\"hostPath\":{\"path\":\"/var/lib/kubelet\"}}]}}}",
+      "expect": [
+        100683
+      ],
+      "reject": [
+        100682
+      ]
+    },
+    {
+      "name": "k8s exec kube-system",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"pods\",\"namespace\":\"kube-system\",\"name\":\"coredns\",\"subresource\":\"exec\"},\"responseStatus\":{\"code\":101}}",
+      "expect": [
+        100684
+      ],
+      "reject": []
+    },
+    {
+      "name": "k8s webhook delete",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"delete\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"validatingwebhookconfigurations\",\"name\":\"policy-webhook\"},\"responseStatus\":{\"code\":200}}",
+      "expect": [
+        100685
+      ],
+      "reject": []
+    }
+  ],
+  "negative": [
+    {
+      "name": "benign zeek conn json",
+      "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.resp_h\":\"198.51.100.20\",\"proto\":\"tcp\"}",
+      "reject": [
+        100600,
+        100601,
+        100605,
+        100620,
+        100624
+      ]
+    },
+    {
+      "name": "shadow burst does not also count as single egress only check",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::Shadow_AI_Burst_Egress\",\"msg\":\"Burst of 25 unapproved LLM API sessions from 192.0.2.10\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}",
+      "reject": [
+        100605
+      ]
+    },
+    {
+      "name": "approved llm egress",
+      "log": "{\"ts\":1,\"uid\":\"C\",\"provider\":\"openai\",\"domain\":\"api.openai.com\",\"channel\":\"tls-sni\",\"approved\":true}",
+      "reject": [
+        100625
+      ]
+    },
+    {
+      "name": "encrypted mcp protocol",
+      "log": "{\"ts\":1,\"protocol\":\"mcp\",\"transport\":\"streamable-http\",\"encrypted\":true,\"host\":\"mcp.example\"}",
+      "reject": [
+        100621
+      ]
+    },
+    {
+      "name": "aws AttachRolePolicy readonly",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"AttachRolePolicy\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":{\"roleName\":\"app-role\",\"policyArn\":\"arn:aws:iam::aws:policy/ReadOnlyAccess\"}}",
+      "reject": [
+        100632
+      ]
+    },
+    {
+      "name": "aws CreateAccessKey self without target",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"CreateAccessKey\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":null}",
+      "reject": [
+        100633,
+        100634
+      ]
+    },
+    {
+      "name": "aws DescribeInstances",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"DescribeInstances\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":null}",
+      "reject": [
+        100631,
+        100632,
+        100633,
+        100634,
+        100635,
+        100636,
+        100637
+      ]
+    },
+    {
+      "name": "gcp viewer grant",
+      "log": "{\"protoPayload\":{\"methodName\":\"SetIamPolicy\",\"request\":{\"policy\":{\"bindings\":[{\"role\":\"roles/viewer\",\"members\":[\"user:dev@example.com\"]}]}}},\"logName\":\"projects/example-project/logs/cloudaudit.googleapis.com%2Factivity\"}",
+      "reject": [
+        100641
+      ]
+    },
+    {
+      "name": "azure contributor assignment",
+      "log": "{\"operationName\":\"Microsoft.Authorization/roleAssignments/write\",\"category\":\"Administrative\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/1\",\"properties\":{\"requestbody\":\"{\\\"RoleDefinitionId\\\":\\\"/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c\\\"}\"}}",
+      "reject": [
+        100646
+      ]
+    },
+    {
+      "name": "bgp adjacency up",
+      "log": "Dec 20 12:00:00 router1 %BGP-5-ADJCHANGE: neighbor 198.51.100.2 Up",
+      "reject": [
+        100663
+      ]
+    },
+    {
+      "name": "junos bgp established",
+      "log": "Dec 20 12:00:00 router2 rpd[1234]: RPD_BGP_NEIGHBOR_STATE_CHANGED: BGP peer 198.51.100.2 (External AS 64500) changed state from OpenConfirm to Established",
+      "reject": [
+        100664
+      ]
+    },
+    {
+      "name": "copy running-config startup-config",
+      "log": "Dec 20 12:00:00 router1 %PARSER-5-CFGLOG_LOGGEDCMD: User:netops logged command:copy running-config startup-config",
+      "reject": [
+        100670
+      ]
+    },
+    {
+      "name": "username privilege 1",
+      "log": "Dec 20 12:00:00 router1 %PARSER-5-CFGLOG_LOGGEDCMD: User:netops logged command:username guest privilege 1 secret 5 [REDACTED]",
+      "reject": [
+        100669
+      ]
+    },
+    {
+      "name": "k8s denied cluster-admin",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"clusterrolebindings\",\"name\":\"dev-admin\"},\"responseStatus\":{\"code\":403},\"requestObject\":{\"roleRef\":{\"name\":\"cluster-admin\"}}}",
+      "reject": [
+        100681
+      ]
+    },
+    {
+      "name": "k8s exec default namespace",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"pods\",\"namespace\":\"default\",\"name\":\"web\",\"subresource\":\"exec\"},\"responseStatus\":{\"code\":101}}",
+      "reject": [
+        100684
+      ]
+    },
+    {
+      "name": "k8s pod get",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"get\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"pods\",\"namespace\":\"default\",\"name\":\"web\"},\"responseStatus\":{\"code\":200}}",
+      "reject": [
+        100681,
+        100682,
+        100683,
+        100684,
+        100685
+      ]
+    },
+    {
+      "name": "k8s mutating webhook get",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"get\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"mutatingwebhookconfigurations\",\"name\":\"policy-webhook\"},\"responseStatus\":{\"code\":200}}",
+      "reject": [
+        100685
+      ]
+    }
+  ],
+  "decoder_positive": [
+    {
+      "name": "notice",
+      "decoder": "remmap-zeek-notice-json",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CHhAvVGS1DHFjwGM9\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":51515,\"id.resp_h\":\"198.51.100.20\",\"id.resp_p\":80,\"fuid\":\"F1\",\"note\":\"RemMap::MCP_Unencrypted_HTTP\",\"msg\":\"Plaintext HTTP MCP\",\"sub\":\"RemMap\",\"src\":\"192.0.2.10\",\"peer_descr\":\"zeek\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0}"
+    },
+    {
+      "name": "ai protocol",
+      "decoder": "remmap-zeek-ai-protocol-json",
+      "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40000,\"id.resp_h\":\"198.51.100.30\",\"id.resp_p\":80,\"protocol\":\"mcp\",\"transport\":\"streamable-http\",\"http_method\":\"POST\",\"host\":\"mcp.example\",\"uri\":\"/mcp\",\"jsonrpc_method\":\"tools/call\",\"has_session_id\":true,\"encrypted\":false}"
+    },
+    {
+      "name": "llm",
+      "decoder": "remmap-zeek-llm-egress-json",
+      "log": "{\"ts\":1766700000.1,\"uid\":\"Cabc\",\"id.orig_h\":\"192.0.2.10\",\"id.orig_p\":40001,\"id.resp_h\":\"198.51.100.40\",\"id.resp_p\":443,\"provider\":\"openai\",\"domain\":\"api.openai.com\",\"channel\":\"tls-sni\",\"approved\":false}"
+    },
+    {
+      "name": "cloudtrail",
+      "decoder": "remmap-cloudtrail-json",
+      "log": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"userName\":\"alice\",\"arn\":\"arn:aws:iam::123456789012:user/alice\"},\"eventTime\":\"2026-12-20T12:00:00Z\",\"eventSource\":\"cloudtrail.amazonaws.com\",\"eventName\":\"StopLogging\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.10\",\"requestParameters\":null}"
+    },
+    {
+      "name": "gcp",
+      "decoder": "remmap-gcp-audit-json",
+      "log": "{\"protoPayload\":{\"@type\":\"type.googleapis.com/google.cloud.audit.AuditLog\",\"methodName\":\"SetIamPolicy\",\"serviceName\":\"cloudresourcemanager.googleapis.com\",\"request\":{\"policy\":{\"bindings\":[{\"role\":\"roles/owner\",\"members\":[\"user:dev@example.com\"]}]}}},\"logName\":\"projects/example-project/logs/cloudaudit.googleapis.com%2Factivity\"}"
+    },
+    {
+      "name": "azure",
+      "decoder": "remmap-azure-activity-json",
+      "log": "{\"operationName\":\"Microsoft.Authorization/roleAssignments/write\",\"category\":\"Administrative\",\"resourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleAssignments/11111111-1111-1111-1111-111111111111\",\"resultType\":\"Success\",\"properties\":{\"requestbody\":\"{\\\"RoleDefinitionId\\\":\\\"/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Authorization/roleDefinitions/8e3af657-a8ff-443c-a75c-2fe8c4bcb635\\\",\\\"PrincipalId\\\":\\\"22222222-2222-2222-2222-222222222222\\\"}\"}}"
+    },
+    {
+      "name": "k8s",
+      "decoder": "remmap-k8s-audit-json",
+      "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"create\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"pods\",\"namespace\":\"default\",\"name\":\"web\"},\"responseStatus\":{\"code\":201}}"
+    },
+    {
+      "name": "cisco",
+      "decoder": "remmap-netinfra-cisco-like",
+      "log": "router1 %BGP-5-ADJCHANGE: neighbor 198.51.100.2 Down"
+    },
+    {
+      "name": "junos",
+      "decoder": "remmap-netinfra-junos",
+      "log": "rpd[1]: RPD_BGP_NEIGHBOR_STATE_CHANGED: BGP peer 198.51.100.2 changed state from Established to Idle"
+    },
+    {
+      "name": "frr",
+      "decoder": "remmap-netinfra-frr",
+      "log": "bgpd[456]: %BGP-5-ADJCHANGE: neighbor 198.51.100.9 Down"
+    }
+  ],
+  "decoder_negative": [
+    {
+      "name": "plain syslog",
+      "decoder": "remmap-zeek-notice-json",
+      "log": "sshd[1]: Accepted publickey for svc from 192.0.2.10"
+    },
+    {
+      "name": "mcp audit not zeek",
+      "decoder": "remmap-cloudtrail-json",
+      "log": "{\"remmap_source\":\"mcp\",\"cmd\":\"id\"}"
+    },
+    {
+      "name": "benign dns",
+      "decoder": "remmap-netinfra-cisco-like",
+      "log": "unbound[123]: query: A remmap.com NOERROR"
+    }
+  ]
+}

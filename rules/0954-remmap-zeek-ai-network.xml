@@ -1,0 +1,195 @@
+<!-- RemMap Wazuh Detection Rules: Zeek AI & Network Security notices and logs (IDs 100600-100629) -->
+<group name="remmap,zeek,ai_network,">
+  <rule id="100600" level="2">
+    <regex type="pcre2">RemMap::(?:MCP_Unencrypted_HTTP|MCP_External_Endpoint|A2A_External_Discovery|A2A_Unencrypted_Task|Shadow_AI_Egress|Shadow_AI_Burst_Egress|DNS_High_Entropy_Label|DNS_TXT_Tunnel_Burst|DNS_Subdomain_Cardinality_Spike|DNS_Unauthorized_DoH|Net_Telnet_Management|Net_Plaintext_SNMP|Net_Unexpected_BGP_Peer|Cloud_IMDSv1_Credential_Access|Cred_Plaintext_API_Key_HTTP)\b</regex>
+    <description>RemMap: Zeek notice from the remmap-zeek-ai-security package.</description>
+  </rule>
+
+  <rule id="100601" level="7">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::MCP_Unencrypted_HTTP\b</regex>
+    <description>RemMap Zeek: MCP traffic observed over unencrypted plaintext HTTP.</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100602" level="10">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::MCP_External_Endpoint\b</regex>
+    <description>RemMap Zeek: Internal host contacted an unapproved external MCP endpoint.</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100603" level="9">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::A2A_External_Discovery\b</regex>
+    <description>RemMap Zeek: Internal host fetched an external A2A Agent Card.</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100604" level="7">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::A2A_Unencrypted_Task\b</regex>
+    <description>RemMap Zeek: A2A task or message request sent over unencrypted plaintext HTTP.</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100605" level="10">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::Shadow_AI_Egress\b</regex>
+    <description>RemMap Zeek: Unapproved egress to an external LLM API provider (shadow AI).</description>
+    <mitre>
+      <id>T1567</id>
+    </mitre>
+  </rule>
+
+  <rule id="100606" level="12">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::Shadow_AI_Burst_Egress\b</regex>
+    <description>RemMap Zeek: Burst of unapproved LLM API sessions from a single source host.</description>
+    <mitre>
+      <id>T1567</id>
+    </mitre>
+  </rule>
+
+  <rule id="100607" level="11">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::DNS_High_Entropy_Label\b</regex>
+    <description>RemMap Zeek: DNS query with a long, high-entropy subdomain label (possible DNS tunneling).</description>
+    <mitre>
+      <id>T1071.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100608" level="12">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::DNS_TXT_Tunnel_Burst\b</regex>
+    <description>RemMap Zeek: Burst of DNS TXT/NULL queries from one source to one base domain.</description>
+    <mitre>
+      <id>T1071.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100609" level="11">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::DNS_Subdomain_Cardinality_Spike\b</regex>
+    <description>RemMap Zeek: Spike in unique DNS subdomains queried for one base domain.</description>
+    <mitre>
+      <id>T1071.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100610" level="9">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::DNS_Unauthorized_DoH\b</regex>
+    <description>RemMap Zeek: DNS-over-HTTPS session to a resolver that is not on the allowlist.</description>
+    <mitre>
+      <id>T1071.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100611" level="12">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::Net_Unexpected_BGP_Peer\b</regex>
+    <description>RemMap Zeek: BGP session on TCP/179 involving an unexpected peer.</description>
+    <mitre>
+      <id>T1584.008</id>
+    </mitre>
+  </rule>
+
+  <rule id="100612" level="8">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::Net_Plaintext_SNMP\b</regex>
+    <description>RemMap Zeek: Unencrypted SNMPv1 or SNMPv2c traffic observed (community redacted by Zeek).</description>
+    <mitre>
+      <id>T1040</id>
+    </mitre>
+  </rule>
+
+  <rule id="100613" level="8">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::Net_Telnet_Management\b</regex>
+    <description>RemMap Zeek: Plaintext Telnet management session established on TCP/23.</description>
+    <mitre>
+      <id>T1040</id>
+    </mitre>
+  </rule>
+
+  <rule id="100614" level="12">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::Cloud_IMDSv1_Credential_Access\b</regex>
+    <description>RemMap Zeek: Cloud instance metadata credential access (AWS IMDSv1, GCP metadata, or ECS task credentials).</description>
+    <mitre>
+      <id>T1552.005</id>
+    </mitre>
+  </rule>
+
+  <rule id="100615" level="12">
+    <if_sid>100600</if_sid>
+    <regex type="pcre2">RemMap::Cred_Plaintext_API_Key_HTTP\b</regex>
+    <description>RemMap Zeek: Plaintext API key or access token observed in unencrypted HTTP (value redacted by Zeek).</description>
+    <mitre>
+      <id>T1552.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100620" level="2">
+    <regex type="pcre2">"protocol"\s*:\s*"(?:mcp|a2a)"</regex>
+    <regex type="pcre2">"transport"\s*:\s*"(?:streamable-http|sse|agent-card|http-jsonrpc)"</regex>
+    <description>RemMap: Zeek remmap_ai_protocol JSON record (MCP or A2A).</description>
+  </rule>
+
+  <rule id="100621" level="6">
+    <if_sid>100620</if_sid>
+    <field name="protocol">^mcp$</field>
+    <field name="encrypted">^false$</field>
+    <description>RemMap Zeek: remmap_ai_protocol recorded plaintext MCP traffic.</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100622" level="5">
+    <if_sid>100620</if_sid>
+    <field name="protocol">^a2a$</field>
+    <field name="transport">^agent-card$</field>
+    <description>RemMap Zeek: remmap_ai_protocol recorded an A2A Agent Card discovery request.</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100623" level="6">
+    <if_sid>100620</if_sid>
+    <field name="protocol">^a2a$</field>
+    <field name="encrypted">^false$</field>
+    <field name="transport">^http-jsonrpc$</field>
+    <description>RemMap Zeek: remmap_ai_protocol recorded a plaintext A2A task request.</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100624" level="2">
+    <regex type="pcre2">"provider"\s*:\s*"[^"]+"</regex>
+    <regex type="pcre2">"approved"\s*:\s*(?:true|false)</regex>
+    <regex type="pcre2">"channel"\s*:\s*"[^"]+"</regex>
+    <description>RemMap: Zeek remmap_llm_egress JSON record.</description>
+  </rule>
+
+  <rule id="100625" level="8">
+    <if_sid>100624</if_sid>
+    <field name="approved">^false$</field>
+    <description>RemMap Zeek: remmap_llm_egress recorded unapproved LLM provider egress.</description>
+    <mitre>
+      <id>T1567</id>
+    </mitre>
+  </rule>
+</group>

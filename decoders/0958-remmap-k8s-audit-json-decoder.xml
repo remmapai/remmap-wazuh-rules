@@ -1,0 +1,5 @@
+<!-- RemMap Wazuh Decoder: Kubernetes API server audit events (audit.k8s.io) in JSON format -->
+<decoder name="remmap-k8s-audit-json">
+  <prematch type="pcre2">^\{"kind":"Event","apiVersion":"audit\.k8s\.io/v[0-9]+(?:(?:alpha|beta)[0-9]+)?","level":"</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

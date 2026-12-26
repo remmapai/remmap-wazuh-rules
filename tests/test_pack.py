@@ -2,14 +2,114 @@
 
 from __future__ import annotations
 
+import json
+import re
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import validate_pack as vp  # noqa: E402
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "log_samples.json"
+
+
+def flatten_json(obj, prefix: str = "") -> dict[str, str]:
+    out: dict[str, str] = {}
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            name = f"{prefix}.{key}" if prefix else str(key)
+            out.update(flatten_json(value, name))
+    elif isinstance(obj, list):
+        for idx, value in enumerate(obj):
+            name = f"{prefix}.{idx}" if prefix else str(idx)
+            out.update(flatten_json(value, name))
+        # Also expose list-of-object leaves under the parent path for simple checks.
+    else:
+        if isinstance(obj, bool):
+            out[prefix] = "true" if obj else "false"
+        elif obj is None:
+            out[prefix] = ""
+        else:
+            out[prefix] = str(obj)
+    return out
+
+
+def extract_fields(sample: str) -> dict[str, str]:
+    start = sample.find("{")
+    if start < 0:
+        return {}
+    try:
+        obj = json.loads(sample[start:])
+    except json.JSONDecodeError:
+        return {}
+    if not isinstance(obj, dict):
+        return {}
+    return flatten_json(obj)
+
+
+def load_decoders() -> list[tuple[str, re.Pattern[str] | None]]:
+    decoders: list[tuple[str, re.Pattern[str] | None]] = []
+    for path in sorted((ROOT / "decoders").glob("*.xml")):
+        fragment = vp.parse_fragment(path)
+        for dec in fragment:
+            if dec.tag != "decoder":
+                continue
+            pre = dec.find("prematch")
+            pattern = re.compile(pre.text or "") if pre is not None and pre.text else None
+            decoders.append((dec.attrib["name"], pattern))
+    return decoders
+
+
+class Engine:
+    """Small evaluator for the subset of Wazuh rule syntax used by this pack.
+
+    Conditions inside one rule are ANDed. if_sid lists are ORed. A child matches
+    only when at least one referenced parent matches. Field checks use flattened
+    JSON keys (dot notation), matching Wazuh JSON decoder field names.
+    """
+
+    def __init__(self, rules: dict[int, dict]) -> None:
+        self.rules = rules
+
+    def _conditions(self, rule: dict, sample: str, fields: dict[str, str]) -> bool:
+        for rx in rule["regexes"]:
+            hit = rx["pattern"].search(sample) is not None
+            if rx["negate"]:
+                if hit:
+                    return False
+            elif not hit:
+                return False
+        for fld in rule["fields"]:
+            value = fields.get(fld["name"])
+            hit = value is not None and fld["pattern"].search(value) is not None
+            if fld["negate"]:
+                if hit:
+                    return False
+            elif not hit:
+                return False
+        if rule["decoded_as"] and not rule["regexes"] and not rule["fields"]:
+            return False
+        if not rule["regexes"] and not rule["fields"] and not rule["parents"]:
+            return False
+        return True
+
+    def matches(self, rule_id: int, sample: str, fields: dict[str, str] | None = None, stack: tuple[int, ...] = ()) -> bool:
+        if rule_id in stack:
+            return False
+        rule = self.rules[rule_id]
+        fields = extract_fields(sample) if fields is None else fields
+        if rule["parents"]:
+            if not any(self.matches(parent, sample, fields, stack + (rule_id,)) for parent in rule["parents"]):
+                return False
+        return self._conditions(rule, sample, fields)
+
+    def fired(self, sample: str) -> set[int]:
+        fields = extract_fields(sample)
+        return {rid for rid in self.rules if self.matches(rid, sample, fields)}
 
 
 class TestWazuhAndMispPack(unittest.TestCase):
@@ -18,25 +118,95 @@ class TestWazuhAndMispPack(unittest.TestCase):
         cls.rules = vp.validate_rules()
         cls.decoders = vp.validate_decoders()
         cls.galaxy, cls.cluster = vp.validate_misp(set(cls.rules.keys()))
+        cls.engine = Engine(cls.rules)
+        cls.decoder_patterns = load_decoders()
+        cls.fixtures = json.loads(FIXTURES.read_text(encoding="utf-8"))
 
     def _matches_rule(self, rule_id: int, sample: str) -> bool:
         rule = self.rules[rule_id]
-        return any(rx.search(sample) for rx in rule["regexes"])
+        return any(rx["pattern"].search(sample) for rx in rule["regexes"])
+
+    def test_xml_well_formed(self) -> None:
+        for path in list((ROOT / "rules").glob("*.xml")) + list((ROOT / "decoders").glob("*.xml")):
+            vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertGreaterEqual(len(self.rules), 30)
-        self.assertLessEqual(len(self.rules), 50)
-        for rid in self.rules:
+        self.assertEqual(len(self.rules), 90)
+        baseline = [rid for rid in self.rules if rid <= 100599]
+        expanded = [rid for rid in self.rules if rid >= 100600]
+        self.assertEqual(len(baseline), 36)
+        self.assertEqual(len(expanded), 54)
+        for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
-            self.assertLessEqual(rid, 100599)
+        for rid in expanded:
+            self.assertLessEqual(rid, 100699)
+            self.assertGreaterEqual(rid, 100600)
+
+    def test_unique_rule_ids(self) -> None:
+        ids: list[int] = []
+        for path in sorted((ROOT / "rules").glob("*.xml")):
+            fragment = vp.parse_fragment(path)
+            for group in fragment:
+                for rule in group.findall("rule"):
+                    ids.append(int(rule.attrib["id"]))
+        self.assertEqual(len(ids), len(set(ids)))
 
     def test_decoders_present(self) -> None:
-        self.assertIn("remmap-mcp-json", self.decoders)
-        self.assertIn("remmap-mcp-syslog", self.decoders)
+        expected = {
+            "remmap-mcp-json",
+            "remmap-mcp-syslog",
+            "remmap-zeek-notice-json",
+            "remmap-zeek-ai-protocol-json",
+            "remmap-zeek-llm-egress-json",
+            "remmap-cloudtrail-json",
+            "remmap-gcp-audit-json",
+            "remmap-azure-activity-json",
+            "remmap-k8s-audit-json",
+            "remmap-netinfra-cisco-like",
+            "remmap-netinfra-junos",
+            "remmap-netinfra-frr",
+        }
+        self.assertEqual(set(self.decoders), expected)
+        self.assertEqual(len(self.decoders), 12)
 
     def test_misp_pack_integrity(self) -> None:
         self.assertEqual(self.galaxy["type"], "remmap-ai-security")
-        self.assertGreaterEqual(len(self.cluster["values"]), 10)
+        self.assertEqual(len(self.cluster["values"]), 25)
+        uuids = [self.galaxy["uuid"], self.cluster["uuid"]] + [v["uuid"] for v in self.cluster["values"]]
+        self.assertEqual(len(uuids), len(set(uuids)))
+
+    def test_mitre_ids_on_detection_rules(self) -> None:
+        for rid, rule in self.rules.items():
+            if rid in vp.PARENT_RULE_IDS:
+                continue
+            self.assertTrue(rule["mitre"], f"rule {rid} has no MITRE id")
+            for mid in rule["mitre"]:
+                self.assertRegex(mid, r"^T\d{4}(?:\.\d{3})?$")
+
+    def test_fixture_positive_rules_fire(self) -> None:
+        for case in self.fixtures["positive"]:
+            fired = self.engine.fired(case["log"])
+            for rid in case["expect"]:
+                self.assertIn(rid, fired, f"{case['name']}: expected rule {rid}, fired {sorted(fired)}")
+            for rid in case.get("reject", []):
+                self.assertNotIn(rid, fired, f"{case['name']}: rule {rid} should not fire, fired {sorted(fired)}")
+
+    def test_fixture_negative_rules_do_not_fire(self) -> None:
+        for case in self.fixtures["negative"]:
+            fired = self.engine.fired(case["log"])
+            for rid in case["reject"]:
+                self.assertNotIn(rid, fired, f"{case['name']}: rule {rid} false positive, fired {sorted(fired)}")
+
+    def test_decoder_prematch_fixtures(self) -> None:
+        patterns = {name: pat for name, pat in self.decoder_patterns}
+        for case in self.fixtures["decoder_positive"]:
+            pat = patterns[case["decoder"]]
+            self.assertIsNotNone(pat, case["decoder"])
+            self.assertIsNotNone(pat.search(case["log"]), f"{case['decoder']} should match {case['name']}")
+        for case in self.fixtures["decoder_negative"]:
+            pat = patterns[case["decoder"]]
+            self.assertIsNotNone(pat)
+            self.assertIsNone(pat.search(case["log"]), f"{case['decoder']} should not match {case['name']}")
 
     def test_ai_agent_mcp_positive_and_negative_samples(self) -> None:
         positives = {

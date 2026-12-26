@@ -3,12 +3,12 @@
     "RemMap Security Research (https://remmap.com)"
   ],
   "category": "ttp-patterns",
-  "description": "Curated TTP and detection pattern clusters covering AI agent/MCP abuse, CI/CD supply-chain attacks, container/Kubernetes escapes, and DNS/BGP/router integrity threats.",
+  "description": "Curated TTP and detection pattern clusters covering AI agent/MCP abuse, CI/CD supply-chain attacks, container/Kubernetes escapes, DNS/BGP/router integrity threats, Zeek AI and network notices, cloud IAM escalation and persistence, network-device syslog, and Kubernetes audit events.",
   "name": "RemMap AI & Infrastructure Security",
   "source": "https://github.com/remmapai/remmap-wazuh-rules",
   "type": "remmap-ai-security",
   "uuid": "8a1c6d32-5e4f-4b9a-8c23-2d6f9a8e5b02",
-  "version": 1,
+  "version": 2,
   "values": [
     {
       "uuid": "11c8a9f0-4a12-4e7b-9d11-a01b2c3d4e01",
@@ -243,6 +243,281 @@
         "refs": [
           "https://remmap.com/tools",
           "https://attack.mitre.org/techniques/T1565/001/"
+        ]
+      }
+    },
+    {
+      "uuid": "50563e64-4587-4395-9e4e-6c3d15c5539c",
+      "value": "Zeek MCP and A2A Plaintext or External Protocol Exposure",
+      "description": "Zeek notices for plaintext MCP or A2A traffic, unapproved external MCP endpoints, and external A2A Agent Card discovery.",
+      "meta": {
+        "mitre_attack": [
+          "T1071.001"
+        ],
+        "remmap_rule_ids": [
+          "100601",
+          "100602",
+          "100603",
+          "100604",
+          "100621",
+          "100622",
+          "100623"
+        ],
+        "severity": "medium",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1071/001/"
+        ]
+      }
+    },
+    {
+      "uuid": "182f50e5-1e29-4c8e-a155-6d21f13ef7ea",
+      "value": "Shadow AI Unapproved LLM Provider Egress",
+      "description": "Zeek notices or remmap_llm_egress records showing egress to an unapproved LLM API provider, including bursts from one source.",
+      "meta": {
+        "mitre_attack": [
+          "T1567"
+        ],
+        "remmap_rule_ids": [
+          "100605",
+          "100606",
+          "100625"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1567/"
+        ]
+      }
+    },
+    {
+      "uuid": "6f412f27-b340-4fe9-99e7-6ba22bdd513f",
+      "value": "Zeek DNS Tunneling, Cardinality Spike, and Unauthorized DoH",
+      "description": "Zeek notices for high-entropy DNS labels, TXT/NULL query bursts, unique-subdomain cardinality spikes, and DNS-over-HTTPS to resolvers outside the allowlist.",
+      "meta": {
+        "mitre_attack": [
+          "T1071.004"
+        ],
+        "remmap_rule_ids": [
+          "100607",
+          "100608",
+          "100609",
+          "100610"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1071/004/"
+        ]
+      }
+    },
+    {
+      "uuid": "f61dc46f-da13-4e4e-ad32-3c7953876516",
+      "value": "Zeek Unexpected BGP Peer and Cleartext Network Management",
+      "description": "Zeek notices for BGP sessions with unexpected peers and for plaintext Telnet or SNMPv1/v2c management traffic.",
+      "meta": {
+        "mitre_attack": [
+          "T1584.008",
+          "T1040"
+        ],
+        "remmap_rule_ids": [
+          "100611",
+          "100612",
+          "100613"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1584/008/"
+        ]
+      }
+    },
+    {
+      "uuid": "2df7ae64-484a-493b-b744-07ae323c5d87",
+      "value": "Cloud Instance Metadata and Plaintext API Key Exposure",
+      "description": "Zeek notices for cloud metadata credential access (AWS IMDSv1, GCP metadata, ECS task credentials) and plaintext API keys in unencrypted HTTP, with secret values redacted.",
+      "meta": {
+        "mitre_attack": [
+          "T1552.005",
+          "T1552.001"
+        ],
+        "remmap_rule_ids": [
+          "100614",
+          "100615"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1552/005/"
+        ]
+      }
+    },
+    {
+      "uuid": "b5082e28-5e48-41db-b9cb-9e69493b7f01",
+      "value": "AWS IAM Trust Policy and AdministratorAccess Escalation",
+      "description": "CloudTrail events that modify a role trust policy, attach AdministratorAccess, or write an inline policy with administrative or wildcard actions.",
+      "meta": {
+        "mitre_attack": [
+          "T1098.003"
+        ],
+        "remmap_rule_ids": [
+          "100631",
+          "100632",
+          "100637"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1098/003/"
+        ]
+      }
+    },
+    {
+      "uuid": "f9c94809-e84a-43d1-888b-ec5f83df42b0",
+      "value": "AWS Access Key Creation by Root or for a Named User",
+      "description": "CloudTrail CreateAccessKey events performed by the root user or targeting a named IAM user.",
+      "meta": {
+        "mitre_attack": [
+          "T1098.001"
+        ],
+        "remmap_rule_ids": [
+          "100633",
+          "100634"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1098/001/"
+        ]
+      }
+    },
+    {
+      "uuid": "fa2db7e7-6f1d-446b-807d-0b93c8cd804a",
+      "value": "AWS CloudTrail Logging Stopped or Trail Deleted",
+      "description": "CloudTrail StopLogging or DeleteTrail events that disable or remove audit logging.",
+      "meta": {
+        "mitre_attack": [
+          "T1562.008"
+        ],
+        "remmap_rule_ids": [
+          "100635",
+          "100636"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1562/008/"
+        ]
+      }
+    },
+    {
+      "uuid": "6f5e595d-ea11-4c6c-80a2-f490ffee66c4",
+      "value": "GCP Owner Grant and Service Account Key Creation",
+      "description": "Google Cloud audit events that set an IAM policy granting roles/owner or create a service account key.",
+      "meta": {
+        "mitre_attack": [
+          "T1098.003",
+          "T1098.001"
+        ],
+        "remmap_rule_ids": [
+          "100641",
+          "100642"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1098/003/"
+        ]
+      }
+    },
+    {
+      "uuid": "c4438402-0911-40bc-88a3-c8b7ade9af04",
+      "value": "Azure Owner Role Assignment and Federated Credential Injection",
+      "description": "Azure activity or directory audit events that assign the Owner role or add a federated identity credential.",
+      "meta": {
+        "mitre_attack": [
+          "T1098.003",
+          "T1098.001"
+        ],
+        "remmap_rule_ids": [
+          "100646",
+          "100647"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1098/003/"
+        ]
+      }
+    },
+    {
+      "uuid": "56ae5680-90d1-4bb8-a49e-cf37fe56cc51",
+      "value": "BGP and OSPF Neighbor Loss or Authentication Failure",
+      "description": "Cisco, Arista, Junos, or FRR syslog showing a BGP adjacency drop, a BGP authentication failure, or an OSPF authentication failure.",
+      "meta": {
+        "mitre_attack": [
+          "T1557"
+        ],
+        "remmap_rule_ids": [
+          "100663",
+          "100664",
+          "100665",
+          "100666",
+          "100667"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1557/"
+        ]
+      }
+    },
+    {
+      "uuid": "39a60dee-9e47-4450-8dfc-a07050cd4f88",
+      "value": "Network Device SNMP Community, Privilege-15 Account, or Configuration Export",
+      "description": "Network-device syslog or command accounting showing SNMP community changes, privilege-15 or super-user account creation, remote copies of the running configuration, or AAA/cleartext management weakening.",
+      "meta": {
+        "mitre_attack": [
+          "T1565.001",
+          "T1136.001",
+          "T1602.002",
+          "T1562.001"
+        ],
+        "remmap_rule_ids": [
+          "100668",
+          "100669",
+          "100670",
+          "100671"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1602/002/"
+        ]
+      }
+    },
+    {
+      "uuid": "96c61cf6-a993-4991-841a-7a34bc2ca2ca",
+      "value": "Kubernetes Audit cluster-admin Binding, Privileged or hostPath Pod, kube-system exec, Webhook Deletion",
+      "description": "Kubernetes audit events for cluster-admin ClusterRoleBinding changes, privileged or hostPath workloads, pods/exec in kube-system, and deletion of admission webhook configurations.",
+      "meta": {
+        "mitre_attack": [
+          "T1098",
+          "T1611",
+          "T1609",
+          "T1562.001"
+        ],
+        "remmap_rule_ids": [
+          "100681",
+          "100682",
+          "100683",
+          "100684",
+          "100685"
+        ],
+        "severity": "high",
+        "refs": [
+          "https://remmap.com/tools",
+          "https://attack.mitre.org/techniques/T1611/"
         ]
       }
     }

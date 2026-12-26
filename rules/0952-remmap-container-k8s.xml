@@ -3,6 +3,7 @@
   <rule id="100540" level="12">
     <if_group>syslog|docker|kubernetes|audit</if_group>
     <regex type="pcre2">(?i)(?:--privileged\b|"privileged"\s*:\s*true|privileged:\s*true)</regex>
+    <regex type="pcre2" negate="yes">"apiVersion"\s*:\s*"audit\.k8s\.io/</regex>
     <description>RemMap: Privileged container started with full host kernel access.</description>
     <mitre>
       <id>T1611</id>
@@ -48,6 +49,7 @@
   <rule id="100545" level="11">
     <if_group>syslog|kubernetes|audit</if_group>
     <regex type="pcre2">(?i)ClusterRoleBinding[^\n]*cluster-admin</regex>
+    <regex type="pcre2" negate="yes">"apiVersion"\s*:\s*"audit\.k8s\.io/</regex>
     <description>RemMap: Kubernetes ClusterRoleBinding referencing cluster-admin created or modified.</description>
     <mitre>
       <id>T1098</id>

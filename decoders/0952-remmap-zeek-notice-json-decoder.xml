@@ -1,0 +1,5 @@
+<!-- RemMap Wazuh Decoder: Zeek notice.log in JSON format (remmap-zeek-ai-security notices) -->
+<decoder name="remmap-zeek-notice-json">
+  <prematch type="pcre2">^\{"ts":[^\n]*"note":"RemMap::</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>
