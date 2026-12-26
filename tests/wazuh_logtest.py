@@ -34,6 +34,20 @@ def main() -> int:
             print("wazuh-logtest not available")
             return 1
 
+        ready = False
+        for _ in range(60):
+            probe = run(["docker", "exec", NAME, "test", "-d", "/var/ossec/etc/decoders"])
+            if probe.returncode == 0:
+                ready = True
+                break
+            time.sleep(2)
+        if not ready:
+            print("decoders directory not ready")
+            print(run(["docker", "logs", NAME]).stdout)
+            print(run(["docker", "logs", NAME]).stderr)
+            print(run(["docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}}", NAME]).stdout)
+            return 1
+
         for folder, dest in (("decoders", "/var/ossec/etc/decoders/"), ("rules", "/var/ossec/etc/rules/")):
             for path in sorted((ROOT / folder).glob("*.xml")):
                 copied = run(["docker", "cp", str(path), f"{NAME}:{dest}{path.name}"])
