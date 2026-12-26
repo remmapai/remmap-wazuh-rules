@@ -151,7 +151,9 @@ def validate_rules() -> dict[int, dict]:
 
     for rule_id, meta in seen_ids.items():
         for parent in meta["parents"]:
-            if parent not in seen_ids:
+            # 1002 is the built-in syslog bad-word rule. Notices whose names
+            # contain "unauthorized" are classified there before custom parents.
+            if parent not in seen_ids and parent != 1002:
                 errors.append(f"rule {rule_id} references missing parent if_sid {parent}")
 
     if errors:
