@@ -86,7 +86,7 @@
   </rule>
 
   <rule id="100610" level="9">
-    <if_sid>100600</if_sid>
+    <if_sid>100600,1002</if_sid>
     <regex type="pcre2">RemMap::DNS_Unauthorized_DoH\b</regex>
     <description>RemMap Zeek: DNS-over-HTTPS session to a resolver that is not on the allowlist.</description>
     <mitre>
