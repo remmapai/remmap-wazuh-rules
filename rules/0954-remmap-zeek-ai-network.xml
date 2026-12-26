@@ -148,8 +148,8 @@
 
   <rule id="100621" level="6">
     <if_sid>100620</if_sid>
-    <field name="protocol">^mcp$</field>
-    <field name="encrypted">^false$</field>
+    <field name="protocol" type="pcre2">^mcp$</field>
+    <field name="encrypted" type="pcre2">^false$</field>
     <description>RemMap Zeek: remmap_ai_protocol recorded plaintext MCP traffic.</description>
     <mitre>
       <id>T1071.001</id>
@@ -158,8 +158,8 @@
 
   <rule id="100622" level="5">
     <if_sid>100620</if_sid>
-    <field name="protocol">^a2a$</field>
-    <field name="transport">^agent-card$</field>
+    <field name="protocol" type="pcre2">^a2a$</field>
+    <field name="transport" type="pcre2">^agent-card$</field>
     <description>RemMap Zeek: remmap_ai_protocol recorded an A2A Agent Card discovery request.</description>
     <mitre>
       <id>T1071.001</id>
@@ -168,9 +168,9 @@
 
   <rule id="100623" level="6">
     <if_sid>100620</if_sid>
-    <field name="protocol">^a2a$</field>
-    <field name="encrypted">^false$</field>
-    <field name="transport">^http-jsonrpc$</field>
+    <field name="protocol" type="pcre2">^a2a$</field>
+    <field name="encrypted" type="pcre2">^false$</field>
+    <field name="transport" type="pcre2">^http-jsonrpc$</field>
     <description>RemMap Zeek: remmap_ai_protocol recorded a plaintext A2A task request.</description>
     <mitre>
       <id>T1071.001</id>
@@ -186,7 +186,7 @@
 
   <rule id="100625" level="8">
     <if_sid>100624</if_sid>
-    <field name="approved">^false$</field>
+    <field name="approved" type="pcre2">^false$</field>
     <description>RemMap Zeek: remmap_llm_egress recorded unapproved LLM provider egress.</description>
     <mitre>
       <id>T1567</id>

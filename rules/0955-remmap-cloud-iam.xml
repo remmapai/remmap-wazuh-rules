@@ -8,7 +8,7 @@
 
   <rule id="100631" level="12">
     <if_sid>100630</if_sid>
-    <field name="eventName">^UpdateAssumeRolePolicy$</field>
+    <field name="eventName" type="pcre2">^UpdateAssumeRolePolicy$</field>
     <description>RemMap AWS: IAM role trust policy modified (UpdateAssumeRolePolicy).</description>
     <mitre>
       <id>T1098.003</id>
@@ -17,7 +17,7 @@
 
   <rule id="100632" level="14">
     <if_sid>100630</if_sid>
-    <field name="eventName">^(?:AttachRolePolicy|AttachUserPolicy|AttachGroupPolicy)$</field>
+    <field name="eventName" type="pcre2">^(?:AttachRolePolicy|AttachUserPolicy|AttachGroupPolicy)$</field>
     <regex type="pcre2">"policyArn"\s*:\s*"arn:aws[a-z-]*:iam::aws:policy/AdministratorAccess"</regex>
     <description>RemMap AWS: AdministratorAccess managed policy attached to a role, user, or group.</description>
     <mitre>
@@ -27,8 +27,8 @@
 
   <rule id="100633" level="14">
     <if_sid>100630</if_sid>
-    <field name="eventName">^CreateAccessKey$</field>
-    <field name="userIdentity.type">^Root$</field>
+    <field name="eventName" type="pcre2">^CreateAccessKey$</field>
+    <field name="userIdentity.type" type="pcre2">^Root$</field>
     <description>RemMap AWS: Access key created by the account root user.</description>
     <mitre>
       <id>T1098.001</id>
@@ -37,7 +37,7 @@
 
   <rule id="100634" level="12">
     <if_sid>100630</if_sid>
-    <field name="eventName">^CreateAccessKey$</field>
+    <field name="eventName" type="pcre2">^CreateAccessKey$</field>
     <field name="requestParameters.userName" type="pcre2">.+</field>
     <description>RemMap AWS: Access key created for a named IAM user (confirm the caller is authorized to mint keys for that user).</description>
     <mitre>
@@ -47,8 +47,8 @@
 
   <rule id="100635" level="14">
     <if_sid>100630</if_sid>
-    <field name="eventSource">^cloudtrail\.amazonaws\.com$</field>
-    <field name="eventName">^StopLogging$</field>
+    <field name="eventSource" type="pcre2">^cloudtrail\.amazonaws\.com$</field>
+    <field name="eventName" type="pcre2">^StopLogging$</field>
     <description>RemMap AWS: CloudTrail logging stopped (StopLogging).</description>
     <mitre>
       <id>T1562.008</id>
@@ -57,8 +57,8 @@
 
   <rule id="100636" level="14">
     <if_sid>100630</if_sid>
-    <field name="eventSource">^cloudtrail\.amazonaws\.com$</field>
-    <field name="eventName">^DeleteTrail$</field>
+    <field name="eventSource" type="pcre2">^cloudtrail\.amazonaws\.com$</field>
+    <field name="eventName" type="pcre2">^DeleteTrail$</field>
     <description>RemMap AWS: CloudTrail trail deleted (DeleteTrail).</description>
     <mitre>
       <id>T1562.008</id>
@@ -67,7 +67,7 @@
 
   <rule id="100637" level="12">
     <if_sid>100630</if_sid>
-    <field name="eventName">^(?:PutRolePolicy|PutUserPolicy|PutGroupPolicy)$</field>
+    <field name="eventName" type="pcre2">^(?:PutRolePolicy|PutUserPolicy|PutGroupPolicy)$</field>
     <regex type="pcre2">(?i)(?:AdministratorAccess|"Action"\s*:\s*"\*"|\\"Action\\"\s*:\s*\\"\*\\")</regex>
     <description>RemMap AWS: Inline IAM policy with administrative or wildcard actions written to a role, user, or group.</description>
     <mitre>
@@ -82,7 +82,7 @@
 
   <rule id="100641" level="13">
     <if_sid>100640</if_sid>
-    <field name="protoPayload.methodName">(?:^|\.)SetIamPolicy$</field>
+    <field name="protoPayload.methodName" type="pcre2">(?:^|\.)SetIamPolicy$</field>
     <regex type="pcre2">"role"\s*:\s*"roles/owner"</regex>
     <description>RemMap GCP: IAM policy set granting the primitive roles/owner role.</description>
     <mitre>
@@ -92,7 +92,7 @@
 
   <rule id="100642" level="12">
     <if_sid>100640</if_sid>
-    <field name="protoPayload.methodName">(?:^|\.)CreateServiceAccountKey$</field>
+    <field name="protoPayload.methodName" type="pcre2">(?:^|\.)CreateServiceAccountKey$</field>
     <description>RemMap GCP: Service account key created (CreateServiceAccountKey).</description>
     <mitre>
       <id>T1098.001</id>
