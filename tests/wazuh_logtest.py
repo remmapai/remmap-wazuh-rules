@@ -55,6 +55,12 @@ def main() -> int:
                     print(copied.stderr)
                     return 1
 
+        started_svc = run(["docker", "exec", NAME, "/var/ossec/bin/wazuh-control", "start"])
+        print("wazuh-control start", started_svc.returncode)
+        print(started_svc.stdout)
+        print(started_svc.stderr)
+        time.sleep(8)
+
         check = run(["docker", "exec", NAME, "/var/ossec/bin/wazuh-analysisd", "-t"])
         print("analysisd -t exit", check.returncode)
         print(check.stdout)
