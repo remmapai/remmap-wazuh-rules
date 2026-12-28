@@ -73,6 +73,20 @@ sudo systemctl restart wazuh-manager
 
 Copy `misp/remmap-ai-security-galaxy.json` to `app/files/misp-galaxy/galaxies/` and `misp/remmap-ai-security-cluster.json` to `app/files/misp-galaxy/clusters/`, then run MISP's galaxy update command.
 
+## Using with flagship remmap 0.14.0
+
+Flagship [remmap](https://github.com/remmapai/remmap) v0.14.0 provides 864 built-in rules across 9 modules and writes findings natively as SARIF 2.1.0, OCSF 1.3.0, ECS, CEF, and LEEF, plus JSONL.
+
+```bash
+# Local-only Wazuh agent localfile configuration for remmap JSONL events
+remmap siem wazuh
+
+# Write scan findings as JSONL for the configured local file
+remmap scan . --format jsonl --output /var/log/remmap/watch.jsonl
+```
+
+remmap does not forward events over the network. The Wazuh agent reads the local file.
+
 ## Local Validation & Testing
 
 ```bash
