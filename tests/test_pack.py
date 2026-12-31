@@ -132,15 +132,15 @@ class TestWazuhAndMispPack(unittest.TestCase):
             vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertEqual(len(self.rules), 90)
+        self.assertEqual(len(self.rules), 103)
         baseline = [rid for rid in self.rules if rid <= 100599]
         expanded = [rid for rid in self.rules if rid >= 100600]
         self.assertEqual(len(baseline), 36)
-        self.assertEqual(len(expanded), 54)
+        self.assertEqual(len(expanded), 67)
         for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
         for rid in expanded:
-            self.assertLessEqual(rid, 100699)
+            self.assertLessEqual(rid, 100714)
             self.assertGreaterEqual(rid, 100600)
 
     def test_unique_rule_ids(self) -> None:

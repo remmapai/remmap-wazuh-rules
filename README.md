@@ -8,7 +8,7 @@ High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a *
 
 **v0.2.0 totals:** 90 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100685`)
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100714`)
 
 Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
 
@@ -36,6 +36,9 @@ Rule ID ranges:
 | `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
 | `100660`–`100671` | Network infrastructure syslog | 12 |
 | `100680`–`100685` | Kubernetes audit | 6 |
+| `100700`–`100714` | Agent security findings, threat-feed tool calls, and AOF activity | 13 |
+
+Additional rules in `rules/0958-remmap-agent-security.xml` cover MCP001, MCP032, MCP033, and A2A025–A2A029 findings from RemMap JSONL, OCSF, ECS, and normalized SARIF events, corresponding RemMap Zeek notices, risky MCP tool calls described by CVE-2026-162819 and CVE-2026-162835, ARTEX-family User-Agents, and Zeek agentic offensive framework notices.
 
 ### Wazuh Custom Decoders (`decoders/`, 12 decoders)
 

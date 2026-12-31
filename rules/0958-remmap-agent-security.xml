@@ -1,0 +1,74 @@
+<group name="remmap,ai_agent,mcp,agent_security,">
+  <rule id="100700" level="0">
+    <regex type="pcre2">^(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges|MCP_Risky_Tool_Invocation)\b))</regex>
+    <description>RemMap: Agent security finding or corresponding Zeek notice received.</description>
+  </rule>
+  <rule id="100701" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:MCP001)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:MCP001)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:MCP001)"|(?:^|[\t"])RemMap::(?:MCP_Launch_Credentials)(?:$|[\t"]))</regex>
+    <description>RemMap: MCP Credentials in Configuration or Launch Arguments (MCP001).</description>
+    <mitre><id>T1552.001</id></mitre>
+  </rule>
+  <rule id="100702" level="4">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:MCP032)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:MCP032)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:MCP032)"|(?:^|[\t"])RemMap::(?:MCP_Remote_Browser_Control)(?:$|[\t"]))</regex>
+    <description>RemMap: MCP Remote Browser Control (MCP032).</description>
+    <mitre><id>T1021</id></mitre>
+  </rule>
+  <rule id="100703" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:MCP033)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:MCP033)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:MCP033)"|(?:^|[\t"])RemMap::(?:MCP_Lethal_Trifecta)(?:$|[\t"]))</regex>
+    <description>RemMap: MCP Lethal Trifecta (MCP033).</description>
+    <mitre><id>T1567</id></mitre>
+  </rule>
+  <rule id="100704" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:A2A025|A2A026|A2A027)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:A2A025|A2A026|A2A027)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:A2A025|A2A026|A2A027)"|(?:^|[\t"])RemMap::(?:A2A_Email_Agent_Risk)(?:$|[\t"]))</regex>
+    <description>RemMap: Email-to-Agent Pipeline Security Risks (A2A025, A2A026, A2A027).</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+  <rule id="100705" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:A2A028)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:A2A028)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:A2A028)"|(?:^|[\t"])RemMap::(?:A2A_Unverified_Agent_Identity)(?:$|[\t"]))</regex>
+    <description>RemMap: Unverified AI Agent Identity Grants (A2A028).</description>
+    <mitre><id>T1556</id></mitre>
+  </rule>
+  <rule id="100706" level="7">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:A2A029)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:A2A029)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:A2A029)"|(?:^|[\t"])RemMap::(?:A2A_Review_Subagent_Privileges)(?:$|[\t"]))</regex>
+    <description>RemMap: Overprivileged Review-Only Subagent (A2A029).</description>
+    <mitre><id>T1059</id></mitre>
+  </rule>
+  <rule id="100707" level="10">
+    <regex type="pcre2">^(?=.*"method"\s*:\s*"tools/call")(?=.*"jsonrpc")(?=.*"name"\s*:\s*"(?:browser_run_code_unsafe|shell_send)")|(?:^|[\t"])RemMap::(?:MCP_Risky_Tool_Invocation)(?:$|[\t"])</regex>
+    <description>RemMap: Risky Agent Tool Calls Reported in Threat Feed.</description>
+    <mitre><id>T1059</id></mitre>
+  </rule>
+  <rule id="100710" level="0">
+    <regex type="pcre2">(?:^|[\t"])RemMap::(?:AOF_Tool_Family_Burst|AOF_AI_Platform_Exploit_Probe|AOF_Framework_Artifact)(?:$|[\t"])</regex>
+    <description>RemMap: Zeek agentic offensive framework notice received.</description>
+  </rule>
+  <rule id="100711" level="10">
+    <if_sid>100710</if_sid>
+    <regex type="pcre2">(?:^|[\t"])RemMap::(?:AOF_Tool_Family_Burst)(?:$|[\t"])</regex>
+    <description>RemMap: Zeek multi-tool HTTP burst indicating agentic offensive framework activity.</description>
+    <mitre><id>T1595</id></mitre>
+  </rule>
+  <rule id="100712" level="10">
+    <if_sid>100710</if_sid>
+    <regex type="pcre2">(?:^|[\t"])RemMap::(?:AOF_AI_Platform_Exploit_Probe)(?:$|[\t"])</regex>
+    <description>RemMap: Zeek exploitation probe against an AI platform.</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+  <rule id="100713" level="10">
+    <if_sid>100710</if_sid>
+    <regex type="pcre2">(?:^|[\t"])RemMap::(?:AOF_Framework_Artifact)(?:$|[\t"])</regex>
+    <description>RemMap: Zeek agentic offensive framework artifact.</description>
+    <mitre><id>T1595</id></mitre>
+  </rule>
+  <rule id="100714" level="10">
+    <regex type="pcre2">(?i)"(?:user_agent|http_user_agent|user-agent|cs-user-agent)"\s*:\s*(?:\{[^{}]{0,300}"original"\s*:\s*)?"[^"\r\n]*(?:artex-enrich/1\.0|artex-agent|artex/1\.0|artx/1\.0|antifox|scopeweaver)</regex>
+    <description>RemMap: ARTEX, AntiFox, or ScopeWeaver HTTP User-Agent.</description>
+    <mitre><id>T1595</id></mitre>
+  </rule>
+</group>

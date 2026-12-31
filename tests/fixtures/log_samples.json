@@ -410,6 +410,214 @@
         100685
       ],
       "reject": []
+    },
+    {
+      "name": "MCP Credentials in Configuration or Launch Arguments JSONL",
+      "log": "{\"rule_id\":\"MCP001\",\"scanner\":\"mcp\",\"title\":\"Hardcoded Credential or API Token in MCP Config\",\"message\":\"An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters).\",\"severity\":\"critical\",\"target\":\".mcp.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-798\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[\"MCP01\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp001\",\"metadata\":{}}",
+      "expect": [
+        100701
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Credentials in Configuration or Launch Arguments ocsf",
+      "log": "{\"class_uid\":2001,\"class_name\":\"Security Finding\",\"category_uid\":2,\"category_name\":\"Findings\",\"activity_id\":1,\"activity_name\":\"Create\",\"type_uid\":200101,\"type_name\":\"Security Finding: Create\",\"severity_id\":5,\"severity\":\"Critical\",\"status_id\":1,\"status\":\"New\",\"time\":1798698631159,\"time_dt\":\"2026-12-31T06:30:31.159Z\",\"metadata\":{\"version\":\"1.3.0\",\"uid\":\"b844a0b2f8138952500fc365969084f2\",\"product\":{\"name\":\"RemMap\",\"vendor_name\":\"RemMap\",\"version\":\"0.27.0\",\"uid\":\"remmap\"}},\"analytic\":{\"name\":\"MCP001\",\"uid\":\"MCP001\",\"type_id\":1,\"type\":\"Rule\",\"category\":\"mcp\"},\"finding\":{\"uid\":\"b844a0b2f8138952500fc365969084f2\",\"title\":\"Hardcoded Credential or API Token in MCP Config\",\"desc\":\"An MCP configuration embeds a hardcoded API key, bearer token, or secret in env vars, headers, or command arguments (headers, token options, or URL query parameters).\",\"src_url\":\"https://remmap.com/tools#rule-mcp001\",\"types\":[\"OWASP Agentic Top 10: ASI03\",\"OWASP MCP Top 10: MCP01\",\"CWE-798\"]},\"resources\":[{\"name\":\".mcp.json\",\"uid\":\".mcp.json:1\",\"type\":\"mcp\"}],\"remediation\":{\"desc\":\"\"},\"unmapped\":{\"scanner\":\"mcp\",\"line\":1,\"evidence\":\"\",\"cwe\":[\"CWE-798\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[\"MCP01\"]}}",
+      "expect": [
+        100701
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek MCP_Launch_Credentials",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::MCP_Launch_Credentials\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100701
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Remote Browser Control JSONL",
+      "log": "{\"rule_id\":\"MCP032\",\"scanner\":\"mcp\",\"title\":\"MCP Server Grants Remote Browser Control or Experimental WebMCP Access\",\"message\":\"An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.\",\"severity\":\"low\",\"target\":\".mcp.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-250\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[\"MCP02\"],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mcp032\",\"metadata\":{}}",
+      "expect": [
+        100702
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Remote Browser Control ecs",
+      "log": "{\"@timestamp\":\"2026-12-31T06:30:31.160298Z\",\"ecs\":{\"version\":\"8.11.0\"},\"event\":{\"kind\":\"alert\",\"category\":[\"configuration\"],\"type\":[\"info\"],\"module\":\"remmap\",\"action\":\"remmap.scan\",\"severity\":2},\"rule\":{\"id\":\"MCP032\",\"name\":\"MCP Server Grants Remote Browser Control or Experimental WebMCP Access\",\"category\":\"mcp\",\"reference\":\"https://remmap.com/tools#rule-mcp032\"},\"file\":{\"path\":\"mcp.json\",\"line\":1},\"message\":\"An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.\",\"labels\":{\"remmap_scanner\":\"mcp\"},\"remmap\":{\"version\":\"0.27.0\",\"scanner\":\"mcp\",\"severity\":\"low\",\"evidence\":\"\",\"remediation\":\"\",\"fingerprint\":\"fc017e967350c223\",\"cwe\":[\"CWE-250\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[\"MCP02\"],\"mitre_atlas\":[]}}",
+      "expect": [
+        100702
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek MCP_Remote_Browser_Control",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::MCP_Remote_Browser_Control\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100702
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Lethal Trifecta JSONL",
+      "log": "{\"rule_id\":\"MCP033\",\"scanner\":\"mcp\",\"title\":\"Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)\",\"message\":\"A single agent or MCP client configuration combines access to private data, exposure to untrusted content, and the ability to send data out. Simon Willison calls this combination the 'lethal trifecta': instructions hidden in untrusted content can cause an agent to disclose private data. EchoLeak (CVE-2025-32711) demonstrated this class of prompt-injection data exfiltration. Severity is medium when human approval or an allowlist is configured and high when neither is configured. References: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ and https://nvd.nist.gov/vuln/detail/CVE-2025-32711.\",\"severity\":\"medium\",\"target\":\".mcp.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-250\",\"CWE-200\"],\"owasp_agentic\":[\"ASI01\",\"ASI02\"],\"owasp_mcp\":[\"MCP02\"],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mcp033\",\"metadata\":{}}",
+      "expect": [
+        100703
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Lethal Trifecta watch_ocsf",
+      "log": "{\"class_uid\":2004,\"class_name\":\"Detection Finding\",\"category_uid\":2,\"category_name\":\"Findings\",\"activity_id\":1,\"activity_name\":\"Create\",\"type_uid\":200401,\"time\":1798698631160,\"severity_id\":4,\"severity\":\"High\",\"message\":\"Agent security finding\",\"metadata\":{\"version\":\"1.3.0\",\"product\":{\"name\":\"RemMap Watch\",\"vendor_name\":\"RemMap\",\"version\":\"0.27.0\"}},\"device\":{\"hostname\":\"test-host.example\",\"os\":{\"name\":\"Darwin\",\"type\":\"arm64\"}},\"finding_info\":{\"uid\":\"MCP033\",\"title\":\"Agent Combines Private Data, Untrusted Content, and Outbound Communication (Lethal Trifecta)\",\"desc\":\"Agent security finding\"},\"resources\":[{\"name\":\".mcp.json\",\"type\":\"ai_artifact\"}],\"unmapped\":{\"remmap.event_category\":\"security_rule_findings\",\"mitre_atlas\":[],\"owasp\":[],\"otel_genai\":{}}}",
+      "expect": [
+        100703
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek MCP_Lethal_Trifecta",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::MCP_Lethal_Trifecta\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100703
+      ],
+      "reject": []
+    },
+    {
+      "name": "Email-to-Agent Pipeline Security Risks JSONL",
+      "log": "{\"rule_id\":\"A2A025\",\"scanner\":\"a2a\",\"title\":\"Inbound email content interpolated into a model prompt without untrusted-content delimiting\",\"message\":\"An email-to-agent pipeline (Cloudflare Email Workers email handler, postal-mime/mailparser parsing, IMAP or Gmail fetch) interpolates attacker-controlled email subject, body, text, HTML, or thread history into a system prompt or instruction message without an untrusted-content delimiter or wrapper, so instructions inside the email can hijack the agent.\",\"severity\":\"high\",\"target\":\".mcp.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-74\",\"CWE-1427\"],\"owasp_agentic\":[\"ASI01\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-a2a025\",\"metadata\":{}}",
+      "expect": [
+        100704
+      ],
+      "reject": []
+    },
+    {
+      "name": "Email-to-Agent Pipeline Security Risks watch_ecs",
+      "log": "{\"@timestamp\":\"2026-12-31T06:30:31.160841Z\",\"ecs\":{\"version\":\"8.11.0\"},\"event\":{\"kind\":\"event\",\"category\":[\"configuration\"],\"type\":[\"change\"],\"module\":\"remmap.watch\",\"action\":\"Create\",\"severity\":4},\"rule\":{\"id\":\"A2A025\",\"name\":\"Inbound email content interpolated into a model prompt without untrusted-content delimiting\"},\"message\":\"Agent security finding\",\"remmap\":{\"watch_category\":null,\"severity\":\"High\",\"ocsf_class_uid\":2004,\"details\":{\"remmap.event_category\":\"security_rule_findings\",\"mitre_atlas\":[],\"owasp\":[],\"otel_genai\":{}}}}",
+      "expect": [
+        100704
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek A2A_Email_Agent_Risk",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::A2A_Email_Agent_Risk\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100704
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unverified AI Agent Identity Grants JSONL",
+      "log": "{\"rule_id\":\"A2A028\",\"scanner\":\"a2a\",\"title\":\"Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header\",\"message\":\"Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges.\",\"severity\":\"high\",\"target\":\".mcp.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-290\",\"CWE-807\",\"CWE-285\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-a2a028\",\"metadata\":{}}",
+      "expect": [
+        100705
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unverified AI Agent Identity Grants splunk_sarif",
+      "log": "{\"timestamp\":\"2026-12-31T06:30:31Z\",\"sourcetype\":\"remmap:sarif\",\"scanner_vendor\":\"RemMap\",\"scanner_tool\":\"RemMap\",\"scanner_version\":\"0.27.0\",\"rule_id\":\"A2A028\",\"rule_name\":\"A2A028\",\"severity\":\"high\",\"sarif_level\":\"error\",\"file_path\":\".mcp.json\",\"line\":1,\"message\":\"Elevated access or auth/rate-limit bypass granted on an unverified AI-agent identity header: Server code grants elevated access, a rate-limit bypass, or an authentication bypass based only on a client-supplied AI-agent identity value (a Signature-Agent header, an X-Agent-* header, or a bot User-Agent such as GPTBot, ClaudeBot, or another AI agent) without verifying it. Anyone can send these values, so an unverified identity check lets any client claim to be a trusted agent. A trustworthy check verifies a Web Bot Auth / HTTP Message Signature (Signature and Signature-Input validated against the agent's published key directory) or forward-confirmed reverse DNS / published IP ranges.\"}",
+      "expect": [
+        100705
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek A2A_Unverified_Agent_Identity",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::A2A_Unverified_Agent_Identity\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100705
+      ],
+      "reject": []
+    },
+    {
+      "name": "Overprivileged Review-Only Subagent JSONL",
+      "log": "{\"rule_id\":\"A2A029\",\"scanner\":\"a2a\",\"title\":\"Review-only subagent without a least-privilege tool allowlist\",\"message\":\"A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need.\",\"severity\":\"medium\",\"target\":\".mcp.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-250\",\"CWE-269\"],\"owasp_agentic\":[\"ASI02\",\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-a2a029\",\"metadata\":{}}",
+      "expect": [
+        100706
+      ],
+      "reject": []
+    },
+    {
+      "name": "Overprivileged Review-Only Subagent ocsf",
+      "log": "{\"class_uid\":2001,\"class_name\":\"Security Finding\",\"category_uid\":2,\"category_name\":\"Findings\",\"activity_id\":1,\"activity_name\":\"Create\",\"type_uid\":200101,\"type_name\":\"Security Finding: Create\",\"severity_id\":3,\"severity\":\"Medium\",\"status_id\":1,\"status\":\"New\",\"time\":1798698631161,\"time_dt\":\"2026-12-31T06:30:31.161Z\",\"metadata\":{\"version\":\"1.3.0\",\"uid\":\"ef2139f747069357a798c208c10f256c\",\"product\":{\"name\":\"RemMap\",\"vendor_name\":\"RemMap\",\"version\":\"0.27.0\",\"uid\":\"remmap\"}},\"analytic\":{\"name\":\"A2A029\",\"uid\":\"A2A029\",\"type_id\":1,\"type\":\"Rule\",\"category\":\"a2a\"},\"finding\":{\"uid\":\"ef2139f747069357a798c208c10f256c\",\"title\":\"Review-only subagent without a least-privilege tool allowlist\",\"desc\":\"A review-only or read-only subagent or persona definition (.claude/agents, .codex/agents, .opencode/agents, Kiro agents, or a core agents/ persona file) declares no tool allowlist, so it inherits the full session toolset including shell, write, network and MCP tools, or its declared tools, auto-approved tools, or MCP inclusion grant shell, write, network, delegation, or MCP tools that a review role does not need.\",\"src_url\":\"https://remmap.com/tools#rule-a2a029\",\"types\":[\"OWASP Agentic Top 10: ASI02\",\"OWASP Agentic Top 10: ASI03\",\"CWE-250\",\"CWE-269\"]},\"resources\":[{\"name\":\".mcp.json\",\"uid\":\".mcp.json:1\",\"type\":\"a2a\"}],\"remediation\":{\"desc\":\"\"},\"unmapped\":{\"scanner\":\"a2a\",\"line\":1,\"evidence\":\"\",\"cwe\":[\"CWE-250\",\"CWE-269\"],\"owasp_agentic\":[\"ASI02\",\"ASI03\"],\"owasp_mcp\":[]}}",
+      "expect": [
+        100706
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek A2A_Review_Subagent_Privileges",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::A2A_Review_Subagent_Privileges\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100706
+      ],
+      "reject": []
+    },
+    {
+      "name": "Risky agent tool call browser_run_code_unsafe",
+      "log": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"browser_run_code_unsafe\",\"arguments\":{}}}",
+      "expect": [
+        100707
+      ],
+      "reject": []
+    },
+    {
+      "name": "Risky agent tool call shell_send",
+      "log": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"shell_send\",\"arguments\":{}}}",
+      "expect": [
+        100707
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek MCP_Risky_Tool_Invocation",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::MCP_Risky_Tool_Invocation\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100707
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek AOF_Tool_Family_Burst",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::AOF_Tool_Family_Burst\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100711
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek AOF_AI_Platform_Exploit_Probe",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::AOF_AI_Platform_Exploit_Probe\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100712
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek AOF_Framework_Artifact",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::AOF_Framework_Artifact\",\"msg\":\"RemMap agent security notice\",\"src\":\"192.0.2.10\"}",
+      "expect": [
+        100713
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX User-Agent JSON",
+      "log": "{\"user_agent\":\"ARTEX-ENRICH/1.0\"}",
+      "expect": [
+        100714
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX fork User-Agent ECS",
+      "log": "{\"user_agent\":{\"original\":\"scopeweaver\"}}",
+      "expect": [
+        100714
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -545,6 +753,82 @@
       "log": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"RequestResponse\",\"auditID\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"stage\":\"ResponseComplete\",\"verb\":\"get\",\"user\":{\"username\":\"dev\"},\"objectRef\":{\"resource\":\"mutatingwebhookconfigurations\",\"name\":\"policy-webhook\"},\"responseStatus\":{\"code\":200}}",
       "reject": [
         100685
+      ]
+    },
+    {
+      "name": "Unrelated RemMap finding",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\".mcp.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100701,
+        100702,
+        100703,
+        100704,
+        100705,
+        100706,
+        100707
+      ]
+    },
+    {
+      "name": "Other scanner using the same rule identifier",
+      "log": "{\"rule_id\":\"MCP032\",\"scanner_vendor\":\"Other\"}",
+      "reject": [
+        100701,
+        100702,
+        100703,
+        100704,
+        100705,
+        100706,
+        100707
+      ]
+    },
+    {
+      "name": "Baselined RemMap finding",
+      "log": "{\"rule_id\":\"MCP032\",\"scanner\":\"mcp\",\"title\":\"MCP Server Grants Remote Browser Control or Experimental WebMCP Access\",\"message\":\"An MCP browser automation server (Chrome DevTools, Playwright, or Puppeteer) connects the agent to a non-local browser through a CDP or WebSocket endpoint, or enables experimental WebMCP features. The agent can read and interact with pages and sessions available to that browser.\",\"severity\":\"low\",\"target\":\".mcp.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-250\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[\"MCP02\"],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mcp032\",\"metadata\":{\"baselined\":true}}",
+      "reject": [
+        100701,
+        100702,
+        100703,
+        100704,
+        100705,
+        100706,
+        100707
+      ]
+    },
+    {
+      "name": "Benign MCP tool call",
+      "log": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"browser_snapshot\",\"arguments\":{}}}",
+      "reject": [
+        100701,
+        100702,
+        100703,
+        100704,
+        100705,
+        100706,
+        100707
+      ]
+    },
+    {
+      "name": "Tool documentation without a tool call",
+      "log": "{\"message\":\"Documentation mentions shell_send and browser_run_code_unsafe\"}",
+      "reject": [
+        100701,
+        100702,
+        100703,
+        100704,
+        100705,
+        100706,
+        100707
+      ]
+    },
+    {
+      "name": "ARTEX-like text outside User-Agent",
+      "log": "{\"uri\":\"/diy/artex/1.0\",\"http_referer\":\"https://example.org/antifox\",\"user_agent\":\"Artex ceiling coating guide\"}",
+      "reject": [
+        100710,
+        100711,
+        100712,
+        100713,
+        100714
       ]
     }
   ],
