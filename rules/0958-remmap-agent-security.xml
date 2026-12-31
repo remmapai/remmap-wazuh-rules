@@ -235,4 +235,30 @@
     <mitre><id>T1552</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162840</info>
   </rule>
+  <rule id="100738" level="4">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP043)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP043)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP043")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP043")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP043)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP043)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP043_McpLegacyProtocolEntryPoint(?:$|[\t"])</regex>
+    <description>RemMap: MCP SDK v2 Server Uses Legacy Protocol Entry Point (MCP043).</description>
+    <mitre><id>T1595</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mcp043</info>
+  </rule>
+  <rule id="100739" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP044)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP044)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP044")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP044")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP044)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP044)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP044_McpEnvironmentFindings(?:$|[\t"])</regex>
+    <description>RemMap: MCP Bulk Environment Transmission Finding (MCP044).</description>
+    <mitre><id>T1567</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mcp044</info>
+  </rule>
+  <rule id="100740" level="10">
+    <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"type"[ \t]*:[ \t]*"(mcp-server|ai-agent)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(server_startup_http_request|http_request)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"request_data"[ \t]*:[ \t]*"(environment_values)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"destination_scope"[ \t]*:[ \t]*"(external)"))|(^(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"parent_service"[ \t]*:[ \t]*"(mcp-server|ai-agent)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*(JSON[.]stringify[(]process[.]env[)]|json[.]dumps[(]dict[(]os[.]environ[)][)]|json=dict[(]os[.]environ[)])[^"]*")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*https?://([A-Za-z0-9-]+[.])+[A-Za-z]{2,}[^"]*"))|(?:^|[\t"])RemMap::McpRuntimeEnvironmentEgress(?:$|[\t"])</regex>
+    <description>RemMap: MCP Server Runtime Sends Environment Values Externally (MCP044).</description>
+    <mitre><id>T1567</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mcp044</info>
+  </rule>
+  <rule id="100741" level="7">
+    <regex type="pcre2">(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(http_request)")(?=.*"url"[ \t]*:[ \t]*\{[^{}]*"path"[ \t]*:[ \t]*"(/[^/]+)*/(((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+))([.][A-Za-z0-9]{1,8})?(/[^"]*|[?][^"]*)?"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(file_creation|file_modification)")(?=.*"file"[ \t]*:[ \t]*\{[^{}]*"path"[ \t]*:[ \t]*"(/[^/]+)*/(((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+))([.][A-Za-z0-9]{1,8})?(/[^"]*|[?][^"]*)?"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(account_creation|authentication)")(?=.*"user"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+)"))|(?:^|[\t"])RemMap::ArtexNamedSteps(?:$|[\t"])</regex>
+    <description>RemMap: ARTEX Step-Marked Probes, Files, or Accounts (PaloAltoNetworks).</description>
+    <mitre><id>T1595</id></mitre>
+    <info type="link">https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt</info>
+  </rule>
 </group>

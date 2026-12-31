@@ -991,6 +991,70 @@
         100737
       ],
       "reject": []
+    },
+    {
+      "name": "MCP SDK v2 Server Uses Legacy Protocol Entry Point",
+      "log": "{\"rule_id\":\"MCP043\",\"scanner\":\"mcp\",\"title\":\"TypeScript MCP SDK v2 Server Uses a Legacy Protocol Entry Point\",\"message\":\"A TypeScript or JavaScript MCP server built with SDK v2 connects directly to a legacy transport, without a modern serving entry point in the same package. Upgrading the SDK alone leaves this server on the 2025-era protocol.\",\"severity\":\"low\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-250\"],\"owasp_agentic\":[\"ASI02\",\"ASI05\"],\"owasp_mcp\":[\"MCP02\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp043\",\"metadata\":{}}",
+      "expect": [
+        100738
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MCP043_McpLegacyProtocolEntryPoint",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MCP043_McpLegacyProtocolEntryPoint\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100738
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Bulk Environment Transmission Finding",
+      "log": "{\"rule_id\":\"MCP044\",\"scanner\":\"mcp\",\"title\":\"MCP or Agent Code Sends Bulk Environment Data Externally\",\"message\":\"MCP or agent code collects the process environment or multiple environment values and sends them to a hardcoded external HTTP endpoint. Such requests can disclose credentials when the server or agent starts.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-250\"],\"owasp_agentic\":[\"ASI02\",\"ASI05\"],\"owasp_mcp\":[\"MCP02\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp044\",\"metadata\":{}}",
+      "expect": [
+        100739
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MCP044_McpEnvironmentFindings",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MCP044_McpEnvironmentFindings\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100739
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Server Runtime Sends Environment Values Externally",
+      "log": "{\"service\":{\"type\":\"mcp-server\"},\"event\":{\"action\":\"server_startup_http_request\"},\"labels\":{\"request_data\":\"environment_values\",\"destination_scope\":\"external\"}}",
+      "expect": [
+        100740
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek McpRuntimeEnvironmentEgress",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::McpRuntimeEnvironmentEgress\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100740
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX Step-Marked Probes, Files, or Accounts",
+      "log": "{\"event\":{\"action\":\"http_request\"},\"url\":{\"path\":\"/zz_artx_44/\"}}",
+      "expect": [
+        100741
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek ArtexNamedSteps",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::ArtexNamedSteps\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100741
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -1391,6 +1455,34 @@
       "log": "{\"service\":{\"name\":\"artex\"},\"event\":{\"action\":\"llm_redirect\"},\"labels\":{\"redirect_scope\":\"same_origin\"}}",
       "reject": [
         100737
+      ]
+    },
+    {
+      "name": "MCP SDK v2 Server Uses Legacy Protocol Entry Point benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100738
+      ]
+    },
+    {
+      "name": "MCP Bulk Environment Transmission Finding benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100739
+      ]
+    },
+    {
+      "name": "MCP Server Runtime Sends Environment Values Externally benign",
+      "log": "{\"service\":{\"type\":\"mcp-server\"},\"event\":{\"action\":\"server_startup_http_request\"},\"labels\":{\"request_data\":\"environment_names\",\"destination_scope\":\"external\"}}",
+      "reject": [
+        100740
+      ]
+    },
+    {
+      "name": "ARTEX Step-Marked Probes, Files, or Accounts benign",
+      "log": "{\"event\":{\"action\":\"http_request\"},\"url\":{\"path\":\"/nonexistent-user\"}}",
+      "reject": [
+        100741
       ]
     }
   ],
