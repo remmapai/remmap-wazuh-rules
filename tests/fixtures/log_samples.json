@@ -679,6 +679,62 @@
         100718
       ],
       "reject": []
+    },
+    {
+      "name": "Pullfrog Codex Configuration Change",
+      "log": "{\"service\":{\"name\":\"pullfrog\"},\"event\":{\"action\":\"modification\"},\"file\":{\"path\":\"/workspace/agent/.codex/config.toml\"}}",
+      "expect": [
+        100719
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Pullfrog_Codex_Config_Write",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Pullfrog_Codex_Config_Write\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100719
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX Agent Traffic Reading",
+      "log": "{\"service\":{\"name\":\"artex\"},\"event\":{\"action\":\"traffic_search\"}}",
+      "expect": [
+        100720
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX Agent Traffic Reading MCP",
+      "log": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"traffic_search\",\"arguments\":{}}}",
+      "expect": [
+        100720
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek ARTEX_Traffic_Tool_Access",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::ARTEX_Traffic_Tool_Access\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100720
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX Browser Access to Internal Destinations",
+      "log": "{\"service\":{\"name\":\"artex\"},\"destination\":{\"ip\":\"169.254.169.254\"}}",
+      "expect": [
+        100721
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek ARTEX_Browser_Internal_Access",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::ARTEX_Browser_Internal_Access\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100721
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -946,6 +1002,27 @@
       "log": "{\"user_agent\":\"curl/8.5.0\",\"destination\":{\"port\":2375},\"source\":{\"port\":2376}}",
       "reject": [
         100718
+      ]
+    },
+    {
+      "name": "Pullfrog Codex Configuration Change benign",
+      "log": "{\"service\":{\"name\":\"pullfrog\"},\"event\":{\"action\":\"read\"},\"file\":{\"path\":\"/workspace/agent/.codex/config.toml\"}}",
+      "reject": [
+        100719
+      ]
+    },
+    {
+      "name": "ARTEX Agent Traffic Reading benign",
+      "log": "{\"service\":{\"name\":\"artex\"},\"event\":{\"action\":\"tool_call\"},\"labels\":{\"agent_tool\":\"browser_snapshot\"}}",
+      "reject": [
+        100720
+      ]
+    },
+    {
+      "name": "ARTEX Browser Access to Internal Destinations benign",
+      "log": "{\"service\":{\"name\":\"artex\"},\"event\":{\"action\":\"browser_navigation\"},\"url\":{\"domain\":\"www.example.org\"},\"destination\":{\"ip\":\"198.51.100.20\"}}",
+      "reject": [
+        100721
       ]
     }
   ],

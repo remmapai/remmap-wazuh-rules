@@ -105,4 +105,28 @@
     <info type="link">https://jamesbrine.com.au/intel/artex/</info>
     <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
   </rule>
+  <!-- CVE-2026-162880: Detects creation or modification of the Codex configuration attributed to pullfrog, and pullfrog agent commands that reference both .codex/config.toml and mcp_servers. CVE-2026-162880 affects pullfrog before 0.1.206, where the Codex sandbox left this configuration writable. Upgrade to 0.1.206 or later and review unexpected MCP server definitions. -->
+  <rule id="100719" level="10">
+    <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(pullfrog)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(creation|modification|file_write)")(?=.*"file"[ \t]*:[ \t]*\{[^{}]*"path"[ \t]*:[ \t]*"([^"]*/[.]codex/config[.]toml|[.]codex/config[.]toml)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(pullfrog)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*[.]codex/config[.]toml[^"]*")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*mcp_servers[^"]*"))|(?:^|[\t"])RemMap::Pullfrog_Codex_Config_Write(?:$|[\t"])</regex>
+    <description>RemMap: Pullfrog Codex Configuration Change (CVE-2026-162880).</description>
+    <mitre><id>T1059</id></mitre>
+    <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162880</info>
+    <info type="link">https://github.com/pullfrog/pullfrog/security/advisories/GHSA-23x7-9v33-xfrv</info>
+  </rule>
+  <!-- CVE-2026-162817: Hunting detection for ARTEX traffic_search and traffic_get tool calls, recorded as normalized agent audit events or MCP tools/call messages. CVE-2026-162817 affects ARTEX 0.4.0 before 0.7.3 and permits agents to read recorded traffic belonging to other tasks. Compare the calling task with the task that owns each returned record. A match alone does not prove cross-task disclosure. Upgrade to ARTEX 0.7.3 or later. -->
+  <rule id="100720" level="7">
+    <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(traffic_search|traffic_get)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(tool_call)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"agent_tool"[ \t]*:[ \t]*"(traffic_search|traffic_get)"))|(^(?=.*"jsonrpc"[ \t]*:[ \t]*"2[.]0")(?=.*"method"[ \t]*:[ \t]*"tools/call")(?=.*"params"[ \t]*:[ \t]*\{[ \t\r\n]*"name"[ \t]*:[ \t]*"(traffic_search|traffic_get)"))|(?:^|[\t"])RemMap::ARTEX_Traffic_Tool_Access(?:$|[\t"])</regex>
+    <description>RemMap: ARTEX Agent Traffic Reading (CVE-2026-162817).</description>
+    <mitre><id>T1552</id></mitre>
+    <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162817</info>
+    <info type="link">https://github.com/BaaRai/ARTEX/security-advisories/GHSA-g4mw-cg56-22h8</info>
+  </rule>
+  <!-- CVE-2026-162831: Detects ARTEX agent access to cloud metadata services and ARTEX browser navigation or redirects to internal destinations. CVE-2026-162831 affects ARTEX 0.7.1 and 0.7.2, whose shared-browser MCP guard did not validate redirects, DNS changes, or connection destinations. Record the final connected address and redirect target. Upgrade to ARTEX 0.7.3 or later and restrict browser egress. -->
+  <rule id="100721" level="10">
+    <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"destination"[ \t]*:[ \t]*\{[^{}]*"ip"[ \t]*:[ \t]*"(169[.]254[.]169[.]254|169[.]254[.]170[.]2|fd00:ec2::254)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"url"[ \t]*:[ \t]*\{[^{}]*"domain"[ \t]*:[ \t]*"(metadata[.]google[.]internal|metadata[.]azure[.]internal)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(browser_navigation|browser_redirect)")(?=.*"url"[ \t]*:[ \t]*\{[^{}]*"domain"[ \t]*:[ \t]*"((10|127)[.].*|192[.]168[.].*|169[.]254[.].*|172[.](1[6-9]|2[0-9]|3[0-1])[.].*|localhost|::1|fd00:ec2::254)"))|(?:^|[\t"])RemMap::ARTEX_Browser_Internal_Access(?:$|[\t"])</regex>
+    <description>RemMap: ARTEX Browser Access to Internal Destinations (CVE-2026-162831).</description>
+    <mitre><id>T1552</id></mitre>
+    <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162831</info>
+    <info type="link">https://github.com/BaaRai/ARTEX/security-advisories/GHSA-vqg7-qmxf-6cwv</info>
+  </rule>
 </group>

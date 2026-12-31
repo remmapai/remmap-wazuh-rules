@@ -132,15 +132,15 @@ class TestWazuhAndMispPack(unittest.TestCase):
             vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertEqual(len(self.rules), 107)
+        self.assertEqual(len(self.rules), 110)
         baseline = [rid for rid in self.rules if rid <= 100599]
         expanded = [rid for rid in self.rules if rid >= 100600]
         self.assertEqual(len(baseline), 36)
-        self.assertEqual(len(expanded), 71)
+        self.assertEqual(len(expanded), 74)
         for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
         for rid in expanded:
-            self.assertLessEqual(rid, 100718)
+            self.assertLessEqual(rid, 100721)
             self.assertGreaterEqual(rid, 100600)
 
     def test_unique_rule_ids(self) -> None:
@@ -305,6 +305,22 @@ class TestArtexRefresh(unittest.TestCase):
         for rid in cases:
             element = next(el for el in groups.iter("rule") if el.attrib.get("id") == str(rid))
             self.assertTrue(element.findtext("info", "").startswith("https://"))
+
+
+class TestAgentAdvisories(unittest.TestCase):
+    def test_agent_advisory_fixtures(self):
+        rules = vp.validate_rules()
+        engine = Engine(rules)
+        cases = json.loads((ROOT / "tests" / "fixtures" / "agent_advisories.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 3)
+        for key, case in cases.items():
+            rid = int(key)
+            self.assertTrue(case["positive"])
+            self.assertTrue(case["negative"])
+            for kind in ("positive", "negative"):
+                for log in case[kind]:
+                    with self.subTest(rule=rid, kind=kind, log=log):
+                        self.assertEqual(rid in engine.fired(log), kind == "positive")
 
 
 if __name__ == "__main__":
