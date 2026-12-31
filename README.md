@@ -8,9 +8,9 @@ High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a *
 
 **v0.2.0 totals:** 90 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-**Current totals:** 110 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
+**Current totals:** 126 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100721`)
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100737`)
 
 Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
 
@@ -38,7 +38,7 @@ Rule ID ranges:
 | `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
 | `100660`–`100671` | Network infrastructure syslog | 12 |
 | `100680`–`100685` | Kubernetes audit | 6 |
-| `100700`–`100721` | Agent security findings, threat-feed tool calls, and AOF activity | 20 |
+| `100700`–`100737` | Agent security findings, threat-feed tool calls, and AOF activity | 36 |
 
 Additional rules in `rules/0958-remmap-agent-security.xml` cover MCP001, MCP032, MCP033, and A2A025–A2A029 findings from RemMap JSONL, OCSF, ECS, and normalized SARIF events, corresponding RemMap Zeek notices, risky MCP tool calls described by CVE-2026-162819 and CVE-2026-162835, ARTEX-family User-Agents, and Zeek agentic offensive framework notices.
 
@@ -139,3 +139,39 @@ Forward structured agent audit logs and set `service.name` to `pullfrog` or `art
 - ARTEX internal access: record the destination in `destination.ip` or `url.domain`. For browser events, set `event.action` to `browser_navigation` or `browser_redirect` and record the final destination or redirect target host in `url.domain`.
 
 Wazuh reads these fields from nested JSON logs. Rules 100719, 100720, and 100721 also accept the corresponding Zeek notices.
+
+## Agent Safeguards and Additional Threat-Feed Detections
+
+These detections report RemMap findings for agent and model-serving security rules, related runtime activity, and activity described in published advisories. Baselined RemMap findings are excluded. Investigate each alert before taking action.
+
+| Detection | Source | Zeek notice | Wazuh rule |
+| --- | --- | --- | --- |
+| MCP Form Elicitation Requests Credentials | [MCP034](https://remmap.com/tools#rule-mcp034) | `RemMap::Agent_MCP034_McpCredentialElicitation` | `100722` |
+| MCP Container Launched with Weakened Host Isolation | [MCP035](https://remmap.com/tools#rule-mcp035) | `RemMap::Agent_MCP035_McpContainerIsolation` | `100723` |
+| MCP Server Returns Raw Subprocess Errors | [MCP036](https://remmap.com/tools#rule-mcp036) | `RemMap::Agent_MCP036_McpSubprocessErrorDisclosure` | `100724` |
+| Agent Credential Exchange Follows HTTP Redirects | [MCP037](https://remmap.com/tools#rule-mcp037) | `RemMap::Agent_MCP037_AgentCredentialRedirect` | `100725` |
+| Untrusted External Content Stored in Agent Memory | [MCP038](https://remmap.com/tools#rule-mcp038) | `RemMap::Agent_MCP038_AgentMemoryUntrustedContent` | `100726` |
+| LangChain Dangerous Deserialization Enabled | [MCP039](https://remmap.com/tools#rule-mcp039) | `RemMap::Agent_MCP039_LangchainDangerousLoading` | `100727` |
+| LangGraph Checkpoint Serializer Enables Unrestricted Deserialization | [MCP040](https://remmap.com/tools#rule-mcp040) | `RemMap::Agent_MCP040_LanggraphCheckpointDeserialization` | `100728` |
+| Agent Disables Approval for All Tool Calls | [MCP041](https://remmap.com/tools#rule-mcp041) | `RemMap::Agent_MCP041_AgentToolApprovalDisabled` | `100729` |
+| Model Serving Runtime Enables Privileged Modes | [MDL041](https://remmap.com/tools#rule-mdl041) | `RemMap::Agent_MDL041_ModelServingPrivilegedRuntime` | `100730` |
+| Model Serving Accepts Caller-Supplied Chat Templates | [MDL042](https://remmap.com/tools#rule-mdl042) | `RemMap::Agent_MDL042_ModelServingRequestTemplates` | `100731` |
+| Pulumi MCP Server Loads Provider Schema | [CVE-2026-82515](https://www.cve.org/CVERecord?id=CVE-2026-82515), [CVE-2026-82516](https://www.cve.org/CVERecord?id=CVE-2026-82516) | `RemMap::PulumiMcpProviderSchema` | `100732` |
+| Godot MCP Request Uses Path as Node Type | [CVE-2026-161559](https://www.cve.org/CVERecord?id=CVE-2026-161559) | `RemMap::GodotMcpScriptPath` | `100733` |
+| Gmail MCP Attachment Filename Traversal | [CVE-2026-161558](https://www.cve.org/CVERecord?id=CVE-2026-161558) | `RemMap::GmailMcpAttachmentTraversal` | `100734` |
+| ARTEX Text Plain MCP Server Registration | [CVE-2026-147689](https://www.cve.org/CVERecord?id=CVE-2026-147689) | `RemMap::ArtexTextPlainMcpRegistration` | `100735` |
+| ARTEX Ask Operator Requests Sensitive File | [CVE-2026-162806](https://www.cve.org/CVERecord?id=CVE-2026-162806) | `RemMap::ArtexAskOperatorSensitiveFile` | `100736` |
+| ARTEX LLM Model Request Redirected | [CVE-2026-162840](https://www.cve.org/CVERecord?id=CVE-2026-162840) | `RemMap::ArtexLlmModelRedirect` | `100737` |
+
+Forward RemMap findings in their existing JSON formats.
+
+Additional runtime and advisory detections use the following collector normalization:
+
+- Process telemetry: record the full command in `process.command_line` to detect LangChain or LangGraph commands enabling unsafe deserialization, Claude launched with `--permission-mode bypassPermissions`, and vLLM commands enabling privileged runtime modes or request-supplied chat templates.
+- Agent configuration audit events: set `service.name` to `langgraph`, `event.action` to `checkpoint_configuration`, and `labels.checkpoint_policy` to `pickle_fallback` or `unrestricted_json_modules`. For disabled approval, set `service.name` to `claude-agent-sdk` or `openai-agents-sdk`, `event.action` to `agent_configuration`, and `labels.tool_approval` to `disabled_for_all_tools`.
+- Pulumi: record `process.command_line` with either `service.name` set to `pulumi-mcp-server` and `event.action` set to `process_start` or `tool_call`, or `labels.parent_service` set to `pulumi-mcp-server`.
+- Godot: send MCP JSON-RPC requests in `message` or `http.request.body.content`, or set `service.name` to `godot-mcp`, `event.action` to `tool_call`, and record the requested type in `labels.godot_node_type`.
+- Gmail: set `service.name` to `gmail-mcp-server`, `event.action` to `download_attachment`, and record the original attachment filename in `file.name`.
+- ARTEX: set `service.name` to `artex`. For MCP registration requests, use `event.action` = `http_request` and record `url.path`, `http.request.method`, and `http.request.mime_type`. For sensitive-file requests, use `ask_operator` and record `file.path`. For credential redirects, use `llm_redirect` and set `labels.redirect_scope` to `cross_origin` only when the destination origin differs.
+
+Examples are in `tests/fixtures/agent_runtime_safeguards.json`. Send nested JSON objects to Wazuh.

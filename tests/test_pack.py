@@ -132,15 +132,15 @@ class TestWazuhAndMispPack(unittest.TestCase):
             vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertEqual(len(self.rules), 110)
+        self.assertEqual(len(self.rules), 126)
         baseline = [rid for rid in self.rules if rid <= 100599]
         expanded = [rid for rid in self.rules if rid >= 100600]
         self.assertEqual(len(baseline), 36)
-        self.assertEqual(len(expanded), 74)
+        self.assertEqual(len(expanded), 90)
         for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
         for rid in expanded:
-            self.assertLessEqual(rid, 100721)
+            self.assertLessEqual(rid, 100737)
             self.assertGreaterEqual(rid, 100600)
 
     def test_unique_rule_ids(self) -> None:
@@ -321,6 +321,21 @@ class TestAgentAdvisories(unittest.TestCase):
                 for log in case[kind]:
                     with self.subTest(rule=rid, kind=kind, log=log):
                         self.assertEqual(rid in engine.fired(log), kind == "positive")
+
+
+class TestAgentRuntimeSafeguards(unittest.TestCase):
+    def test_agent_runtime_safeguards(self):
+        engine = Engine(vp.validate_rules())
+        cases = json.loads((ROOT / "tests" / "fixtures" / "agent_runtime_safeguards.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 16)
+        ids = {int(k) for k in cases}
+        for key, case in cases.items():
+            rid = int(key)
+            for kind in ("positive", "negative"):
+                for log in case[kind]:
+                    with self.subTest(rule=rid, kind=kind, log=log):
+                        fired = engine.fired(log) & ids
+                        self.assertEqual(fired, {rid} if kind == "positive" else set())
 
 
 if __name__ == "__main__":
