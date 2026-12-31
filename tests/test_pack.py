@@ -143,6 +143,13 @@ class TestWazuhAndMispPack(unittest.TestCase):
             self.assertLessEqual(rid, 100737)
             self.assertGreaterEqual(rid, 100600)
 
+    def test_wazuh_regex_size_limit(self) -> None:
+        import xml.etree.ElementTree as element_tree
+        for path in (ROOT / "rules").glob("*.xml"):
+            for rule in element_tree.parse(path).getroot().iter("rule"):
+                for regex in rule.findall("regex"):
+                    self.assertLess(len((regex.text or "").encode("utf-8")), 2048, (path.name, rule.get("id")))
+
     def test_unique_rule_ids(self) -> None:
         ids: list[int] = []
         for path in sorted((ROOT / "rules").glob("*.xml")):
