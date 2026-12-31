@@ -261,4 +261,27 @@
     <mitre><id>T1595</id></mitre>
     <info type="link">https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt</info>
   </rule>
+  <rule id="100742" level="7">
+    <regex type="pcre2">(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(process_creation|process_start)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"(([^ ]*[/])?python(3([.][0-9]{1,2})?)?([.]exe)?) -c[^"]*_run_name = sys[.]argv[^ ]*[^"]*")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*_source = sys[.]stdin[.]buffer[.]read[(][)][.]decode[(]'utf-8'[)][^"]*"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(process_creation|process_start)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"parent_service"[ \t]*:[ \t]*"(ai-agent)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"(([^ ]*[/])?python(3([.][0-9]{1,2})?)?([.]exe)?) ([^ ]*[/])?tmp_code_[0-9a-f]{64}([.]py|[.]sh|[.]bash)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"type"[ \t]*:[ \t]*"(ai-agent)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(tool_invocation)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"tool_name"[ \t]*:[ \t]*"(Python_REPL|python_repl_ast)"))|(^(?=.*Using LocalCommandLineCodeExecutor may execute code on the local machine which can be unsafe[.]))|(?:^|[\t"])RemMap::FrameworkLocalCodeExecution(?:$|[\t"])</regex>
+    <description>RemMap: Agent Framework Runs Generated Code Without Isolation (A2A030).</description>
+    <mitre><id>T1059</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-a2a030</info>
+  </rule>
+  <rule id="100743" level="10">
+    <regex type="pcre2">(^(?=.*Auth: DB unavailable [^"]*fallback token [(]allow_requests_on_db_unavailable=True[)]))|(?:^|[\t"])RemMap::LitellmRuntimeAuthFailOpen(?:$|[\t"])</regex>
+    <description>RemMap: LiteLLM Allows Unverified Requests During Database Outage (GWY007).</description>
+    <mitre><id>T1190</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-gwy007</info>
+  </rule>
+  <rule id="100744" level="7">
+    <regex type="pcre2">(^(?=.*server config)(?=.*OLLAMA_ORIGINS[^A-Za-z0-9 ]{0,8}\[([A-Za-z0-9:/._*%+@~-]+ )*((https?://[*]([:][*])?)|[*])( |[^A-Za-z0-9:/._*%+@~-])))|(?:^|[\t"])RemMap::OllamaRuntimeWildcardOrigins(?:$|[\t"])</regex>
+    <description>RemMap: Ollama Starts with Universal Browser Origin Access (MDL043).</description>
+    <mitre><id>T1190</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mdl043</info>
+  </rule>
+  <rule id="100745" level="4">
+    <regex type="pcre2">(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(process_creation|process_start)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"(([^ ]*/)?vllm([.]exe)? serve|([^ ]*/)?python(3([.][0-9]{1,2})?)? -m vllm[.]entrypoints[.]openai[.]api_server|docker run( [^ ]+)* (docker[.]io/)?vllm/vllm-openai([:][^ ]+|@sha256:[0-9a-f]+)?)( [^"]*)?")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"([^"]* )--no[-_]enable[-_]prefix[-_]caching(=(true|True|1))?( [^"]*)?"))|(?:^|[\t"])RemMap::VllmRuntimePrefixCacheDisabled(?:$|[\t"])</regex>
+    <description>RemMap: vLLM Starts with Automatic Prefix Caching Disabled (OPT028).</description>
+    <info type="link">https://remmap.com/tools#rule-opt028</info>
+  </rule>
 </group>

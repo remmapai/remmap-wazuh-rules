@@ -132,15 +132,15 @@ class TestWazuhAndMispPack(unittest.TestCase):
             vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertEqual(len(self.rules), 130)
+        self.assertEqual(len(self.rules), 134)
         baseline = [rid for rid in self.rules if rid <= 100599]
         expanded = [rid for rid in self.rules if rid >= 100600]
         self.assertEqual(len(baseline), 36)
-        self.assertEqual(len(expanded), 94)
+        self.assertEqual(len(expanded), 98)
         for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
         for rid in expanded:
-            self.assertLessEqual(rid, 100741)
+            self.assertLessEqual(rid, 100745)
             self.assertGreaterEqual(rid, 100600)
 
     def test_wazuh_regex_size_limit(self) -> None:
@@ -186,6 +186,9 @@ class TestWazuhAndMispPack(unittest.TestCase):
     def test_mitre_ids_on_detection_rules(self) -> None:
         for rid, rule in self.rules.items():
             if rid in vp.PARENT_RULE_IDS:
+                continue
+            if rid in vp.OPTIMIZATION_RULE_IDS:
+                self.assertEqual(rule["mitre"], [])
                 continue
             self.assertTrue(rule["mitre"], f"rule {rid} has no MITRE id")
             for mid in rule["mitre"]:
@@ -349,6 +352,21 @@ class TestMcpStartupArtex(unittest.TestCase):
     def test_mcp_startup_artex(self):
         engine = Engine(vp.validate_rules())
         cases = json.loads((ROOT / "tests" / "fixtures" / "mcp_startup_artex.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 4)
+        ids = {int(k) for k in cases}
+        for key, case in cases.items():
+            rid = int(key)
+            for kind in ("positive", "negative"):
+                for log in case[kind]:
+                    with self.subTest(rule=rid, kind=kind, log=log):
+                        fired = engine.fired(log) & ids
+                        self.assertEqual(fired, {rid} if kind == "positive" else set())
+
+
+class TestServingRuntime(unittest.TestCase):
+    def test_serving_runtime(self):
+        engine = Engine(vp.validate_rules())
+        cases = json.loads((ROOT / "tests" / "fixtures" / "serving_runtime.json").read_text(encoding="utf-8"))
         self.assertEqual(len(cases), 4)
         ids = {int(k) for k in cases}
         for key, case in cases.items():

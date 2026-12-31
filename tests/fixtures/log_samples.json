@@ -1055,6 +1055,70 @@
         100741
       ],
       "reject": []
+    },
+    {
+      "name": "Agent Framework Runs Generated Code Without Isolation",
+      "log": "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/usr/bin/python3 -c \\nimport sys, traceback\\n\\n_run_name = sys.argv[1]\\ndel sys.argv[1:]\\n\\n_globals = {'__name__': _run_name} if _run_name else {}\\n_source = sys.stdin.buffer.read().decode('utf-8')\\n\\ntry:\\n  exec(compile(_source, '<code>', 'exec'), _globals, _globals)\\nexcept SystemExit:\\n  # The program chose its own exit status, so let it stand rather than\\n  # reporting a deliberate clean exit as a failure.\\n  raise\\nexcept BaseException as exc:\\n  _tb = exc.__traceback__\\n  traceback.print_exception(\\n      type(exc), exc, _tb.tb_next if _tb else None, file=sys.stderr\\n  )\\n  sys.exit(1)\\n __main__\"}}",
+      "expect": [
+        100742
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek FrameworkLocalCodeExecution",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::FrameworkLocalCodeExecution\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100742
+      ],
+      "reject": []
+    },
+    {
+      "name": "LiteLLM Allows Unverified Requests During Database Outage",
+      "log": "LiteLLM Proxy:WARNING: auth_exception_handler.py:241 - Auth: DB unavailable — issuing restricted INTERNAL_USER fallback token (allow_requests_on_db_unavailable=True)",
+      "expect": [
+        100743
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek LitellmRuntimeAuthFailOpen",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::LitellmRuntimeAuthFailOpen\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100743
+      ],
+      "reject": []
+    },
+    {
+      "name": "Ollama Starts with Universal Browser Origin Access",
+      "log": "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[* http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "expect": [
+        100744
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek OllamaRuntimeWildcardOrigins",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::OllamaRuntimeWildcardOrigins\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100744
+      ],
+      "reject": []
+    },
+    {
+      "name": "vLLM Starts with Automatic Prefix Caching Disabled",
+      "log": "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"vllm serve org/model --no-enable-prefix-caching --port 8000\"}}",
+      "expect": [
+        100745
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek VllmRuntimePrefixCacheDisabled",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::VllmRuntimePrefixCacheDisabled\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100745
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -1483,6 +1547,34 @@
       "log": "{\"event\":{\"action\":\"http_request\"},\"url\":{\"path\":\"/nonexistent-user\"}}",
       "reject": [
         100741
+      ]
+    },
+    {
+      "name": "Agent Framework Runs Generated Code Without Isolation benign",
+      "log": "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/usr/bin/python3 -c print('hello')\"}}",
+      "reject": [
+        100742
+      ]
+    },
+    {
+      "name": "LiteLLM Allows Unverified Requests During Database Outage benign",
+      "log": "LiteLLM Proxy:WARNING: DB transport error on read; attempting reconnect-and-retry. reason=get_key_object",
+      "reject": [
+        100743
+      ]
+    },
+    {
+      "name": "Ollama Starts with Universal Browser Origin Access benign",
+      "log": "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "reject": [
+        100744
+      ]
+    },
+    {
+      "name": "vLLM Starts with Automatic Prefix Caching Disabled benign",
+      "log": "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"vllm serve org/model --enable-prefix-caching\"}}",
+      "reject": [
+        100745
       ]
     }
   ],

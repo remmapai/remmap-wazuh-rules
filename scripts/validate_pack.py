@@ -14,6 +14,7 @@ RULES_DIR = ROOT / "rules"
 DECODERS_DIR = ROOT / "decoders"
 MISP_DIR = ROOT / "misp"
 
+OPTIMIZATION_RULE_IDS = {100745}
 MITRE_RE = re.compile(r"^T\d{4}(?:\.\d{3})?$")
 UUID_V4_RE = re.compile(
     r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
@@ -130,7 +131,7 @@ def validate_rules() -> dict[int, dict]:
                             )
                         mitre_ids.append(val)
 
-                if rule_id not in PARENT_RULE_IDS and not mitre_ids:
+                if rule_id not in PARENT_RULE_IDS and rule_id not in OPTIMIZATION_RULE_IDS and not mitre_ids:
                     errors.append(f"{path.name}: detection rule {rule_id} missing MITRE ATT&CK id")
 
                 parents: list[int] = []

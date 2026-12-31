@@ -1,0 +1,88 @@
+{
+  "100742": {
+    "key": "A2A030",
+    "positive": [
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/usr/bin/python3 -c \\nimport sys, traceback\\n\\n_run_name = sys.argv[1]\\ndel sys.argv[1:]\\n\\n_globals = {'__name__': _run_name} if _run_name else {}\\n_source = sys.stdin.buffer.read().decode('utf-8')\\n\\ntry:\\n  exec(compile(_source, '<code>', 'exec'), _globals, _globals)\\nexcept SystemExit:\\n  # The program chose its own exit status, so let it stand rather than\\n  # reporting a deliberate clean exit as a failure.\\n  raise\\nexcept BaseException as exc:\\n  _tb = exc.__traceback__\\n  traceback.print_exception(\\n      type(exc), exc, _tb.tb_next if _tb else None, file=sys.stderr\\n  )\\n  sys.exit(1)\\n __main__\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"python -c  import sys, traceback  _run_name = sys.argv[1] del sys.argv[1:]  _globals = {'__name__': _run_name} if _run_name else {} _source = sys.stdin.buffer.read().decode('utf-8')  try:   exec(compile(_source, '<code>', 'exec'), _globals, _globals) except SystemExit:   # The program chose its own exit status, so let it stand rather than   # reporting a deliberate clean exit as a failure.   raise except BaseException as exc:   _tb = exc.__traceback__   traceback.print_exception(       type(exc), exc, _tb.tb_next if _tb else None, file=sys.stderr   )   sys.exit(1)  \"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/opt/venv/bin/python /srv/agent/tmp_code_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.py\"},\"labels\":{\"parent_service\":\"ai-agent\"}}",
+      "{\"service\":{\"type\":\"ai-agent\"},\"event\":{\"action\":\"tool_invocation\"},\"labels\":{\"tool_name\":\"Python_REPL\"}}",
+      "{\"service\":{\"type\":\"ai-agent\"},\"event\":{\"action\":\"tool_invocation\"},\"labels\":{\"tool_name\":\"python_repl_ast\"}}",
+      "/opt/venv/lib/python3.12/site-packages/autogen_ext/code_executors/local/_local_cmd_line_code_executor.py:120: UserWarning: Using LocalCommandLineCodeExecutor may execute code on the local machine which can be unsafe. For security, it is recommended to use DockerCommandLineCodeExecutor instead.",
+      "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::FrameworkLocalCodeExecution\",\"msg\":\"RemMap agent security notice\"}"
+    ],
+    "negative": [
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/usr/bin/python3 -c print('hello')\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/usr/bin/python3 agent.py --executor ContainerCodeExecutor\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"docker exec sandbox python3 -c \\nimport sys, traceback\\n\\n_run_name = sys.argv[1]\\ndel sys.argv[1:]\\n\\n_globals = {'__name__': _run_name} if _run_name else {}\\n_source = sys.stdin.buffer.read().decode('utf-8')\\n\\ntry:\\n  exec(compile(_source, '<code>', 'exec'), _globals, _globals)\\nexcept SystemExit:\\n  # The program chose its own exit status, so let it stand rather than\\n  # reporting a deliberate clean exit as a failure.\\n  raise\\nexcept BaseException as exc:\\n  _tb = exc.__traceback__\\n  traceback.print_exception(\\n      type(exc), exc, _tb.tb_next if _tb else None, file=sys.stderr\\n  )\\n  sys.exit(1)\\n __main__\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/usr/bin/python3 -c _run_name = sys.argv[1]\"}}",
+      "{\"event\":{\"action\":\"file_read\"},\"process\":{\"command_line\":\"/usr/bin/python3 -c \\nimport sys, traceback\\n\\n_run_name = sys.argv[1]\\ndel sys.argv[1:]\\n\\n_globals = {'__name__': _run_name} if _run_name else {}\\n_source = sys.stdin.buffer.read().decode('utf-8')\\n\\ntry:\\n  exec(compile(_source, '<code>', 'exec'), _globals, _globals)\\nexcept SystemExit:\\n  # The program chose its own exit status, so let it stand rather than\\n  # reporting a deliberate clean exit as a failure.\\n  raise\\nexcept BaseException as exc:\\n  _tb = exc.__traceback__\\n  traceback.print_exception(\\n      type(exc), exc, _tb.tb_next if _tb else None, file=sys.stderr\\n  )\\n  sys.exit(1)\\n\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/opt/venv/bin/python /srv/agent/main.py\"},\"labels\":{\"parent_service\":\"ai-agent\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"docker exec sandbox python /workspace/tmp_code_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.py\"},\"labels\":{\"parent_service\":\"ai-agent\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"python /srv/agent/tmp_code_123.py\"},\"labels\":{\"parent_service\":\"ai-agent\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"python /srv/build/tmp_code_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1.py\"},\"labels\":{\"parent_service\":\"build-worker\"}}",
+      "{\"service\":{\"type\":\"ai-agent\"},\"event\":{\"action\":\"tool_invocation\"},\"labels\":{\"tool_name\":\"E2B_Python_REPL\"}}",
+      "{\"service\":{\"type\":\"ai-agent\"},\"event\":{\"action\":\"tool_registered\"},\"labels\":{\"tool_name\":\"Python_REPL\"}}",
+      "{\"service\":{\"type\":\"web-server\"},\"event\":{\"action\":\"tool_invocation\"},\"labels\":{\"tool_name\":\"Python_REPL\"}}",
+      "AutoGen started DockerCommandLineCodeExecutor.",
+      "For security, it is recommended to use DockerCommandLineCodeExecutor instead.",
+      "{\"note\":\"RemMap::FrameworkLocalCodeExecution_Unrelated\"}"
+    ]
+  },
+  "100743": {
+    "key": "GWY007",
+    "positive": [
+      "LiteLLM Proxy:WARNING: auth_exception_handler.py:241 - Auth: DB unavailable — issuing restricted INTERNAL_USER fallback token (allow_requests_on_db_unavailable=True)",
+      "Auth: DB unavailable - issuing restricted INTERNAL_USER fallback token (allow_requests_on_db_unavailable=True)",
+      "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::LitellmRuntimeAuthFailOpen\",\"msg\":\"RemMap agent security notice\"}"
+    ],
+    "negative": [
+      "LiteLLM Proxy:WARNING: DB transport error on read; attempting reconnect-and-retry. reason=get_key_object",
+      "LiteLLM Proxy:ERROR: Auth: DB unavailable; rejecting request",
+      "Auth: DB unavailable — issuing restricted INTERNAL_USER fallback token (allow_requests_on_db_unavailable=False)",
+      "LiteLLM Proxy:ERROR: writer database pool failed its TLS handshake, so allow_requests_on_db_unavailable does not keep the proxy booting",
+      "general_settings.allow_requests_on_db_unavailable is false",
+      "{\"note\":\"RemMap::LitellmRuntimeAuthFailOpen_Unrelated\"}"
+    ]
+  },
+  "100744": {
+    "key": "MDL043",
+    "positive": [
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[* http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[https://app.example.com * http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[http://* http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[https://*:* http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "{\"level\":\"INFO\",\"msg\":\"server config\",\"env\":{\"OLLAMA_ORIGINS\":\"[https://* http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*]\"}}",
+      "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::OllamaRuntimeWildcardOrigins\",\"msg\":\"RemMap agent security notice\"}"
+    ],
+    "negative": [
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[https://app.example.com chrome-extension://* moz-extension://* http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[https://*.example.com https://app.example.com:* http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"server config\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:*]\"",
+      "time=2026-12-31T10:00:00.000Z level=INFO source=routes.go:2550 msg=\"unrelated inventory\" env=\"map[OLLAMA_DEBUG:false OLLAMA_ORIGINS:[* http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 http://127.0.0.1:* app://* file://* tauri://*] OLLAMA_SCHED_SPREAD:false]\"",
+      "Configured origins include * and https://app.example.com",
+      "{\"note\":\"RemMap::OllamaRuntimeWildcardOrigins_Unrelated\"}"
+    ]
+  },
+  "100745": {
+    "key": "OPT028",
+    "positive": [
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"vllm serve org/model --no-enable-prefix-caching --port 8000\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"/opt/venv/bin/vllm serve org/model --no-enable-prefix-caching=true\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"python3 -m vllm.entrypoints.openai.api_server --model org/model --no-enable-prefix-caching\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"docker run --rm -p 8000:8000 vllm/vllm-openai:latest --model org/model --no-enable-prefix-caching\"}}",
+      "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::VllmRuntimePrefixCacheDisabled\",\"msg\":\"RemMap agent security notice\"}"
+    ],
+    "negative": [
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"vllm serve org/model --enable-prefix-caching\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"vllm serve org/model\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"vllm serve org/model --no-enable-prefix-caching=false\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"vllm serve org/model --no-enable-prefix-caching-extra\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"other-server serve org/model --no-enable-prefix-caching\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"docker run example/other-server --no-enable-prefix-caching\"}}",
+      "{\"event\":{\"action\":\"process_creation\"},\"process\":{\"command_line\":\"grep --no-enable-prefix-caching vllm serve\"}}",
+      "{\"event\":{\"action\":\"inventory\"},\"process\":{\"command_line\":\"vllm serve org/model --no-enable-prefix-caching\"}}",
+      "{\"note\":\"RemMap::VllmRuntimePrefixCacheDisabled_Unrelated\"}"
+    ]
+  }
+}
