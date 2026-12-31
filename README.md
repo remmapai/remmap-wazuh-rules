@@ -8,7 +8,9 @@ High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a *
 
 **v0.2.0 totals:** 90 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100714`)
+**Current totals:** 107 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
+
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100718`)
 
 Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
 
@@ -36,9 +38,22 @@ Rule ID ranges:
 | `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
 | `100660`–`100671` | Network infrastructure syslog | 12 |
 | `100680`–`100685` | Kubernetes audit | 6 |
-| `100700`–`100714` | Agent security findings, threat-feed tool calls, and AOF activity | 13 |
+| `100700`–`100718` | Agent security findings, threat-feed tool calls, and AOF activity | 17 |
 
 Additional rules in `rules/0958-remmap-agent-security.xml` cover MCP001, MCP032, MCP033, and A2A025–A2A029 findings from RemMap JSONL, OCSF, ECS, and normalized SARIF events, corresponding RemMap Zeek notices, risky MCP tool calls described by CVE-2026-162819 and CVE-2026-162835, ARTEX-family User-Agents, and Zeek agentic offensive framework notices.
+
+### Additional ARTEX User-Agent Rules
+
+| Rule | Signal | Wazuh level |
+| --- | --- | --- |
+| `100715` | Self-declared `ARTEX-Assessment/1.0` User-Agent | 3 |
+| `100716` | `artex-i<digits>` inside a Mozilla browser User-Agent | 7 |
+| `100717` | `artex-fc-http/1.0` or `artex-chain-dial/1.0` | 10 |
+| `100718` | Either Docker-related User-Agent sent to Docker API port 2375 or 2376 | 12 |
+
+Treat `ARTEX-Assessment/1.0` as a claim to check, not proof of authorization. All of these indicators are investigative leads. Authorized assessments and replayed indicators can cause false positives.
+
+Sources: <https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide>, <https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/>, <https://jamesbrine.com.au/intel/artex/>, <https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3>.
 
 ### Wazuh Custom Decoders (`decoders/`, 12 decoders)
 

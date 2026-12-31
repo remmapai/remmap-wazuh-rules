@@ -132,15 +132,15 @@ class TestWazuhAndMispPack(unittest.TestCase):
             vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertEqual(len(self.rules), 103)
+        self.assertEqual(len(self.rules), 107)
         baseline = [rid for rid in self.rules if rid <= 100599]
         expanded = [rid for rid in self.rules if rid >= 100600]
         self.assertEqual(len(baseline), 36)
-        self.assertEqual(len(expanded), 67)
+        self.assertEqual(len(expanded), 71)
         for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
         for rid in expanded:
-            self.assertLessEqual(rid, 100714)
+            self.assertLessEqual(rid, 100718)
             self.assertGreaterEqual(rid, 100600)
 
     def test_unique_rule_ids(self) -> None:
@@ -282,6 +282,29 @@ class TestWazuhAndMispPack(unittest.TestCase):
         benign = "unbound[123]: query: A remmap.com NOERROR DNSSEC SECURE"
         for rid in positives:
             self.assertFalse(self._matches_rule(rid, benign), f"False positive on rule {rid}")
+
+
+
+class TestArtexRefresh(unittest.TestCase):
+    def test_additional_artex_rules(self):
+        rules = vp.validate_rules()
+        engine = Engine(rules)
+        cases = {100715: {'level': 3, 'negative': ['Mozilla/5.0', 'ARTEX-Assessment/2.0', 'ARTEX-Assessment/1x0', 'artex-detector', '']}, 100716: {'level': 7, 'negative': ['Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'Mozilla/5.0 artex-index', 'Mozilla/5.0 artex-i', 'Mozilla/5.0 myartex-i12', 'Mozilla/5.0 artex-i12abc', 'curl/8.5.0 artex-i8900', 'Mozilla/5.0 artex-detector', '']}, 100717: {'level': 10, 'negative': ['Docker-Client/27.0 (linux)', 'artex-fc-http/2.0', 'artex-chain-dial/1x0', 'artex-fc-http/1.01', 'Mozilla/5.0', '']}, 100718: {'level': 12, 'negative': ['Docker-Client/27.0 (linux)', 'artex-fc-http/2.0', 'Mozilla/5.0', '']}}
+        groups = vp.parse_fragment(ROOT / "rules" / "0958-remmap-agent-security.xml")
+        comments = [el.text or "" for el in groups]
+        for rid, case in cases.items():
+            self.assertEqual(rules[rid]["level"], case["level"])
+            for field in ("user_agent", "http_user_agent", "user-agent", "cs-user-agent"):
+                for value in case["negative"]:
+                    with self.subTest(rule=rid, field=field, value=value):
+                        log = json.dumps({field: value, "dest_port": 2375})
+                        self.assertNotIn(rid, engine.fired(log))
+        for port in (443, 23750):
+            log = json.dumps({"user_agent": "artex-fc-http/1.0", "destination": {"port": port}, "source": {"port": 2375}})
+            self.assertNotIn(100718, engine.fired(log))
+        for rid in cases:
+            element = next(el for el in groups.iter("rule") if el.attrib.get("id") == str(rid))
+            self.assertTrue(element.findtext("info", "").startswith("https://"))
 
 
 if __name__ == "__main__":

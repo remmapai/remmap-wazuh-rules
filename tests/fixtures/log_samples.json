@@ -618,6 +618,67 @@
         100714
       ],
       "reject": []
+    },
+    {
+      "name": "ARTEX assessment label",
+      "log": "{\"user_agent\":\"artex-assessment/1.0 (engagement=FS-17)\"}",
+      "expect": [
+        100715
+      ],
+      "reject": [
+        100713,
+        100714
+      ]
+    },
+    {
+      "name": "ARTEX browser marker",
+      "log": "{\"user_agent\":{\"original\":\"Mozilla/5.0 (compatible; ARTEX-I42)\"}}",
+      "expect": [
+        100716
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX browser marker alternate field",
+      "log": "{\"http_user_agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 artex-i8900\"}",
+      "expect": [
+        100716
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX Docker User-Agent",
+      "log": "{\"user_agent\":\"artex-fc-http/1.0\",\"destination\":{\"port\":443}}",
+      "expect": [
+        100717
+      ],
+      "reject": [
+        100718
+      ]
+    },
+    {
+      "name": "ARTEX Docker API ECS",
+      "log": "{\"user_agent\":\"artex-fc-http/1.0\",\"destination\":{\"port\":2375}}",
+      "expect": [
+        100718
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX Docker API Zeek",
+      "log": "{\"user_agent\":\"ARTEX-CHAIN-DIAL/1.0\",\"id.resp_p\":2376}",
+      "expect": [
+        100718
+      ],
+      "reject": []
+    },
+    {
+      "name": "ARTEX Docker API host header",
+      "log": "{\"cs-user-agent\":\"artex-fc-http/1.0\",\"http_host\":\"docker.example.org:2376\"}",
+      "expect": [
+        100718
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -829,6 +890,62 @@
         100712,
         100713,
         100714
+      ]
+    },
+    {
+      "name": "ARTEX assessment benign values",
+      "log": "{\"user_agent\":\"ARTEX-Assessment/2.0\",\"destination\":{\"port\":2375}}",
+      "reject": [
+        100715
+      ]
+    },
+    {
+      "name": "ARTEX browser benign values",
+      "log": "{\"user_agent\":\"Mozilla/5.0 artex-index\",\"destination\":{\"port\":2375}}",
+      "reject": [
+        100716
+      ]
+    },
+    {
+      "name": "ARTEX docker benign values",
+      "log": "{\"user_agent\":\"artex-fc-http/2.0\",\"destination\":{\"port\":2375}}",
+      "reject": [
+        100717
+      ]
+    },
+    {
+      "name": "ARTEX assessment-like versions",
+      "log": "{\"user_agent\":\"Mozilla/5.0 artex-index\",\"uri\":\"/ARTEX-Assessment/1.0\"}",
+      "reject": [
+        100715,
+        100716,
+        100717,
+        100718
+      ]
+    },
+    {
+      "name": "ARTEX refresh indicators outside User-Agent",
+      "log": "{\"uri\":\"/artex-fc-http/1.0\",\"http_referer\":\"https://example.org/ARTEX-Assessment/1.0\",\"message\":\"Mozilla/5.0 artex-i8900 artex-chain-dial/1.0\",\"user_agent\":\"Mozilla/5.0\",\"destination\":{\"port\":2375}}",
+      "reject": [
+        100715,
+        100716,
+        100717,
+        100718
+      ]
+    },
+    {
+      "name": "Legitimate Docker client",
+      "log": "{\"user_agent\":\"Docker-Client/27.0 (linux)\",\"destination\":{\"port\":2375}}",
+      "reject": [
+        100717,
+        100718
+      ]
+    },
+    {
+      "name": "ARTEX Docker neighboring port",
+      "log": "{\"user_agent\":\"curl/8.5.0\",\"destination\":{\"port\":2375},\"source\":{\"port\":2376}}",
+      "reject": [
+        100718
       ]
     }
   ],

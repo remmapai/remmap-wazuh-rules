@@ -71,4 +71,38 @@
     <description>RemMap: ARTEX, AntiFox, or ScopeWeaver HTTP User-Agent.</description>
     <mitre><id>T1595</id></mitre>
   </rule>
+  <!-- Detects the opt-in ARTEX AI penetration-testing agent User-Agent ARTEX-Assessment/1.0, including an appended engagement reference. Treat this label as a claim to check, not proof of authorization. Verify the source, time, and target against the approved test schedule; never allowlist traffic based on this User-Agent alone. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. False positives: Authorized ARTEX assessments that enabled this label; verify each event against the approved test schedule. Any client can copy this self-declared User-Agent. -->
+  <rule id="100715" level="3">
+    <regex type="pcre2">(?i)"(?:user_agent|http_user_agent|user-agent|cs-user-agent)"\s*:\s*(?:\{[^{}]{0,300}"original"\s*:\s*)?"[^"\r\n]*artex-assessment/1[.]0</regex>
+    <description>RemMap: ARTEX self-declared assessment User-Agent. Verify authorization separately; this label is not proof of authorization.</description>
+    <mitre><id>T1595</id></mitre>
+    <info type="link">https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide</info>
+    <!-- Reference: https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/ -->
+    <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
+  </rule>
+  <!-- Detects an artex-i followed by digits inside an otherwise normal Mozilla browser HTTP User-Agent, for example artex-i8900. Honeypot observations associate this marker with the ARTEX AI agent; the observed artex-i8900 activity was read-only. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. False positives: Authorized ARTEX penetration testing. Security research or detection tests that replay this User-Agent. -->
+  <rule id="100716" level="7">
+    <regex type="pcre2">(?i)"(?:user_agent|http_user_agent|user-agent|cs-user-agent)"\s*:\s*(?:\{[^{}]{0,300}"original"\s*:\s*)?"mozilla/[^"\r\n]*[^"a-z0-9_\r\n-]artex-i[0-9]+(?:[^"a-z0-9_\r\n][^"\r\n]*)?"</regex>
+    <description>RemMap: ARTEX run marker in browser User-Agent; investigative lead only.</description>
+    <mitre><id>T1595</id></mitre>
+    <info type="link">https://jamesbrine.com.au/intel/artex/</info>
+    <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
+  </rule>
+  <!-- Detects the ARTEX AI agent HTTP User-Agents artex-fc-http/1.0 and artex-chain-dial/1.0 on any destination port. Both were observed in requests to exposed Docker APIs. Requests using artex-chain-dial/1.0 also carried a second Chrome User-Agent, so retain raw headers where possible. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. False positives: Authorized penetration testing or Docker security assessments. Security research or detection tests that replay these User-Agents. -->
+  <rule id="100717" level="10">
+    <regex type="pcre2">(?i)"(?:user_agent|http_user_agent|user-agent|cs-user-agent)"\s*:\s*(?:\{[^{}]{0,300}"original"\s*:\s*)?"[^"\r\n]*artex-(?:fc-http|chain-dial)/1[.]0(?:[^0-9."\r\n][^"\r\n]*)?"</regex>
+    <description>RemMap: ARTEX Docker-related User-Agent; investigative lead only.</description>
+    <mitre><id>T1595</id></mitre>
+    <info type="link">https://jamesbrine.com.au/intel/artex/</info>
+    <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
+  </rule>
+  <!-- Detects ARTEX AI agent User-Agents artex-fc-http/1.0 or artex-chain-dial/1.0 sent to the standard Docker API destination ports 2375 (unencrypted) or 2376 (TLS). These are the default Docker API ports; the cited observations report Docker API requests without specifying port numbers. Prioritize review because unrestricted Docker API access can lead to host compromise. Encrypted traffic must be logged after TLS termination to expose its User-Agent. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. False positives: Authorized penetration testing or Docker security assessments. Security research or detection tests that replay these User-Agents. -->
+  <rule id="100718" level="12">
+    <if_sid>100717</if_sid>
+    <regex type="pcre2">(?i)^(?=.*(?:(?:"(?:dest_port|dst_port|id[.]resp_p|destination[.]port|url[.]port)"\s*:\s*"?(?:2375|2376)"?\s*[,}])|(?:"destination"\s*:\s*\{[^{}]*"port"\s*:\s*"?(?:2375|2376)"?\s*[,}])|(?:"url"\s*:\s*\{[^{}]*"port"\s*:\s*"?(?:2375|2376)"?\s*[,}])|(?:"(?:http_host|cs-host)"\s*:\s*"[^"\r\n]*:(?:2375|2376)")))(?=.*"(?:user_agent|http_user_agent|user-agent|cs-user-agent)"\s*:\s*(?:\{[^{}]{0,300}"original"\s*:\s*)?"[^"\r\n]*artex-(?:fc-http|chain-dial)/1[.]0(?:[^0-9."\r\n][^"\r\n]*)?")</regex>
+    <description>RemMap: ARTEX User-Agent request to Docker API port 2375 or 2376; investigative lead only.</description>
+    <mitre><id>T1595</id></mitre>
+    <info type="link">https://jamesbrine.com.au/intel/artex/</info>
+    <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
+  </rule>
 </group>
