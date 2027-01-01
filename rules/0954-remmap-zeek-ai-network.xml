@@ -10,7 +10,8 @@
     <description>RemMap Zeek: MCP traffic observed over unencrypted plaintext HTTP.</description>
     <mitre>
       <id>T1071.001</id>
-    </mitre>
+    <id>T1040</id></mitre>
+    <group>mitre_atlas_aml_t0132,</group>
   </rule>
 
   <rule id="100602" level="10">
@@ -20,6 +21,7 @@
     <mitre>
       <id>T1071.001</id>
     </mitre>
+    <group>mitre_atlas_aml_t0118_001,mitre_atlas_aml_t0025,</group>
   </rule>
 
   <rule id="100603" level="9">
@@ -28,7 +30,8 @@
     <description>RemMap Zeek: Internal host fetched an external A2A Agent Card.</description>
     <mitre>
       <id>T1071.001</id>
-    </mitre>
+    <id>T1199</id></mitre>
+    <group>mitre_atlas_aml_t0084,mitre_atlas_aml_t0118_001,</group>
   </rule>
 
   <rule id="100604" level="7">
@@ -37,7 +40,8 @@
     <description>RemMap Zeek: A2A task or message request sent over unencrypted plaintext HTTP.</description>
     <mitre>
       <id>T1071.001</id>
-    </mitre>
+    <id>T1040</id></mitre>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0118_001,</group>
   </rule>
 
   <rule id="100605" level="10">
@@ -47,6 +51,7 @@
     <mitre>
       <id>T1567</id>
     </mitre>
+    <group>mitre_atlas_aml_t0025,</group>
   </rule>
 
   <rule id="100606" level="12">
@@ -56,6 +61,7 @@
     <mitre>
       <id>T1567</id>
     </mitre>
+    <group>mitre_atlas_aml_t0025,</group>
   </rule>
 
   <rule id="100607" level="11">
@@ -148,7 +154,8 @@
     <regex type="pcre2">(?=.*(?:"protocol"\s*:\s*"?mcp"?))(?=.*(?:"encrypted"\s*:\s*"?false"?))</regex><description>RemMap Zeek: remmap_ai_protocol recorded plaintext MCP traffic.</description>
     <mitre>
       <id>T1071.001</id>
-    </mitre>
+    <id>T1040</id></mitre>
+    <group>mitre_atlas_aml_t0132,</group>
   </rule>
 
   <rule id="100622" level="5">
@@ -156,7 +163,8 @@
     <regex type="pcre2">(?=.*(?:"protocol"\s*:\s*"?a2a"?))(?=.*(?:"transport"\s*:\s*"?agent-card"?))</regex><description>RemMap Zeek: remmap_ai_protocol recorded an A2A Agent Card discovery request.</description>
     <mitre>
       <id>T1071.001</id>
-    </mitre>
+    <id>T1199</id></mitre>
+    <group>mitre_atlas_aml_t0084,mitre_atlas_aml_t0118_001,</group>
   </rule>
 
   <rule id="100623" level="6">
@@ -164,7 +172,8 @@
     <regex type="pcre2">(?=.*(?:"protocol"\s*:\s*"?a2a"?))(?=.*(?:"encrypted"\s*:\s*"?false"?))(?=.*(?:"transport"\s*:\s*"?http-jsonrpc"?))</regex><description>RemMap Zeek: remmap_ai_protocol recorded a plaintext A2A task request.</description>
     <mitre>
       <id>T1071.001</id>
-    </mitre>
+    <id>T1040</id></mitre>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0118_001,</group>
   </rule>
 
   <rule id="100624" level="2">
@@ -178,5 +187,6 @@
     <mitre>
       <id>T1567</id>
     </mitre>
+    <group>mitre_atlas_aml_t0025,</group>
   </rule>
 </group>

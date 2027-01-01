@@ -1,0 +1,1749 @@
+{
+  "schema": "remmap-siem-mitre/1",
+  "atlas_version": "2026.12",
+  "attack_version": "20.2",
+  "detections": [
+    {
+      "detection": "100501",
+      "title": "RemMap: MCP tool invocation attempted remote pipe-to-shell execution.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0050",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://atlas.mitre.org/techniques/AML.T0050"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059.004",
+          "name": "Unix Shell",
+          "url": "https://attack.mitre.org/techniques/T1059/004/"
+        },
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ]
+    },
+    {
+      "detection": "100502",
+      "title": "RemMap: AI agent or MCP server accessed sensitive credential store.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0083",
+          "name": "Credentials from AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0083"
+        },
+        {
+          "id": "AML.T0055",
+          "name": "Unsecured Credentials",
+          "url": "https://atlas.mitre.org/techniques/AML.T0055"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552.001",
+          "name": "Credentials In Files",
+          "url": "https://attack.mitre.org/techniques/T1552/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100503",
+      "title": "RemMap: Prompt-injection or instruction-override payload detected in MCP event.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0093",
+          "name": "Prompt Infiltration via Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0093"
+        },
+        {
+          "id": "AML.T0051.000",
+          "name": "Direct",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.000"
+        },
+        {
+          "id": "AML.T0091.001",
+          "name": "Web Session Cookie",
+          "url": "https://atlas.mitre.org/techniques/AML.T0091.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1550.001",
+          "name": "Application Access Token",
+          "url": "https://attack.mitre.org/techniques/T1550/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100504",
+      "title": "RemMap: Obfuscated base64-decoded shell payload executed by AI agent tool.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0123",
+          "name": "Obfuscated Files or Information",
+          "url": "https://atlas.mitre.org/techniques/AML.T0123"
+        },
+        {
+          "id": "AML.T0050",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://atlas.mitre.org/techniques/AML.T0050"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "url": "https://attack.mitre.org/techniques/T1027/"
+        },
+        {
+          "id": "T1059.004",
+          "name": "Unix Shell",
+          "url": "https://attack.mitre.org/techniques/T1059/004/"
+        }
+      ]
+    },
+    {
+      "detection": "100505",
+      "title": "RemMap: Potential outbound file exfiltration or raw socket command from MCP tool.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0083",
+          "name": "Credentials from AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0083"
+        },
+        {
+          "id": "AML.T0025",
+          "name": "Exfiltration via Cyber Means",
+          "url": "https://atlas.mitre.org/techniques/AML.T0025"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1048",
+          "name": "Exfiltration Over Alternative Protocol",
+          "url": "https://attack.mitre.org/techniques/T1048/"
+        }
+      ]
+    },
+    {
+      "detection": "100506",
+      "title": "RemMap: MCP filesystem tool attempted path traversal or overly broad root access.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        },
+        {
+          "id": "AML.T0037",
+          "name": "Data from Local System",
+          "url": "https://atlas.mitre.org/techniques/AML.T0037"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "detection": "100507",
+      "title": "RemMap: Unpinned npx -y package auto-execution detected in MCP host startup.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0010.001",
+          "name": "Software",
+          "url": "https://atlas.mitre.org/techniques/AML.T0010.001"
+        },
+        {
+          "id": "AML.T0011.001",
+          "name": "Malicious Package",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1195.002",
+          "name": "Compromise Software Supply Chain",
+          "url": "https://attack.mitre.org/techniques/T1195/002/"
+        },
+        {
+          "id": "T1195.001",
+          "name": "Compromise Software Dependencies and Development Tools",
+          "url": "https://attack.mitre.org/techniques/T1195/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100508",
+      "title": "RemMap: Unauthorized or denied MCP tool invocation attempt.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        },
+        {
+          "id": "AML.T0102",
+          "name": "Generate Malicious Commands",
+          "url": "https://atlas.mitre.org/techniques/AML.T0102"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        },
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        }
+      ]
+    },
+    {
+      "detection": "100509",
+      "title": "RemMap: MCP server bound to wildcard interface 0.0.0.0 exposing local tools.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1133",
+          "name": "External Remote Services",
+          "url": "https://attack.mitre.org/techniques/T1133/"
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100601",
+      "title": "RemMap Zeek: MCP traffic observed over unencrypted plaintext HTTP.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "id": "T1040",
+          "name": "Network Sniffing",
+          "url": "https://attack.mitre.org/techniques/T1040/"
+        }
+      ]
+    },
+    {
+      "detection": "100602",
+      "title": "RemMap Zeek: Internal host contacted an unapproved external MCP endpoint.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0118.001",
+          "name": "Direct Agent Communication",
+          "url": "https://atlas.mitre.org/techniques/AML.T0118.001"
+        },
+        {
+          "id": "AML.T0025",
+          "name": "Exfiltration via Cyber Means",
+          "url": "https://atlas.mitre.org/techniques/AML.T0025"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100603",
+      "title": "RemMap Zeek: Internal host fetched an external A2A Agent Card.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0084",
+          "name": "Discover AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0084"
+        },
+        {
+          "id": "AML.T0118.001",
+          "name": "Direct Agent Communication",
+          "url": "https://atlas.mitre.org/techniques/AML.T0118.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "id": "T1199",
+          "name": "Trusted Relationship",
+          "url": "https://attack.mitre.org/techniques/T1199/"
+        }
+      ]
+    },
+    {
+      "detection": "100604",
+      "title": "RemMap Zeek: A2A task or message request sent over unencrypted plaintext HTTP.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0118.001",
+          "name": "Direct Agent Communication",
+          "url": "https://atlas.mitre.org/techniques/AML.T0118.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "id": "T1040",
+          "name": "Network Sniffing",
+          "url": "https://attack.mitre.org/techniques/T1040/"
+        }
+      ]
+    },
+    {
+      "detection": "100605",
+      "title": "RemMap Zeek: Unapproved egress to an external LLM API provider (shadow AI).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0025",
+          "name": "Exfiltration via Cyber Means",
+          "url": "https://atlas.mitre.org/techniques/AML.T0025"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        }
+      ]
+    },
+    {
+      "detection": "100606",
+      "title": "RemMap Zeek: Burst of unapproved LLM API sessions from a single source host.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0025",
+          "name": "Exfiltration via Cyber Means",
+          "url": "https://atlas.mitre.org/techniques/AML.T0025"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        }
+      ]
+    },
+    {
+      "detection": "100621",
+      "title": "RemMap Zeek: remmap_ai_protocol recorded plaintext MCP traffic.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "id": "T1040",
+          "name": "Network Sniffing",
+          "url": "https://attack.mitre.org/techniques/T1040/"
+        }
+      ]
+    },
+    {
+      "detection": "100622",
+      "title": "RemMap Zeek: remmap_ai_protocol recorded an A2A Agent Card discovery request.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0084",
+          "name": "Discover AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0084"
+        },
+        {
+          "id": "AML.T0118.001",
+          "name": "Direct Agent Communication",
+          "url": "https://atlas.mitre.org/techniques/AML.T0118.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "id": "T1199",
+          "name": "Trusted Relationship",
+          "url": "https://attack.mitre.org/techniques/T1199/"
+        }
+      ]
+    },
+    {
+      "detection": "100623",
+      "title": "RemMap Zeek: remmap_ai_protocol recorded a plaintext A2A task request.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0118.001",
+          "name": "Direct Agent Communication",
+          "url": "https://atlas.mitre.org/techniques/AML.T0118.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1071.001",
+          "name": "Web Protocols",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "id": "T1040",
+          "name": "Network Sniffing",
+          "url": "https://attack.mitre.org/techniques/T1040/"
+        }
+      ]
+    },
+    {
+      "detection": "100625",
+      "title": "RemMap Zeek: remmap_llm_egress recorded unapproved LLM provider egress.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0025",
+          "name": "Exfiltration via Cyber Means",
+          "url": "https://atlas.mitre.org/techniques/AML.T0025"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        }
+      ]
+    },
+    {
+      "detection": "100701",
+      "title": "RemMap: MCP Credentials in Configuration or Launch Arguments (MCP001).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0083",
+          "name": "Credentials from AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0083"
+        },
+        {
+          "id": "AML.T0055",
+          "name": "Unsecured Credentials",
+          "url": "https://atlas.mitre.org/techniques/AML.T0055"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552.001",
+          "name": "Credentials In Files",
+          "url": "https://attack.mitre.org/techniques/T1552/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100702",
+      "title": "RemMap: MCP Remote Browser Control (MCP032).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        },
+        {
+          "id": "AML.T0156",
+          "name": "AI-Driven UI Automation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0156"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1021",
+          "name": "Remote Services",
+          "url": "https://attack.mitre.org/techniques/T1021/"
+        }
+      ]
+    },
+    {
+      "detection": "100703",
+      "title": "RemMap: MCP Lethal Trifecta (MCP033).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0086",
+          "name": "Exfiltration via AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0086"
+        },
+        {
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        }
+      ]
+    },
+    {
+      "detection": "100704",
+      "title": "RemMap: Email-to-Agent Pipeline Security Risks (A2A025, A2A026, A2A027).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+        },
+        {
+          "id": "AML.T0052.000",
+          "name": "Spearphishing via Social Engineering LLM",
+          "url": "https://atlas.mitre.org/techniques/AML.T0052.000"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100705",
+      "title": "RemMap: Unverified AI Agent Identity Grants (A2A028).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0073",
+          "name": "Impersonation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0073"
+        },
+        {
+          "id": "AML.T0012",
+          "name": "Valid Accounts",
+          "url": "https://atlas.mitre.org/techniques/AML.T0012"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1556",
+          "name": "Modify Authentication Process",
+          "url": "https://attack.mitre.org/techniques/T1556/"
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      ]
+    },
+    {
+      "detection": "100706",
+      "title": "RemMap: Overprivileged Review-Only Subagent (A2A029).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        },
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        }
+      ]
+    },
+    {
+      "detection": "100707",
+      "title": "RemMap: Risky Agent Tool Calls Reported in Threat Feed.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        },
+        {
+          "id": "AML.T0102",
+          "name": "Generate Malicious Commands",
+          "url": "https://atlas.mitre.org/techniques/AML.T0102"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        }
+      ]
+    },
+    {
+      "detection": "100712",
+      "title": "RemMap: Zeek exploitation probe against an AI platform.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        },
+        {
+          "id": "AML.T0116",
+          "name": "Autonomous Reconnaissance",
+          "url": "https://atlas.mitre.org/techniques/AML.T0116"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        },
+        {
+          "id": "T1595.002",
+          "name": "Vulnerability Scanning",
+          "url": "https://attack.mitre.org/techniques/T1595/002/"
+        }
+      ]
+    },
+    {
+      "detection": "100714",
+      "title": "RemMap: ARTEX, AntiFox, or ScopeWeaver HTTP User-Agent.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0116",
+          "name": "Autonomous Reconnaissance",
+          "url": "https://atlas.mitre.org/techniques/AML.T0116"
+        },
+        {
+          "id": "AML.T0006.002",
+          "name": "Scan for Exposed AI Infrastructure",
+          "url": "https://atlas.mitre.org/techniques/AML.T0006.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "url": "https://attack.mitre.org/techniques/T1595/"
+        }
+      ]
+    },
+    {
+      "detection": "100715",
+      "title": "RemMap: ARTEX self-declared assessment User-Agent. Verify authorization separately; this label is not proof of authorization.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0116",
+          "name": "Autonomous Reconnaissance",
+          "url": "https://atlas.mitre.org/techniques/AML.T0116"
+        },
+        {
+          "id": "AML.T0006.002",
+          "name": "Scan for Exposed AI Infrastructure",
+          "url": "https://atlas.mitre.org/techniques/AML.T0006.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "url": "https://attack.mitre.org/techniques/T1595/"
+        }
+      ]
+    },
+    {
+      "detection": "100716",
+      "title": "RemMap: ARTEX run marker in browser User-Agent; investigative lead only.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0116",
+          "name": "Autonomous Reconnaissance",
+          "url": "https://atlas.mitre.org/techniques/AML.T0116"
+        },
+        {
+          "id": "AML.T0006.002",
+          "name": "Scan for Exposed AI Infrastructure",
+          "url": "https://atlas.mitre.org/techniques/AML.T0006.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "url": "https://attack.mitre.org/techniques/T1595/"
+        }
+      ]
+    },
+    {
+      "detection": "100717",
+      "title": "RemMap: ARTEX Docker-related User-Agent; investigative lead only.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0116",
+          "name": "Autonomous Reconnaissance",
+          "url": "https://atlas.mitre.org/techniques/AML.T0116"
+        },
+        {
+          "id": "AML.T0006.002",
+          "name": "Scan for Exposed AI Infrastructure",
+          "url": "https://atlas.mitre.org/techniques/AML.T0006.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "url": "https://attack.mitre.org/techniques/T1595/"
+        }
+      ]
+    },
+    {
+      "detection": "100718",
+      "title": "RemMap: ARTEX User-Agent request to Docker API port 2375 or 2376; investigative lead only.",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0116",
+          "name": "Autonomous Reconnaissance",
+          "url": "https://atlas.mitre.org/techniques/AML.T0116"
+        },
+        {
+          "id": "AML.T0006.002",
+          "name": "Scan for Exposed AI Infrastructure",
+          "url": "https://atlas.mitre.org/techniques/AML.T0006.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "url": "https://attack.mitre.org/techniques/T1595/"
+        },
+        {
+          "id": "T1046",
+          "name": "Network Service Discovery",
+          "url": "https://attack.mitre.org/techniques/T1046/"
+        }
+      ]
+    },
+    {
+      "detection": "100719",
+      "title": "RemMap: Pullfrog Codex Configuration Change (CVE-2026-162880).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        },
+        {
+          "id": "AML.T0103",
+          "name": "Deploy AI Agent",
+          "url": "https://atlas.mitre.org/techniques/AML.T0103"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1565/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100720",
+      "title": "RemMap: ARTEX Agent Traffic Reading (CVE-2026-162817).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0086",
+          "name": "Exfiltration via AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0086"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        },
+        {
+          "id": "T1040",
+          "name": "Network Sniffing",
+          "url": "https://attack.mitre.org/techniques/T1040/"
+        }
+      ]
+    },
+    {
+      "detection": "100721",
+      "title": "RemMap: ARTEX Browser Access to Internal Destinations (CVE-2026-162831).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0055",
+          "name": "Unsecured Credentials",
+          "url": "https://atlas.mitre.org/techniques/AML.T0055"
+        },
+        {
+          "id": "AML.T0089",
+          "name": "Enterprise Environment Discovery",
+          "url": "https://atlas.mitre.org/techniques/AML.T0089"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        },
+        {
+          "id": "T1552.005",
+          "name": "Cloud Instance Metadata API",
+          "url": "https://attack.mitre.org/techniques/T1552/005/"
+        }
+      ]
+    },
+    {
+      "detection": "100722",
+      "title": "RemMap: MCP Form Elicitation Requests Credentials (MCP034).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0098",
+          "name": "AI Agent Tool Credential Harvesting",
+          "url": "https://atlas.mitre.org/techniques/AML.T0098"
+        },
+        {
+          "id": "AML.T0052",
+          "name": "Phishing",
+          "url": "https://atlas.mitre.org/techniques/AML.T0052"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        },
+        {
+          "id": "T1528",
+          "name": "Steal Application Access Token",
+          "url": "https://attack.mitre.org/techniques/T1528/"
+        }
+      ]
+    },
+    {
+      "detection": "100723",
+      "title": "RemMap: MCP Container Launched with Weakened Host Isolation (MCP035).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0105",
+          "name": "Escape to Host",
+          "url": "https://atlas.mitre.org/techniques/AML.T0105"
+        },
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1611",
+          "name": "Escape to Host",
+          "url": "https://attack.mitre.org/techniques/T1611/"
+        }
+      ]
+    },
+    {
+      "detection": "100724",
+      "title": "RemMap: MCP Server Returns Raw Subprocess Errors (MCP036).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0098",
+          "name": "AI Agent Tool Credential Harvesting",
+          "url": "https://atlas.mitre.org/techniques/AML.T0098"
+        },
+        {
+          "id": "AML.T0055",
+          "name": "Unsecured Credentials",
+          "url": "https://atlas.mitre.org/techniques/AML.T0055"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        }
+      ]
+    },
+    {
+      "detection": "100725",
+      "title": "RemMap: Agent Credential Exchange Follows HTTP Redirects (MCP037).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0025",
+          "name": "Exfiltration via Cyber Means",
+          "url": "https://atlas.mitre.org/techniques/AML.T0025"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        },
+        {
+          "id": "T1550.001",
+          "name": "Application Access Token",
+          "url": "https://attack.mitre.org/techniques/T1550/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100726",
+      "title": "RemMap: Untrusted External Content Stored in Agent Memory (MCP038).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0080.000",
+          "name": "Memory",
+          "url": "https://atlas.mitre.org/techniques/AML.T0080.000"
+        },
+        {
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1195.002",
+          "name": "Compromise Software Supply Chain",
+          "url": "https://attack.mitre.org/techniques/T1195/002/"
+        },
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1565/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100727",
+      "title": "RemMap: LangChain Dangerous Deserialization Enabled (MCP039).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0011.000",
+          "name": "Unsafe AI Artifacts",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.000"
+        },
+        {
+          "id": "AML.T0148",
+          "name": "Embed Malicious Code in AI Artifacts",
+          "url": "https://atlas.mitre.org/techniques/AML.T0148"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1204.002",
+          "name": "Malicious File",
+          "url": "https://attack.mitre.org/techniques/T1204/002/"
+        }
+      ]
+    },
+    {
+      "detection": "100728",
+      "title": "RemMap: LangGraph Checkpoint Serializer Enables Unrestricted Deserialization (MCP040).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0011.000",
+          "name": "Unsafe AI Artifacts",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.000"
+        },
+        {
+          "id": "AML.T0148",
+          "name": "Embed Malicious Code in AI Artifacts",
+          "url": "https://atlas.mitre.org/techniques/AML.T0148"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1203",
+          "name": "Exploitation for Client Execution",
+          "url": "https://attack.mitre.org/techniques/T1203/"
+        }
+      ]
+    },
+    {
+      "detection": "100729",
+      "title": "RemMap: Agent Disables Approval for All Tool Calls (MCP041).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "url": "https://attack.mitre.org/techniques/T1685/"
+        }
+      ]
+    },
+    {
+      "detection": "100730",
+      "title": "RemMap: Model Serving Runtime Enables Privileged Modes (MDL041).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0050",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://atlas.mitre.org/techniques/AML.T0050"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100731",
+      "title": "RemMap: Model Serving Accepts Caller-Supplied Chat Templates (MDL042).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051.000",
+          "name": "Direct",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.000"
+        },
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100732",
+      "title": "RemMap: Pulumi MCP Server Loads Provider Schema (CVE-2026-82515).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0010.005",
+          "name": "AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0010.005"
+        },
+        {
+          "id": "AML.T0011.002",
+          "name": "Poisoned AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1195.001",
+          "name": "Compromise Software Dependencies and Development Tools",
+          "url": "https://attack.mitre.org/techniques/T1195/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100733",
+      "title": "RemMap: Godot MCP Request Uses Path as Node Type (CVE-2026-161559).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0050",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://atlas.mitre.org/techniques/AML.T0050"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        }
+      ]
+    },
+    {
+      "detection": "100734",
+      "title": "RemMap: Gmail MCP Attachment Filename Traversal (CVE-2026-161558).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        },
+        {
+          "id": "AML.T0037",
+          "name": "Data from Local System",
+          "url": "https://atlas.mitre.org/techniques/AML.T0037"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "detection": "100735",
+      "title": "RemMap: ARTEX Text Plain MCP Server Registration (CVE-2026-147689).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        },
+        {
+          "id": "AML.T0010.005",
+          "name": "AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0010.005"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        },
+        {
+          "id": "T1195.001",
+          "name": "Compromise Software Dependencies and Development Tools",
+          "url": "https://attack.mitre.org/techniques/T1195/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100736",
+      "title": "RemMap: ARTEX Ask Operator Requests Sensitive File (CVE-2026-162806).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0037",
+          "name": "Data from Local System",
+          "url": "https://atlas.mitre.org/techniques/AML.T0037"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "url": "https://attack.mitre.org/techniques/T1005/"
+        }
+      ]
+    },
+    {
+      "detection": "100737",
+      "title": "RemMap: ARTEX LLM Model Request Redirected (CVE-2026-162840).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0040",
+          "name": "AI Model Inference API Access",
+          "url": "https://atlas.mitre.org/techniques/AML.T0040"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        },
+        {
+          "id": "T1557",
+          "name": "Adversary-in-the-Middle",
+          "url": "https://attack.mitre.org/techniques/T1557/"
+        }
+      ]
+    },
+    {
+      "detection": "100738",
+      "title": "RemMap: MCP SDK v2 Server Uses Legacy Protocol Entry Point (MCP043).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "url": "https://attack.mitre.org/techniques/T1595/"
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100739",
+      "title": "RemMap: MCP Bulk Environment Transmission Finding (MCP044).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0086",
+          "name": "Exfiltration via AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0086"
+        },
+        {
+          "id": "AML.T0083",
+          "name": "Credentials from AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0083"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        }
+      ]
+    },
+    {
+      "detection": "100740",
+      "title": "RemMap: MCP Server Runtime Sends Environment Values Externally (MCP044).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0083",
+          "name": "Credentials from AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0083"
+        },
+        {
+          "id": "AML.T0025",
+          "name": "Exfiltration via Cyber Means",
+          "url": "https://atlas.mitre.org/techniques/AML.T0025"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        },
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        }
+      ]
+    },
+    {
+      "detection": "100741",
+      "title": "RemMap: ARTEX Step-Marked Probes, Files, or Accounts (PaloAltoNetworks).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0116",
+          "name": "Autonomous Reconnaissance",
+          "url": "https://atlas.mitre.org/techniques/AML.T0116"
+        },
+        {
+          "id": "AML.T0006",
+          "name": "Active Scanning",
+          "url": "https://atlas.mitre.org/techniques/AML.T0006"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "url": "https://attack.mitre.org/techniques/T1595/"
+        }
+      ]
+    },
+    {
+      "detection": "100742",
+      "title": "RemMap: Agent Framework Runs Generated Code Without Isolation (A2A030).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0050",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://atlas.mitre.org/techniques/AML.T0050"
+        },
+        {
+          "id": "AML.T0102",
+          "name": "Generate Malicious Commands",
+          "url": "https://atlas.mitre.org/techniques/AML.T0102"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1059.004",
+          "name": "Unix Shell",
+          "url": "https://attack.mitre.org/techniques/T1059/004/"
+        }
+      ]
+    },
+    {
+      "detection": "100743",
+      "title": "RemMap: LiteLLM Allows Unverified Requests During Database Outage (GWY007).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0040",
+          "name": "AI Model Inference API Access",
+          "url": "https://atlas.mitre.org/techniques/AML.T0040"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100744",
+      "title": "RemMap: Ollama Starts with Universal Browser Origin Access (MDL043).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0040",
+          "name": "AI Model Inference API Access",
+          "url": "https://atlas.mitre.org/techniques/AML.T0040"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100746",
+      "title": "RemMap: MCP Tool Schema Uses a Non-Local Reference (MCP045).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0110.000",
+          "name": "Definition and Instructions",
+          "url": "https://atlas.mitre.org/techniques/AML.T0110.000"
+        },
+        {
+          "id": "AML.T0037",
+          "name": "Data from Local System",
+          "url": "https://atlas.mitre.org/techniques/AML.T0037"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100747",
+      "title": "RemMap: MCP Client Resolves Unrestricted Schema References (MCP046).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0110.000",
+          "name": "Definition and Instructions",
+          "url": "https://atlas.mitre.org/techniques/AML.T0110.000"
+        },
+        {
+          "id": "AML.T0037",
+          "name": "Data from Local System",
+          "url": "https://atlas.mitre.org/techniques/AML.T0037"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552",
+          "name": "Unsecured Credentials",
+          "url": "https://attack.mitre.org/techniques/T1552/"
+        },
+        {
+          "id": "T1005",
+          "name": "Data from Local System",
+          "url": "https://attack.mitre.org/techniques/T1005/"
+        }
+      ]
+    },
+    {
+      "detection": "100748",
+      "title": "RemMap: AI Workload Mounts the Host Docker Socket (MCP047).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0105",
+          "name": "Escape to Host",
+          "url": "https://atlas.mitre.org/techniques/AML.T0105"
+        },
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1611",
+          "name": "Escape to Host",
+          "url": "https://attack.mitre.org/techniques/T1611/"
+        }
+      ]
+    },
+    {
+      "detection": "100749",
+      "title": "RemMap: Vulnerable OAuth2 Proxy Protects an AI Service (GWY008).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100750",
+      "title": "RemMap: Agent Plugin Hook Runs a Risky Command (PLG001).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0142",
+          "name": "Event Triggered Execution",
+          "url": "https://atlas.mitre.org/techniques/AML.T0142"
+        },
+        {
+          "id": "AML.T0011.002",
+          "name": "Poisoned AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059.004",
+          "name": "Unix Shell",
+          "url": "https://attack.mitre.org/techniques/T1059/004/"
+        },
+        {
+          "id": "T1546",
+          "name": "Event Triggered Execution",
+          "url": "https://attack.mitre.org/techniques/T1546/"
+        }
+      ]
+    },
+    {
+      "detection": "100751",
+      "title": "RemMap: Agent Plugin MCP Server Is Unpinned or Uses Plaintext (PLG002).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0010.005",
+          "name": "AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0010.005"
+        },
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1195.001",
+          "name": "Compromise Software Dependencies and Development Tools",
+          "url": "https://attack.mitre.org/techniques/T1195/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100752",
+      "title": "RemMap: Agent Plugin Bundle Escapes Its Directory or Conflicts (PLG003).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0011.002",
+          "name": "Poisoned AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.002"
+        },
+        {
+          "id": "AML.T0142",
+          "name": "Event Triggered Execution",
+          "url": "https://atlas.mitre.org/techniques/AML.T0142"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        },
+        {
+          "id": "T1083",
+          "name": "File and Directory Discovery",
+          "url": "https://attack.mitre.org/techniques/T1083/"
+        }
+      ]
+    },
+    {
+      "detection": "100753",
+      "title": "RemMap: Affected mcp-http-server Release (CVE-2026-81735).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100754",
+      "title": "RemMap: Vulnerable mobile-mcp SSE Server (CVE-2026-108391).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100755",
+      "title": "RemMap: Vulnerable DeepTutor MCP Settings (CVE-2026-158901).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "100756",
+      "title": "RemMap: Vulnerable Tidewave for Rails Remote Access (CVE-2026-158256).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0132",
+          "name": "Misconfigured or Publicly Exposed AI Services",
+          "url": "https://atlas.mitre.org/techniques/AML.T0132"
+        },
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    }
+  ]
+}

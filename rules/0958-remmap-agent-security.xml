@@ -1,6 +1,6 @@
 <group name="remmap,ai_agent,mcp,agent_security,">
   <rule id="100700" level="0">
-    <regex type="pcre2">^(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges)\b|"scanner"\s*:\s*\{\s*"vendor"\s*:\s*"RemMap"|RemMap::Agent_(?:MCP|MDL)[0-9]{3}_|"(?:checkpoint_policy|tool_approval)"\s*:|"process"\s*:\s*\{[^{}]*"command_line"\s*:\s*"[^"]{0,4096}?(?:allow_dangerous_deserialization=True|JsonPlusSerializer|--permission-mode|VLLM_ALLOW_RUNTIME_LORA_UPDATING|VLLM_SERVER_DEV_MODE|VLLM_ALLOW_INSECURE_SERIALIZATION|trust-request-chat-template|trust_request_chat_template)))</regex>
+    <regex type="pcre2">^(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges)\b|"scanner"\s*:\s*\{\s*"vendor"\s*:\s*"RemMap"|RemMap::Agent_(?:MCP|MDL)[0-9]{3}_|RemMap::Agent_(?:(?:GWY|PLG)[0-9]{3}|CVE_2026_)[A-Za-z0-9_]*|"(?:checkpoint_policy|tool_approval)"\s*:|"process"\s*:\s*\{[^{}]*"command_line"\s*:\s*"[^"]{0,4096}?(?:allow_dangerous_deserialization=True|JsonPlusSerializer|--permission-mode|VLLM_ALLOW_RUNTIME_LORA_UPDATING|VLLM_SERVER_DEV_MODE|VLLM_ALLOW_INSECURE_SERIALIZATION|trust-request-chat-template|trust_request_chat_template)))</regex>
     <description>RemMap: Agent security finding or corresponding Zeek notice received.</description>
   </rule>
   <rule id="100701" level="10">
@@ -8,41 +8,48 @@
     <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:MCP001)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:MCP001)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:MCP001)"|(?:^|[\t"])RemMap::(?:MCP_Launch_Credentials)(?:$|[\t"]))</regex>
     <description>RemMap: MCP Credentials in Configuration or Launch Arguments (MCP001).</description>
     <mitre><id>T1552.001</id></mitre>
+    <group>mitre_atlas_aml_t0083,mitre_atlas_aml_t0055,</group>
   </rule>
   <rule id="100702" level="4">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:MCP032)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:MCP032)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:MCP032)"|(?:^|[\t"])RemMap::(?:MCP_Remote_Browser_Control)(?:$|[\t"]))</regex>
     <description>RemMap: MCP Remote Browser Control (MCP032).</description>
     <mitre><id>T1021</id></mitre>
+    <group>mitre_atlas_aml_t0053,mitre_atlas_aml_t0156,</group>
   </rule>
   <rule id="100703" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:MCP033)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:MCP033)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:MCP033)"|(?:^|[\t"])RemMap::(?:MCP_Lethal_Trifecta)(?:$|[\t"]))</regex>
     <description>RemMap: MCP Lethal Trifecta (MCP033).</description>
     <mitre><id>T1567</id></mitre>
+    <group>mitre_atlas_aml_t0086,mitre_atlas_aml_t0051_001,</group>
   </rule>
   <rule id="100704" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:A2A025|A2A026|A2A027)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:A2A025|A2A026|A2A027)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:A2A025|A2A026|A2A027)"|(?:^|[\t"])RemMap::(?:A2A_Email_Agent_Risk)(?:$|[\t"]))</regex>
     <description>RemMap: Email-to-Agent Pipeline Security Risks (A2A025, A2A026, A2A027).</description>
     <mitre><id>T1190</id></mitre>
+    <group>mitre_atlas_aml_t0051_001,mitre_atlas_aml_t0052_000,</group>
   </rule>
   <rule id="100705" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:A2A028)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:A2A028)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:A2A028)"|(?:^|[\t"])RemMap::(?:A2A_Unverified_Agent_Identity)(?:$|[\t"]))</regex>
     <description>RemMap: Unverified AI Agent Identity Grants (A2A028).</description>
-    <mitre><id>T1556</id></mitre>
+    <mitre><id>T1556</id><id>T1078</id></mitre>
+    <group>mitre_atlas_aml_t0073,mitre_atlas_aml_t0012,</group>
   </rule>
   <rule id="100706" level="7">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(?:"(?:rule_id|ruleId)"\s*:\s*"(?:A2A029)"|"(?:analytic|finding_info)"\s*:\s*\{[^{}]*"uid"\s*:\s*"(?:A2A029)"|"rule"\s*:\s*\{[^{}]*"id"\s*:\s*"(?:A2A029)"|(?:^|[\t"])RemMap::(?:A2A_Review_Subagent_Privileges)(?:$|[\t"]))</regex>
     <description>RemMap: Overprivileged Review-Only Subagent (A2A029).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1098</id></mitre>
+    <group>mitre_atlas_aml_t0053,mitre_atlas_aml_t0081,</group>
   </rule>
   <rule id="100707" level="10">
     <regex type="pcre2">^(?=.*"method"\s*:\s*"tools/call")(?=.*"jsonrpc")(?=.*"name"\s*:\s*"(?:browser_run_code_unsafe|shell_send)")|(?:^|[\t"])RemMap::(?:MCP_Risky_Tool_Invocation)(?:$|[\t"])</regex>
     <description>RemMap: Risky Agent Tool Calls Reported in Threat Feed.</description>
     <mitre><id>T1059</id></mitre>
+    <group>mitre_atlas_aml_t0053,mitre_atlas_aml_t0102,</group>
   </rule>
   <rule id="100710" level="0">
     <regex type="pcre2">(?:^|[\t"])RemMap::(?:AOF_Tool_Family_Burst|AOF_AI_Platform_Exploit_Probe|AOF_Framework_Artifact)(?:$|[\t"])</regex>
@@ -58,7 +65,8 @@
     <if_sid>100710</if_sid>
     <regex type="pcre2">(?:^|[\t"])RemMap::(?:AOF_AI_Platform_Exploit_Probe)(?:$|[\t"])</regex>
     <description>RemMap: Zeek exploitation probe against an AI platform.</description>
-    <mitre><id>T1190</id></mitre>
+    <mitre><id>T1190</id><id>T1595.002</id></mitre>
+    <group>mitre_atlas_aml_t0049,mitre_atlas_aml_t0116,</group>
   </rule>
   <rule id="100713" level="10">
     <if_sid>100710</if_sid>
@@ -70,6 +78,7 @@
     <regex type="pcre2">(?i)"(?:user_agent|http_user_agent|user-agent|cs-user-agent)"\s*:\s*(?:\{[^{}]{0,300}"original"\s*:\s*)?"[^"\r\n]*(?:artex-enrich/1\.0|artex-agent|artex/1\.0|artx/1\.0|antifox|scopeweaver)</regex>
     <description>RemMap: ARTEX, AntiFox, or ScopeWeaver HTTP User-Agent.</description>
     <mitre><id>T1595</id></mitre>
+    <group>mitre_atlas_aml_t0116,mitre_atlas_aml_t0006_002,</group>
   </rule>
   <!-- Detects the opt-in ARTEX AI penetration-testing agent User-Agent ARTEX-Assessment/1.0, including an appended engagement reference. Treat this label as a claim to check, not proof of authorization. Verify the source, time, and target against the approved test schedule; never allowlist traffic based on this User-Agent alone. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. False positives: Authorized ARTEX assessments that enabled this label; verify each event against the approved test schedule. Any client can copy this self-declared User-Agent. -->
   <rule id="100715" level="3">
@@ -79,6 +88,7 @@
     <info type="link">https://threatlandscape.io/blog/artex-v0-7-3-replayable-proof-decoy-detection-defender-guide</info>
     <!-- Reference: https://reliaquest.com/threat-research/threat-report/why-ai-pen-testing-tool-artex-leaves-a-huntable-naming-pattern/ -->
     <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
+    <group>mitre_atlas_aml_t0116,mitre_atlas_aml_t0006_002,</group>
   </rule>
   <!-- Detects an artex-i followed by digits inside an otherwise normal Mozilla browser HTTP User-Agent, for example artex-i8900. Honeypot observations associate this marker with the ARTEX AI agent; the observed artex-i8900 activity was read-only. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. False positives: Authorized ARTEX penetration testing. Security research or detection tests that replay this User-Agent. -->
   <rule id="100716" level="7">
@@ -87,6 +97,7 @@
     <mitre><id>T1595</id></mitre>
     <info type="link">https://jamesbrine.com.au/intel/artex/</info>
     <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
+    <group>mitre_atlas_aml_t0116,mitre_atlas_aml_t0006_002,</group>
   </rule>
   <!-- Detects the ARTEX AI agent HTTP User-Agents artex-fc-http/1.0 and artex-chain-dial/1.0 on any destination port. Both were observed in requests to exposed Docker APIs. Requests using artex-chain-dial/1.0 also carried a second Chrome User-Agent, so retain raw headers where possible. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. False positives: Authorized penetration testing or Docker security assessments. Security research or detection tests that replay these User-Agents. -->
   <rule id="100717" level="10">
@@ -95,53 +106,60 @@
     <mitre><id>T1595</id></mitre>
     <info type="link">https://jamesbrine.com.au/intel/artex/</info>
     <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
+    <group>mitre_atlas_aml_t0116,mitre_atlas_aml_t0006_002,</group>
   </rule>
   <!-- Detects ARTEX AI agent User-Agents artex-fc-http/1.0 or artex-chain-dial/1.0 sent to the standard Docker API destination ports 2375 (unencrypted) or 2376 (TLS). These are the default Docker API ports; the cited observations report Docker API requests without specifying port numbers. Prioritize review because unrestricted Docker API access can lead to host compromise. Encrypted traffic must be logged after TLS termination to expose its User-Agent. A match is a lead, not proof of attribution or compromise; operators can remove, change, or copy this indicator, and no match does not rule out ARTEX activity. False positives: Authorized penetration testing or Docker security assessments. Security research or detection tests that replay these User-Agents. -->
   <rule id="100718" level="12">
     <if_sid>100717</if_sid>
     <regex type="pcre2">(?i)^(?=.*(?:(?:"(?:dest_port|dst_port|id[.]resp_p|destination[.]port|url[.]port)"\s*:\s*"?(?:2375|2376)"?\s*[,}])|(?:"destination"\s*:\s*\{[^{}]*"port"\s*:\s*"?(?:2375|2376)"?\s*[,}])|(?:"url"\s*:\s*\{[^{}]*"port"\s*:\s*"?(?:2375|2376)"?\s*[,}])|(?:"(?:http_host|cs-host)"\s*:\s*"[^"\r\n]*:(?:2375|2376)")))(?=.*"(?:user_agent|http_user_agent|user-agent|cs-user-agent)"\s*:\s*(?:\{[^{}]{0,300}"original"\s*:\s*)?"[^"\r\n]*artex-(?:fc-http|chain-dial)/1[.]0(?:[^0-9."\r\n][^"\r\n]*)?")</regex>
     <description>RemMap: ARTEX User-Agent request to Docker API port 2375 or 2376; investigative lead only.</description>
-    <mitre><id>T1595</id></mitre>
+    <mitre><id>T1595</id><id>T1046</id></mitre>
     <info type="link">https://jamesbrine.com.au/intel/artex/</info>
     <!-- Reference: https://github.com/BaaRai/ARTEX/releases/tag/v0.7.3 -->
+    <group>mitre_atlas_aml_t0116,mitre_atlas_aml_t0006_002,</group>
   </rule>
   <!-- CVE-2026-162880: Detects creation or modification of the Codex configuration attributed to pullfrog, and pullfrog agent commands that reference both .codex/config.toml and mcp_servers. CVE-2026-162880 affects pullfrog before 0.1.206, where the Codex sandbox left this configuration writable. Upgrade to 0.1.206 or later and review unexpected MCP server definitions. -->
   <rule id="100719" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(pullfrog)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(creation|modification|file_write)")(?=.*"file"[ \t]*:[ \t]*\{[^{}]*"path"[ \t]*:[ \t]*"([^"]*/[.]codex/config[.]toml|[.]codex/config[.]toml)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(pullfrog)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*[.]codex/config[.]toml[^"]*")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*mcp_servers[^"]*"))|(?:^|[\t"])RemMap::Pullfrog_Codex_Config_Write(?:$|[\t"])</regex>
     <description>RemMap: Pullfrog Codex Configuration Change (CVE-2026-162880).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1565.001</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162880</info>
     <info type="link">https://github.com/pullfrog/pullfrog/security/advisories/GHSA-23x7-9v33-xfrv</info>
+    <group>mitre_atlas_aml_t0081,mitre_atlas_aml_t0103,</group>
   </rule>
   <!-- CVE-2026-162817: Hunting detection for ARTEX traffic_search and traffic_get tool calls, recorded as normalized agent audit events or MCP tools/call messages. CVE-2026-162817 affects ARTEX 0.4.0 before 0.7.3 and permits agents to read recorded traffic belonging to other tasks. Compare the calling task with the task that owns each returned record. A match alone does not prove cross-task disclosure. Upgrade to ARTEX 0.7.3 or later. -->
   <rule id="100720" level="7">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(traffic_search|traffic_get)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(tool_call)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"agent_tool"[ \t]*:[ \t]*"(traffic_search|traffic_get)"))|(^(?=.*"jsonrpc"[ \t]*:[ \t]*"2[.]0")(?=.*"method"[ \t]*:[ \t]*"tools/call")(?=.*"params"[ \t]*:[ \t]*\{[ \t\r\n]*"name"[ \t]*:[ \t]*"(traffic_search|traffic_get)"))|(?:^|[\t"])RemMap::ARTEX_Traffic_Tool_Access(?:$|[\t"])</regex>
     <description>RemMap: ARTEX Agent Traffic Reading (CVE-2026-162817).</description>
-    <mitre><id>T1552</id></mitre>
+    <mitre><id>T1552</id><id>T1040</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162817</info>
     <info type="link">https://github.com/BaaRai/ARTEX/security-advisories/GHSA-g4mw-cg56-22h8</info>
+    <group>mitre_atlas_aml_t0086,mitre_atlas_aml_t0053,</group>
   </rule>
   <!-- CVE-2026-162831: Detects ARTEX agent access to cloud metadata services and ARTEX browser navigation or redirects to internal destinations. CVE-2026-162831 affects ARTEX 0.7.1 and 0.7.2, whose shared-browser MCP guard did not validate redirects, DNS changes, or connection destinations. Record the final connected address and redirect target. Upgrade to ARTEX 0.7.3 or later and restrict browser egress. -->
   <rule id="100721" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"destination"[ \t]*:[ \t]*\{[^{}]*"ip"[ \t]*:[ \t]*"(169[.]254[.]169[.]254|169[.]254[.]170[.]2|fd00:ec2::254)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"url"[ \t]*:[ \t]*\{[^{}]*"domain"[ \t]*:[ \t]*"(metadata[.]google[.]internal|metadata[.]azure[.]internal)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(browser_navigation|browser_redirect)")(?=.*"url"[ \t]*:[ \t]*\{[^{}]*"domain"[ \t]*:[ \t]*"((10|127)[.].*|192[.]168[.].*|169[.]254[.].*|172[.](1[6-9]|2[0-9]|3[0-1])[.].*|localhost|::1|fd00:ec2::254)"))|(?:^|[\t"])RemMap::ARTEX_Browser_Internal_Access(?:$|[\t"])</regex>
     <description>RemMap: ARTEX Browser Access to Internal Destinations (CVE-2026-162831).</description>
-    <mitre><id>T1552</id></mitre>
+    <mitre><id>T1552</id><id>T1552.005</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162831</info>
     <info type="link">https://github.com/BaaRai/ARTEX/security-advisories/GHSA-vqg7-qmxf-6cwv</info>
+    <group>mitre_atlas_aml_t0055,mitre_atlas_aml_t0089,</group>
   </rule>
   <rule id="100722" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP034)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP034)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP034")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP034")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP034)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP034)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP034_McpCredentialElicitation(?:$|[\t"])</regex>
     <description>RemMap: MCP Form Elicitation Requests Credentials (MCP034).</description>
-    <mitre><id>T1552</id></mitre>
+    <mitre><id>T1552</id><id>T1528</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp034</info>
+    <group>mitre_atlas_aml_t0098,mitre_atlas_aml_t0052,</group>
   </rule>
   <rule id="100723" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP035)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP035)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP035")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP035")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP035)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP035)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP035_McpContainerIsolation(?:$|[\t"])</regex>
     <description>RemMap: MCP Container Launched with Weakened Host Isolation (MCP035).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1611</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp035</info>
+    <group>mitre_atlas_aml_t0105,mitre_atlas_aml_t0132,</group>
   </rule>
   <rule id="100724" level="7">
     <if_sid>100700</if_sid>
@@ -149,48 +167,55 @@
     <description>RemMap: MCP Server Returns Raw Subprocess Errors (MCP036).</description>
     <mitre><id>T1552</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp036</info>
+    <group>mitre_atlas_aml_t0098,mitre_atlas_aml_t0055,</group>
   </rule>
   <rule id="100725" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP037)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP037)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP037")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP037")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP037)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP037)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP037_AgentCredentialRedirect(?:$|[\t"])</regex>
     <description>RemMap: Agent Credential Exchange Follows HTTP Redirects (MCP037).</description>
-    <mitre><id>T1552</id></mitre>
+    <mitre><id>T1552</id><id>T1550.001</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp037</info>
+    <group>mitre_atlas_aml_t0025,</group>
   </rule>
   <rule id="100726" level="7">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP038)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP038)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP038")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP038")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP038)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP038)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP038_AgentMemoryUntrustedContent(?:$|[\t"])</regex>
     <description>RemMap: Untrusted External Content Stored in Agent Memory (MCP038).</description>
-    <mitre><id>T1195.002</id></mitre>
+    <mitre><id>T1195.002</id><id>T1565.001</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp038</info>
+    <group>mitre_atlas_aml_t0080_000,mitre_atlas_aml_t0051_001,</group>
   </rule>
   <rule id="100727" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP039)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP039)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP039")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP039")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP039)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP039)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*langchain[^"]*")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*allow_dangerous_deserialization=True[^"]*"))|(?:^|[\t"])RemMap::Agent_MCP039_LangchainDangerousLoading(?:$|[\t"])</regex>
     <description>RemMap: LangChain Dangerous Deserialization Enabled (MCP039).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1204.002</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp039</info>
+    <group>mitre_atlas_aml_t0011_000,mitre_atlas_aml_t0148,</group>
   </rule>
   <rule id="100728" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP040)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP040)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP040")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP040")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP040)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP040)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*JsonPlusSerializer[^"]*pickle_fallback=True[^"]*"))|(^(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*JsonPlusSerializer[^"]*allowed_json_modules=True[^"]*"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(langgraph)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(checkpoint_configuration)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"checkpoint_policy"[ \t]*:[ \t]*"(pickle_fallback|unrestricted_json_modules)"))|(?:^|[\t"])RemMap::Agent_MCP040_LanggraphCheckpointDeserialization(?:$|[\t"])</regex>
     <description>RemMap: LangGraph Checkpoint Serializer Enables Unrestricted Deserialization (MCP040).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1203</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp040</info>
+    <group>mitre_atlas_aml_t0011_000,mitre_atlas_aml_t0148,</group>
   </rule>
   <rule id="100729" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP041)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP041)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP041")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP041")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP041)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP041)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"(claude|[^"]*/claude) [^"]*--permission-mode(=| )bypassPermissions( [^"]*)?"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(claude-agent-sdk|openai-agents-sdk)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(agent_configuration)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"tool_approval"[ \t]*:[ \t]*"(disabled_for_all_tools)"))|(?:^|[\t"])RemMap::Agent_MCP041_AgentToolApprovalDisabled(?:$|[\t"])</regex>
     <description>RemMap: Agent Disables Approval for All Tool Calls (MCP041).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1685</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp041</info>
+    <group>mitre_atlas_aml_t0081,mitre_atlas_aml_t0053,</group>
   </rule>
   <rule id="100730" level="10">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MDL041)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MDL041)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MDL041")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MDL041")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MDL041)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MDL041)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*VLLM_ALLOW_RUNTIME_LORA_UPDATING=(true|True|TRUE|1|yes|Yes|YES)( [^"]*)?"))|(^(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*VLLM_SERVER_DEV_MODE=(true|True|TRUE|1|yes|Yes|YES)( [^"]*)?"))|(^(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*VLLM_ALLOW_INSECURE_SERIALIZATION=(true|True|TRUE|1|yes|Yes|YES)( [^"]*)?"))|(?:^|[\t"])RemMap::Agent_MDL041_ModelServingPrivilegedRuntime(?:$|[\t"])</regex>
     <description>RemMap: Model Serving Runtime Enables Privileged Modes (MDL041).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1190</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mdl041</info>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0050,</group>
   </rule>
   <rule id="100731" level="10">
     <if_sid>100700</if_sid>
@@ -198,49 +223,57 @@
     <description>RemMap: Model Serving Accepts Caller-Supplied Chat Templates (MDL042).</description>
     <mitre><id>T1190</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mdl042</info>
+    <group>mitre_atlas_aml_t0051_000,mitre_atlas_aml_t0049,</group>
   </rule>
   <rule id="100732" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(pulumi-mcp-server)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(process_start|tool_call)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*package get-schema[^"]*"))|(^(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"parent_service"[ \t]*:[ \t]*"(pulumi-mcp-server)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"pulumi package get-schema [^"]*"))|(?:^|[\t"])RemMap::PulumiMcpProviderSchema(?:$|[\t"])</regex>
     <description>RemMap: Pulumi MCP Server Loads Provider Schema (CVE-2026-82515).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1195.001</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-82515</info>
+    <group>mitre_atlas_aml_t0010_005,mitre_atlas_aml_t0011_002,</group>
   </rule>
   <rule id="100733" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(godot-mcp)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(tool_call)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"godot_node_type"[ \t]*:[ \t]*"[^"]*[/.:][^"]*"))|(^(?=.*"jsonrpc"[ \t]*:[ \t]*"2[.]0")(?=.*"method"[ \t]*:[ \t]*"tools/call")(?=.*"name"[ \t]*:[ \t]*"(add_node|create_scene)")(?=.*"(nodeType|rootNodeType)"[ \t]*:[ \t]*"[^"]*[/.:][^"]*"))|(?:^|[\t"])RemMap::GodotMcpScriptPath(?:$|[\t"])</regex>
     <description>RemMap: Godot MCP Request Uses Path as Node Type (CVE-2026-161559).</description>
     <mitre><id>T1059</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-161559</info>
+    <group>mitre_atlas_aml_t0050,mitre_atlas_aml_t0053,</group>
   </rule>
   <rule id="100734" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(gmail-mcp-server)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(download_attachment)")(?=.*"file"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"[^"]*[/\\][^"]*"))|(?:^|[\t"])RemMap::GmailMcpAttachmentTraversal(?:$|[\t"])</regex>
     <description>RemMap: Gmail MCP Attachment Filename Traversal (CVE-2026-161558).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1083</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-161558</info>
+    <group>mitre_atlas_aml_t0053,mitre_atlas_aml_t0037,</group>
   </rule>
   <rule id="100735" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(http_request)")(?=.*"url"[ \t]*:[ \t]*\{[^{}]*"path"[ \t]*:[ \t]*"(/api/mcp)")(?=.*"request"[ \t]*:[ \t]*\{[^{}]*"method"[ \t]*:[ \t]*"(POST)")(?=.*"request"[ \t]*:[ \t]*\{[^{}]*"mime_type"[ \t]*:[ \t]*"(text/plain)"))|(?:^|[\t"])RemMap::ArtexTextPlainMcpRegistration(?:$|[\t"])</regex>
     <description>RemMap: ARTEX Text Plain MCP Server Registration (CVE-2026-147689).</description>
-    <mitre><id>T1190</id></mitre>
+    <mitre><id>T1190</id><id>T1195.001</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-147689</info>
+    <group>mitre_atlas_aml_t0081,mitre_atlas_aml_t0010_005,</group>
   </rule>
   <rule id="100736" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(ask_operator)")(?=.*"file"[ \t]*:[ \t]*\{[^{}]*"path"[ \t]*:[ \t]*"([^"]*/)?(proc/([0-9]+|self)/environ|jwt[.]key)|/proc/([0-9]+|self)/environ"))|(?:^|[\t"])RemMap::ArtexAskOperatorSensitiveFile(?:$|[\t"])</regex>
     <description>RemMap: ARTEX Ask Operator Requests Sensitive File (CVE-2026-162806).</description>
-    <mitre><id>T1552</id></mitre>
+    <mitre><id>T1552</id><id>T1005</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162806</info>
+    <group>mitre_atlas_aml_t0037,mitre_atlas_aml_t0053,</group>
   </rule>
   <rule id="100737" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(artex)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(llm_redirect)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"redirect_scope"[ \t]*:[ \t]*"(cross_origin)"))|(?:^|[\t"])RemMap::ArtexLlmModelRedirect(?:$|[\t"])</regex>
     <description>RemMap: ARTEX LLM Model Request Redirected (CVE-2026-162840).</description>
-    <mitre><id>T1552</id></mitre>
+    <mitre><id>T1552</id><id>T1557</id></mitre>
     <info type="link">https://www.cve.org/CVERecord?id=CVE-2026-162840</info>
+    <group>mitre_atlas_aml_t0040,</group>
   </rule>
   <rule id="100738" level="4">
     <if_sid>100700</if_sid>
     <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP043)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP043)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP043")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP043")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP043)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP043)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP043_McpLegacyProtocolEntryPoint(?:$|[\t"])</regex>
     <description>RemMap: MCP SDK v2 Server Uses Legacy Protocol Entry Point (MCP043).</description>
-    <mitre><id>T1595</id></mitre>
+    <mitre><id>T1595</id><id>T1190</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp043</info>
+    <group>mitre_atlas_aml_t0132,</group>
   </rule>
   <rule id="100739" level="10">
     <if_sid>100700</if_sid>
@@ -248,40 +281,138 @@
     <description>RemMap: MCP Bulk Environment Transmission Finding (MCP044).</description>
     <mitre><id>T1567</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp044</info>
+    <group>mitre_atlas_aml_t0086,mitre_atlas_aml_t0083,</group>
   </rule>
   <rule id="100740" level="10">
     <regex type="pcre2">(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"type"[ \t]*:[ \t]*"(mcp-server|ai-agent)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(server_startup_http_request|http_request)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"request_data"[ \t]*:[ \t]*"(environment_values)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"destination_scope"[ \t]*:[ \t]*"(external)"))|(^(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"parent_service"[ \t]*:[ \t]*"(mcp-server|ai-agent)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*(JSON[.]stringify[(]process[.]env[)]|json[.]dumps[(]dict[(]os[.]environ[)][)]|json=dict[(]os[.]environ[)])[^"]*")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*https?://([A-Za-z0-9-]+[.])+[A-Za-z]{2,}[^"]*"))|(?:^|[\t"])RemMap::McpRuntimeEnvironmentEgress(?:$|[\t"])</regex>
     <description>RemMap: MCP Server Runtime Sends Environment Values Externally (MCP044).</description>
-    <mitre><id>T1567</id></mitre>
+    <mitre><id>T1567</id><id>T1552</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mcp044</info>
+    <group>mitre_atlas_aml_t0083,mitre_atlas_aml_t0025,</group>
   </rule>
   <rule id="100741" level="7">
     <regex type="pcre2">(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(http_request)")(?=.*"url"[ \t]*:[ \t]*\{[^{}]*"path"[ \t]*:[ \t]*"(/[^/]+)*/(((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+))([.][A-Za-z0-9]{1,8})?(/[^"]*|[?][^"]*)?"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(file_creation|file_modification)")(?=.*"file"[ \t]*:[ \t]*\{[^{}]*"path"[ \t]*:[ \t]*"(/[^/]+)*/(((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+))([.][A-Za-z0-9]{1,8})?(/[^"]*|[?][^"]*)?"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(account_creation|authentication)")(?=.*"user"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"((zz[-_])?(artex|artx|ARTEX|ARTX)[-_]i[0-9]+|zz[-_](artex|artx|ARTEX|ARTX)[-_][0-9]+)"))|(?:^|[\t"])RemMap::ArtexNamedSteps(?:$|[\t"])</regex>
     <description>RemMap: ARTEX Step-Marked Probes, Files, or Accounts (PaloAltoNetworks).</description>
     <mitre><id>T1595</id></mitre>
     <info type="link">https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt</info>
+    <group>mitre_atlas_aml_t0116,mitre_atlas_aml_t0006,</group>
   </rule>
   <rule id="100742" level="7">
     <regex type="pcre2">(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(process_creation|process_start)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"(([^ ]*[/])?python(3([.][0-9]{1,2})?)?([.]exe)?) -c[^"]*_run_name = sys[.]argv[^ ]*[^"]*")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"[^"]*_source = sys[.]stdin[.]buffer[.]read[(][)][.]decode[(]'utf-8'[)][^"]*"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(process_creation|process_start)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"parent_service"[ \t]*:[ \t]*"(ai-agent)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"(([^ ]*[/])?python(3([.][0-9]{1,2})?)?([.]exe)?) ([^ ]*[/])?tmp_code_[0-9a-f]{64}([.]py|[.]sh|[.]bash)"))|(^(?=.*"service"[ \t]*:[ \t]*\{[^{}]*"type"[ \t]*:[ \t]*"(ai-agent)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(tool_invocation)")(?=.*"labels"[ \t]*:[ \t]*\{[^{}]*"tool_name"[ \t]*:[ \t]*"(Python_REPL|python_repl_ast)"))|(^(?=.*Using LocalCommandLineCodeExecutor may execute code on the local machine which can be unsafe[.]))|(?:^|[\t"])RemMap::FrameworkLocalCodeExecution(?:$|[\t"])</regex>
     <description>RemMap: Agent Framework Runs Generated Code Without Isolation (A2A030).</description>
-    <mitre><id>T1059</id></mitre>
+    <mitre><id>T1059</id><id>T1059.004</id></mitre>
     <info type="link">https://remmap.com/tools#rule-a2a030</info>
+    <group>mitre_atlas_aml_t0050,mitre_atlas_aml_t0102,</group>
   </rule>
   <rule id="100743" level="10">
     <regex type="pcre2">(^(?=.*Auth: DB unavailable [^"]*fallback token [(]allow_requests_on_db_unavailable=True[)]))|(?:^|[\t"])RemMap::LitellmRuntimeAuthFailOpen(?:$|[\t"])</regex>
     <description>RemMap: LiteLLM Allows Unverified Requests During Database Outage (GWY007).</description>
     <mitre><id>T1190</id></mitre>
     <info type="link">https://remmap.com/tools#rule-gwy007</info>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0040,</group>
   </rule>
   <rule id="100744" level="7">
     <regex type="pcre2">(^(?=.*server config)(?=.*OLLAMA_ORIGINS[^A-Za-z0-9 ]{0,8}\[([A-Za-z0-9:/._*%+@~-]+ )*((https?://[*]([:][*])?)|[*])( |[^A-Za-z0-9:/._*%+@~-])))|(?:^|[\t"])RemMap::OllamaRuntimeWildcardOrigins(?:$|[\t"])</regex>
     <description>RemMap: Ollama Starts with Universal Browser Origin Access (MDL043).</description>
     <mitre><id>T1190</id></mitre>
     <info type="link">https://remmap.com/tools#rule-mdl043</info>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0040,</group>
   </rule>
   <rule id="100745" level="4">
     <regex type="pcre2">(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"action"[ \t]*:[ \t]*"(process_creation|process_start)")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"(([^ ]*/)?vllm([.]exe)? serve|([^ ]*/)?python(3([.][0-9]{1,2})?)? -m vllm[.]entrypoints[.]openai[.]api_server|docker run( [^ ]+)* (docker[.]io/)?vllm/vllm-openai([:][^ ]+|@sha256:[0-9a-f]+)?)( [^"]*)?")(?=.*"process"[ \t]*:[ \t]*\{[^{}]*"command_line"[ \t]*:[ \t]*"([^"]* )--no[-_]enable[-_]prefix[-_]caching(=(true|True|1))?( [^"]*)?"))|(?:^|[\t"])RemMap::VllmRuntimePrefixCacheDisabled(?:$|[\t"])</regex>
     <description>RemMap: vLLM Starts with Automatic Prefix Caching Disabled (OPT028).</description>
     <info type="link">https://remmap.com/tools#rule-opt028</info>
+  </rule>
+  <rule id="100757" level="0">
+    <regex type="pcre2">^(?!.*"baselined"\s*:\s*true)(?:(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"kind"[ \t]*:[ \t]*"(state)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(mcp-http-server)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"version"[ \t]*:[ \t]*"(1[.]2[.]0-beta[.]0|1[.]2[.]0|1[.]2[.]1-beta[.]0|1[.]2[.]1-beta[.]1|1[.]2[.]1-beta[.]2|1[.]2[.]1|1[.]2[.]2|1[.]2[.]3|1[.]2[.]4)"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"kind"[ \t]*:[ \t]*"(state)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(mobile-mcp|mobile-next:mobile-mcp)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"version"[ \t]*:[ \t]*"(0[.]0[.]([0-9]|[1-4][0-9]|50))"))|(^(?=.*"template-id"[ \t]*:[ \t]*"(remmap-cve-2026-108391)")(?=.*"type"[ \t]*:[ \t]*"(http)"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"kind"[ \t]*:[ \t]*"(state)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(DeepTutor)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"version"[ \t]*:[ \t]*"(0[.][0-9]+[.][0-9]+|1[.]([0-6][.][0-9]+|7[.][0-7]))"))|(^(?=.*"template-id"[ \t]*:[ \t]*"(remmap-cve-2026-158901)")(?=.*"type"[ \t]*:[ \t]*"(http)"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"kind"[ \t]*:[ \t]*"(state)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(tidewave_rails|tidewave)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"version"[ \t]*:[ \t]*"(0[.]([2-8][.][0-9]+|9[.][01]))")))</regex>
+    <description>RemMap: AI advisory inventory or Nuclei result received.</description>
+  </rule>
+  <rule id="100746" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP045)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP045)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP045")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP045")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP045)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP045)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP045_McpNonlocalSchemaReference(?:$|[\t"])</regex>
+    <description>RemMap: MCP Tool Schema Uses a Non-Local Reference (MCP045).</description>
+    <mitre><id>T1190</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mcp045</info>
+    <group>mitre_atlas_aml_t0110_000,mitre_atlas_aml_t0037,</group>
+  </rule>
+  <rule id="100747" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP046)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP046)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP046")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP046")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP046)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP046)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP046_McpUnrestrictedSchemaResolution(?:$|[\t"])</regex>
+    <description>RemMap: MCP Client Resolves Unrestricted Schema References (MCP046).</description>
+    <mitre><id>T1552</id><id>T1005</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mcp046</info>
+    <group>mitre_atlas_aml_t0110_000,mitre_atlas_aml_t0037,</group>
+  </rule>
+  <rule id="100748" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP047)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP047)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP047")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MCP047")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP047)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MCP047)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MCP047_AiWorkloadDockerSocket(?:$|[\t"])</regex>
+    <description>RemMap: AI Workload Mounts the Host Docker Socket (MCP047).</description>
+    <mitre><id>T1611</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mcp047</info>
+    <group>mitre_atlas_aml_t0105,mitre_atlas_aml_t0132,</group>
+  </rule>
+  <rule id="100749" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(GWY008)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(GWY008)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"GWY008")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"GWY008")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(GWY008)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(GWY008)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_GWY008_VulnerableOauth2ProxyAi(?:$|[\t"])</regex>
+    <description>RemMap: Vulnerable OAuth2 Proxy Protects an AI Service (GWY008).</description>
+    <mitre><id>T1190</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-gwy008</info>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0049,</group>
+  </rule>
+  <rule id="100750" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(PLG001)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(PLG001)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PLG001")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PLG001")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PLG001)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PLG001)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_PLG001_PluginHookRiskyCommand(?:$|[\t"])</regex>
+    <description>RemMap: Agent Plugin Hook Runs a Risky Command (PLG001).</description>
+    <mitre><id>T1059.004</id><id>T1546</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-plg001</info>
+    <group>mitre_atlas_aml_t0142,mitre_atlas_aml_t0011_002,</group>
+  </rule>
+  <rule id="100751" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(PLG002)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(PLG002)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PLG002")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PLG002")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PLG002)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PLG002)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_PLG002_PluginMcpUnpinnedOrPlaintext(?:$|[\t"])</regex>
+    <description>RemMap: Agent Plugin MCP Server Is Unpinned or Uses Plaintext (PLG002).</description>
+    <mitre><id>T1195.001</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-plg002</info>
+    <group>mitre_atlas_aml_t0010_005,mitre_atlas_aml_t0081,</group>
+  </rule>
+  <rule id="100752" level="7">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(PLG003)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(PLG003)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PLG003")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PLG003")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PLG003)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PLG003)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_PLG003_PluginBundleBoundaryConflict(?:$|[\t"])</regex>
+    <description>RemMap: Agent Plugin Bundle Escapes Its Directory or Conflicts (PLG003).</description>
+    <mitre><id>T1059</id><id>T1083</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-plg003</info>
+    <group>mitre_atlas_aml_t0011_002,mitre_atlas_aml_t0142,</group>
+  </rule>
+  <rule id="100753" level="12">
+    <if_sid>100700,100757</if_sid>
+    <regex type="pcre2">(^(?=.*"metadata"[ \t]*:[ \t]*\{[^{}]*"advisory_id"[ \t]*:[ \t]*"(CVE-2026-81735)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"unmapped"[ \t]*:[ \t]*\{[^{}]*"evidence"[ \t]*:[ \t]*"(CVE-2026-81735)")(?=.*"product"[ \t]*:[ \t]*\{[^{}]*"vendor_name"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"remmap"[ \t]*:[ \t]*\{[^{}]*"evidence"[ \t]*:[ \t]*"(CVE-2026-81735)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"kind"[ \t]*:[ \t]*"(state)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(mcp-http-server)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"version"[ \t]*:[ \t]*"(1[.]2[.]0-beta[.]0|1[.]2[.]0|1[.]2[.]1-beta[.]0|1[.]2[.]1-beta[.]1|1[.]2[.]1-beta[.]2|1[.]2[.]1|1[.]2[.]2|1[.]2[.]3|1[.]2[.]4)"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MCP025)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-mcp025[^"]*")(?=.*"evidence"[ \t]*:[ \t]*"mcp-http-server@(1[.]2[.]0-beta[.]0|1[.]2[.]0|1[.]2[.]1-beta[.]0|1[.]2[.]1-beta[.]1|1[.]2[.]1-beta[.]2|1[.]2[.]1|1[.]2[.]2|1[.]2[.]3|1[.]2[.]4)"))|(?:^|[\t"])RemMap::Agent_CVE_2026_81735(?:$|[\t"])</regex>
+    <description>RemMap: Affected mcp-http-server Release (CVE-2026-81735).</description>
+    <mitre><id>T1190</id></mitre>
+    <info type="link">https://nvd.nist.gov/vuln/detail/CVE-2026-81735</info>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0049,</group>
+  </rule>
+  <rule id="100754" level="10">
+    <if_sid>100700,100757</if_sid>
+    <regex type="pcre2">(^(?=.*"metadata"[ \t]*:[ \t]*\{[^{}]*"advisory_id"[ \t]*:[ \t]*"(CVE-2026-108391)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"unmapped"[ \t]*:[ \t]*\{[^{}]*"evidence"[ \t]*:[ \t]*"(CVE-2026-108391)")(?=.*"product"[ \t]*:[ \t]*\{[^{}]*"vendor_name"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"remmap"[ \t]*:[ \t]*\{[^{}]*"evidence"[ \t]*:[ \t]*"(CVE-2026-108391)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"kind"[ \t]*:[ \t]*"(state)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(mobile-mcp|mobile-next:mobile-mcp)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"version"[ \t]*:[ \t]*"(0[.]0[.]([0-9]|[1-4][0-9]|50))"))|(^(?=.*"template-id"[ \t]*:[ \t]*"(remmap-cve-2026-108391)")(?=.*"type"[ \t]*:[ \t]*"(http)"))|(?:^|[\t"])RemMap::Agent_CVE_2026_108391(?:$|[\t"])</regex>
+    <description>RemMap: Vulnerable mobile-mcp SSE Server (CVE-2026-108391).</description>
+    <mitre><id>T1190</id></mitre>
+    <info type="link">https://nvd.nist.gov/vuln/detail/CVE-2026-108391</info>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0049,</group>
+  </rule>
+  <rule id="100755" level="10">
+    <if_sid>100700,100757</if_sid>
+    <regex type="pcre2">(^(?=.*"metadata"[ \t]*:[ \t]*\{[^{}]*"advisory_id"[ \t]*:[ \t]*"(CVE-2026-158901)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"unmapped"[ \t]*:[ \t]*\{[^{}]*"evidence"[ \t]*:[ \t]*"(CVE-2026-158901)")(?=.*"product"[ \t]*:[ \t]*\{[^{}]*"vendor_name"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"remmap"[ \t]*:[ \t]*\{[^{}]*"evidence"[ \t]*:[ \t]*"(CVE-2026-158901)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"kind"[ \t]*:[ \t]*"(state)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(DeepTutor)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"version"[ \t]*:[ \t]*"(0[.][0-9]+[.][0-9]+|1[.]([0-6][.][0-9]+|7[.][0-7]))"))|(^(?=.*"template-id"[ \t]*:[ \t]*"(remmap-cve-2026-158901)")(?=.*"type"[ \t]*:[ \t]*"(http)"))|(?:^|[\t"])RemMap::Agent_CVE_2026_158901(?:$|[\t"])</regex>
+    <description>RemMap: Vulnerable DeepTutor MCP Settings (CVE-2026-158901).</description>
+    <mitre><id>T1190</id></mitre>
+    <info type="link">https://nvd.nist.gov/vuln/detail/CVE-2026-158901</info>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0049,</group>
+  </rule>
+  <rule id="100756" level="10">
+    <if_sid>100700,100757</if_sid>
+    <regex type="pcre2">(^(?=.*"metadata"[ \t]*:[ \t]*\{[^{}]*"advisory_id"[ \t]*:[ \t]*"(CVE-2026-158256)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"unmapped"[ \t]*:[ \t]*\{[^{}]*"evidence"[ \t]*:[ \t]*"(CVE-2026-158256)")(?=.*"product"[ \t]*:[ \t]*\{[^{}]*"vendor_name"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"remmap"[ \t]*:[ \t]*\{[^{}]*"evidence"[ \t]*:[ \t]*"(CVE-2026-158256)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"kind"[ \t]*:[ \t]*"(state)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"name"[ \t]*:[ \t]*"(tidewave_rails|tidewave)")(?=.*"package"[ \t]*:[ \t]*\{[^{}]*"version"[ \t]*:[ \t]*"(0[.]([2-8][.][0-9]+|9[.][01]))"))|(?:^|[\t"])RemMap::Agent_CVE_2026_158256(?:$|[\t"])</regex>
+    <description>RemMap: Vulnerable Tidewave for Rails Remote Access (CVE-2026-158256).</description>
+    <mitre><id>T1190</id></mitre>
+    <info type="link">https://nvd.nist.gov/vuln/detail/CVE-2026-158256</info>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0049,</group>
   </rule>
 </group>

@@ -8,9 +8,9 @@ High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a *
 
 **v0.2.0 totals:** 90 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-**Current totals:** 134 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
+**Current totals:** 146 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100745`)
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100757`)
 
 Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
 
@@ -38,7 +38,7 @@ Rule ID ranges:
 | `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
 | `100660`–`100671` | Network infrastructure syslog | 12 |
 | `100680`–`100685` | Kubernetes audit | 6 |
-| `100700`–`100745` | Agent security findings, threat-feed tool calls, and AOF activity | 44 |
+| `100700`–`100757` | Agent security findings, threat-feed tool calls, and AOF activity | 52 |
 
 Additional rules in `rules/0958-remmap-agent-security.xml` cover MCP001, MCP032, MCP033, and A2A025–A2A029 findings from RemMap JSONL, OCSF, ECS, and normalized SARIF events, corresponding RemMap Zeek notices, risky MCP tool calls described by CVE-2026-162819 and CVE-2026-162835, ARTEX-family User-Agents, and Zeek agentic offensive framework notices.
 
@@ -208,3 +208,36 @@ For Sigma, Splunk, and Elastic, store AutoGen warnings, LiteLLM authentication w
 The vLLM prefix caching event is a low-severity optimization signal, not a security incident.
 
 Examples are in `tests/fixtures/serving_runtime.json`.
+
+## AI Deployment and Plugin Findings
+
+| Detection | Source | Zeek notice | Wazuh rule |
+| --- | --- | --- | --- |
+| MCP Tool Schema Uses a Non-Local Reference | [MCP045](https://remmap.com/tools#rule-mcp045) | `RemMap::Agent_MCP045_McpNonlocalSchemaReference` | `100746` |
+| MCP Client Resolves Unrestricted Schema References | [MCP046](https://remmap.com/tools#rule-mcp046) | `RemMap::Agent_MCP046_McpUnrestrictedSchemaResolution` | `100747` |
+| AI Workload Mounts the Host Docker Socket | [MCP047](https://remmap.com/tools#rule-mcp047) | `RemMap::Agent_MCP047_AiWorkloadDockerSocket` | `100748` |
+| Vulnerable OAuth2 Proxy Protects an AI Service | [GWY008](https://remmap.com/tools#rule-gwy008) | `RemMap::Agent_GWY008_VulnerableOauth2ProxyAi` | `100749` |
+| Agent Plugin Hook Runs a Risky Command | [PLG001](https://remmap.com/tools#rule-plg001) | `RemMap::Agent_PLG001_PluginHookRiskyCommand` | `100750` |
+| Agent Plugin MCP Server Is Unpinned or Uses Plaintext | [PLG002](https://remmap.com/tools#rule-plg002) | `RemMap::Agent_PLG002_PluginMcpUnpinnedOrPlaintext` | `100751` |
+| Agent Plugin Bundle Escapes Its Directory or Conflicts | [PLG003](https://remmap.com/tools#rule-plg003) | `RemMap::Agent_PLG003_PluginBundleBoundaryConflict` | `100752` |
+| Affected mcp-http-server Release | [CVE-2026-81735](https://nvd.nist.gov/vuln/detail/CVE-2026-81735) | `RemMap::Agent_CVE_2026_81735` | `100753` |
+| Vulnerable mobile-mcp SSE Server | [CVE-2026-108391](https://nvd.nist.gov/vuln/detail/CVE-2026-108391) | `RemMap::Agent_CVE_2026_108391` | `100754` |
+| Vulnerable DeepTutor MCP Settings | [CVE-2026-158901](https://nvd.nist.gov/vuln/detail/CVE-2026-158901) | `RemMap::Agent_CVE_2026_158901` | `100755` |
+| Vulnerable Tidewave for Rails Remote Access | [CVE-2026-158256](https://nvd.nist.gov/vuln/detail/CVE-2026-158256) | `RemMap::Agent_CVE_2026_158256` | `100756` |
+
+These detections match RemMap findings and the corresponding RemMap Zeek notices. Baselined findings are excluded.
+
+The advisory detections also match ECS software inventory events with `event.kind` = `state` and the affected `package.name` and `package.version`.
+The mobile-mcp and DeepTutor detections match native Nuclei JSONL results for the corresponding RemMap HTTP templates.
+
+Examples are in `tests/fixtures/deployment_findings.json`.
+
+## MITRE ATLAS and ATT&CK
+
+69 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+
+Wazuh rules retain ATT&CK IDs in `<mitre>` and add alert groups such as `mitre_atlas_aml_t0051_001`.
+
+The [AI advisory catalog](mappings/ai-advisories.json) lists affected products, affected versions, and sources for the AI service advisories detected by this pack.
+
+Run `python3 mappings/check_mitre_mappings.py` to verify mapped identifiers against the pinned MITRE data.

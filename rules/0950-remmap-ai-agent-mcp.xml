@@ -11,7 +11,8 @@
     <description>RemMap: MCP tool invocation attempted remote pipe-to-shell execution.</description>
     <mitre>
       <id>T1059.004</id>
-    </mitre>
+    <id>T1105</id></mitre>
+    <group>mitre_atlas_aml_t0050,mitre_atlas_aml_t0053,</group>
   </rule>
 
   <rule id="100502" level="12">
@@ -21,6 +22,7 @@
     <mitre>
       <id>T1552.001</id>
     </mitre>
+    <group>mitre_atlas_aml_t0083,mitre_atlas_aml_t0055,</group>
   </rule>
 
   <rule id="100503" level="11">
@@ -29,7 +31,8 @@
     <description>RemMap: Prompt-injection or instruction-override payload detected in MCP event.</description>
     <mitre>
       <id>T1059</id>
-    </mitre>
+    <id>T1550.001</id></mitre>
+    <group>mitre_atlas_aml_t0093,mitre_atlas_aml_t0051_000,mitre_atlas_aml_t0091_001,</group>
   </rule>
 
   <rule id="100504" level="11">
@@ -40,6 +43,7 @@
       <id>T1027</id>
       <id>T1059.004</id>
     </mitre>
+    <group>mitre_atlas_aml_t0123,mitre_atlas_aml_t0050,</group>
   </rule>
 
   <rule id="100505" level="10">
@@ -49,6 +53,7 @@
     <mitre>
       <id>T1048</id>
     </mitre>
+    <group>mitre_atlas_aml_t0083,mitre_atlas_aml_t0025,</group>
   </rule>
 
   <rule id="100506" level="9">
@@ -58,6 +63,7 @@
     <mitre>
       <id>T1083</id>
     </mitre>
+    <group>mitre_atlas_aml_t0053,mitre_atlas_aml_t0037,</group>
   </rule>
 
   <rule id="100507" level="8">
@@ -66,7 +72,8 @@
     <description>RemMap: Unpinned npx -y package auto-execution detected in MCP host startup.</description>
     <mitre>
       <id>T1195.002</id>
-    </mitre>
+    <id>T1195.001</id></mitre>
+    <group>mitre_atlas_aml_t0010_001,mitre_atlas_aml_t0011_001,</group>
   </rule>
 
   <rule id="100508" level="10">
@@ -75,7 +82,8 @@
     <description>RemMap: Unauthorized or denied MCP tool invocation attempt.</description>
     <mitre>
       <id>T1078</id>
-    </mitre>
+    <id>T1059</id></mitre>
+    <group>mitre_atlas_aml_t0053,mitre_atlas_aml_t0102,</group>
   </rule>
 
   <rule id="100509" level="9">
@@ -84,6 +92,7 @@
     <description>RemMap: MCP server bound to wildcard interface 0.0.0.0 exposing local tools.</description>
     <mitre>
       <id>T1133</id>
-    </mitre>
+    <id>T1190</id></mitre>
+    <group>mitre_atlas_aml_t0132,mitre_atlas_aml_t0049,</group>
   </rule>
 </group>

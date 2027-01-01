@@ -23,6 +23,7 @@ UUID_V4_RE = re.compile(
 
 # Parent / informational rules may omit MITRE. Detection rules must carry at least one ID.
 PARENT_RULE_IDS = {
+    100757,
     100700,
     100710,
     100500,
