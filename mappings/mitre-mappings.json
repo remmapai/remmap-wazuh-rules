@@ -1908,6 +1908,198 @@
           "url": "https://attack.mitre.org/techniques/T1499/"
         }
       ]
+    },
+    {
+      "detection": "100766",
+      "title": "RemMap: Coding Agent Permission Mode Bypasses Approval (AGP001).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        },
+        {
+          "id": "AML.T0050",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://atlas.mitre.org/techniques/AML.T0050"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        }
+      ]
+    },
+    {
+      "detection": "100767",
+      "title": "RemMap: Unrestricted Coding Agent Allowlist (AGP002).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        }
+      ]
+    },
+    {
+      "detection": "100768",
+      "title": "RemMap: Coding Agent Hook Executes Remote Code (AGP003).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        },
+        {
+          "id": "AML.T0142",
+          "name": "Event Triggered Execution",
+          "url": "https://atlas.mitre.org/techniques/AML.T0142"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1546",
+          "name": "Event Triggered Execution",
+          "url": "https://attack.mitre.org/techniques/T1546/"
+        }
+      ]
+    },
+    {
+      "detection": "100769",
+      "title": "RemMap: Coding Agent Grants Broad Workspace or Tool Trust (AGP004).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0010.005",
+          "name": "AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0010.005"
+        },
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1195.002",
+          "name": "Compromise Software Supply Chain",
+          "url": "https://attack.mitre.org/techniques/T1195/002/"
+        }
+      ]
+    },
+    {
+      "detection": "100770",
+      "title": "RemMap: Coding Agent Settings Weaken Runtime Safeguards (AGP005).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0081",
+          "name": "Modify AI Agent Configuration",
+          "url": "https://atlas.mitre.org/techniques/AML.T0081"
+        },
+        {
+          "id": "AML.T0154",
+          "name": "Tamper with AI Agent Monitoring",
+          "url": "https://atlas.mitre.org/techniques/AML.T0154"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1685",
+          "name": "Disable or Modify Tools",
+          "url": "https://attack.mitre.org/techniques/T1685/"
+        }
+      ]
+    },
+    {
+      "detection": "100771",
+      "title": "RemMap: Unmasked Sensitive Data in Recorded Tool or Configuration (TRC030).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0055",
+          "name": "Unsecured Credentials",
+          "url": "https://atlas.mitre.org/techniques/AML.T0055"
+        },
+        {
+          "id": "AML.T0086",
+          "name": "Exfiltration via AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0086"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552.001",
+          "name": "Credentials In Files",
+          "url": "https://attack.mitre.org/techniques/T1552/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100772",
+      "title": "RemMap: Agent Granted Tools Not Used in Recorded Traces (TRC031).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "url": "https://attack.mitre.org/techniques/T1078/"
+        }
+      ]
+    },
+    {
+      "detection": "100773",
+      "title": "RemMap: Agent Middleware Denied Tool Operation (MW001).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        }
+      ]
+    },
+    {
+      "detection": "100774",
+      "title": "RemMap: Agent Middleware Audit Warning for Tool Operation (MW002).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        }
+      ]
     }
   ]
 }

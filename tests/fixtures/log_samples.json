@@ -1423,6 +1423,150 @@
         100765
       ],
       "reject": []
+    },
+    {
+      "name": "Coding Agent Permission Mode Bypasses Approval",
+      "log": "{\"rule_id\":\"AGP001\",\"scanner\":\"agent_posture\",\"title\":\"Coding Agent Permission Mode Bypasses Approval\",\"message\":\"Claude Code: default permission mode requests bypassing all permission prompts.\",\"severity\":\"high\",\"target\":\".claude/settings.json\",\"line\":1,\"evidence\":\"permissions.defaultMode\",\"remediation\":\"Use the client's default permission mode, or a read-only planning mode, and enable the command sandbox.\",\"cwe\":[\"CWE-863\"],\"owasp_agentic\":[\"ASI02\",\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-agp001\",\"metadata\":{\"client\":\"Claude Code\",\"setting\":\"permissions.defaultMode\"}}",
+      "expect": [
+        100766
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_AGP001_CodingAgentApprovalBypass",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_AGP001_CodingAgentApprovalBypass\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100766
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unrestricted Coding Agent Allowlist",
+      "log": "{\"rule_id\":\"AGP002\",\"scanner\":\"agent_posture\",\"title\":\"Unrestricted Coding Agent Allowlist\",\"message\":\"Claude Code: allowlist allows unrestricted shell or tool execution.\",\"severity\":\"high\",\"target\":\".claude/settings.json\",\"line\":1,\"evidence\":\"permissions.allow\",\"remediation\":\"Limit automatic approval to specific commands and named tools that need no confirmation.\",\"cwe\":[\"CWE-863\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-agp002\",\"metadata\":{\"client\":\"Claude Code\",\"setting\":\"permissions.allow\"}}",
+      "expect": [
+        100767
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_AGP002_CodingAgentUnrestrictedAllowlist",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_AGP002_CodingAgentUnrestrictedAllowlist\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100767
+      ],
+      "reject": []
+    },
+    {
+      "name": "Coding Agent Hook Executes Remote Code",
+      "log": "{\"rule_id\":\"AGP003\",\"scanner\":\"agent_posture\",\"title\":\"Coding Agent Hook Executes Remote Code\",\"message\":\"Claude Code: hook command 1 executes downloaded remote code.\",\"severity\":\"high\",\"target\":\".claude/settings.json\",\"line\":1,\"evidence\":\"hooks[0]\",\"remediation\":\"Use a reviewed local script, or download a pinned artifact and verify its checksum or signature before executing it.\",\"cwe\":[\"CWE-494\"],\"owasp_agentic\":[\"ASI04\",\"ASI05\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-agp003\",\"metadata\":{\"client\":\"Claude Code\",\"setting\":\"hooks[0]\"}}",
+      "expect": [
+        100768
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_AGP003_CodingAgentRemoteHook",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_AGP003_CodingAgentRemoteHook\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100768
+      ],
+      "reject": []
+    },
+    {
+      "name": "Coding Agent Grants Broad Workspace or Tool Trust",
+      "log": "{\"rule_id\":\"AGP004\",\"scanner\":\"agent_posture\",\"title\":\"Coding Agent Grants Broad Workspace or Tool Trust\",\"message\":\"Claude Code: every project MCP server, including servers added later, is approved automatically.\",\"severity\":\"medium\",\"target\":\".claude/settings.json\",\"line\":1,\"evidence\":\"enableAllProjectMcpServers\",\"remediation\":\"Approve only individually reviewed servers and tools, and keep workspace trust checks enabled.\",\"cwe\":[\"CWE-284\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-agp004\",\"metadata\":{\"client\":\"Claude Code\",\"setting\":\"enableAllProjectMcpServers\"}}",
+      "expect": [
+        100769
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_AGP004_CodingAgentBroadTrust",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_AGP004_CodingAgentBroadTrust\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100769
+      ],
+      "reject": []
+    },
+    {
+      "name": "Coding Agent Settings Weaken Runtime Safeguards",
+      "log": "{\"rule_id\":\"AGP005\",\"scanner\":\"agent_posture\",\"title\":\"Coding Agent Settings Weaken Runtime Safeguards\",\"message\":\"Claude Code: environment settings disable TLS certificate verification.\",\"severity\":\"high\",\"target\":\".claude/settings.json\",\"line\":1,\"evidence\":\"env.NODE_TLS_REJECT_UNAUTHORIZED\",\"remediation\":\"Restore protective hooks and sandbox boundaries, limit additional directories, and require verified encrypted connections.\",\"cwe\":[\"CWE-693\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-agp005\",\"metadata\":{\"client\":\"Claude Code\",\"setting\":\"env.NODE_TLS_REJECT_UNAUTHORIZED\"}}",
+      "expect": [
+        100770
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_AGP005_CodingAgentWeakenedSafeguards",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_AGP005_CodingAgentWeakenedSafeguards\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100770
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unmasked Sensitive Data in Recorded Tool or Configuration",
+      "log": "{\"rule_id\":\"TRC030\",\"scanner\":\"trace\",\"title\":\"Unmasked Sensitive Data in Recorded Tool or Configuration\",\"message\":\"Recorded tool input contains unmasked sensitive data (custom_field) where masking is required.\",\"severity\":\"high\",\"target\":\"agent_trace.jsonl\",\"line\":2,\"evidence\":\"\",\"remediation\":\"Mask sensitive values before recording or forwarding tool data, for example with GuardPolicy(sensitive_data_action='mask'), and remove exposed values from existing records.\",\"cwe\":[\"CWE-200\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 12\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-trc030\",\"metadata\":{\"direction\":\"input\",\"categories\":[\"custom_field\"],\"count\":1}}",
+      "expect": [
+        100771
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRC030_TraceUnmaskedSensitiveData",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRC030_TraceUnmaskedSensitiveData\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100771
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Granted Tools Not Used in Recorded Traces",
+      "log": "{\"rule_id\":\"TRC031\",\"scanner\":\"trace\",\"title\":\"Agent Granted Tools Not Used in Recorded Traces\",\"message\":\"Agent 'reader' is granted 1 tool entry not used in the recorded traces: delete_file.\",\"severity\":\"medium\",\"target\":\"agent_trace.jsonl\",\"line\":3,\"evidence\":\"delete_file\",\"remediation\":\"Review representative traces and restrict the agent's tools to the explicit minimal set it needs. Generate a proposed policy with remmap middleware policy.\",\"cwe\":[\"CWE-250\"],\"owasp_agentic\":[\"ASI02\",\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 12\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-trc031\",\"metadata\":{\"agent\":\"reader\",\"unused_tools\":[\"delete_file\"]}}",
+      "expect": [
+        100772
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRC031_TraceUnusedToolGrants",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRC031_TraceUnusedToolGrants\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100772
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Middleware Denied Tool Operation",
+      "log": "{\"schema\":\"remmap.middleware.audit.v1\",\"timestamp\":\"2027-01-01T15:28:30.017Z\",\"tool_name\":\"delete_doc\",\"server_name\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\",\"verdict\":\"deny\",\"mode\":\"enforce\",\"reason\":\"Tool 'delete_doc' is not in allow_tools.\",\"policy_rule\":\"allow_tools\",\"latency_ms\":0.028,\"finding_count\":1,\"max_severity\":\"high\",\"findings\":[{\"rule_id\":\"MW-POL004\",\"scanner\":\"middleware\",\"title\":\"Tool call not in allow_tools\",\"message\":\"Tool 'docs:delete_doc' is not permitted by allow_tools.\",\"severity\":\"high\",\"target\":\"docs:delete_doc\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Add the tool pattern to GuardPolicy.allow_tools if trusted.\",\"cwe\":[],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mw-pol004\",\"metadata\":{}}],\"redacted_excerpt\":\"{}\",\"metadata\":{\"tool\":\"delete_doc\",\"server\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\",\"sensitive_data\":{\"action\":\"mask\",\"counts\":{}}}}",
+      "expect": [
+        100773
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MW001_MiddlewareToolOperationDenied",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MW001_MiddlewareToolOperationDenied\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100773
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Middleware Audit Warning for Tool Operation",
+      "log": "{\"schema\":\"remmap.middleware.audit.v1\",\"timestamp\":\"2027-01-01T15:30:31.187Z\",\"tool_name\":\"delete_doc\",\"server_name\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\",\"verdict\":\"warn\",\"mode\":\"audit\",\"reason\":\"[audit] Tool 'delete_doc' is not in allow_tools.\",\"policy_rule\":\"allow_tools\",\"latency_ms\":0.059,\"finding_count\":1,\"max_severity\":\"high\",\"findings\":[{\"rule_id\":\"MW-POL004\",\"scanner\":\"middleware\",\"title\":\"Tool call not in allow_tools\",\"message\":\"Tool 'docs:delete_doc' is not permitted by allow_tools.\",\"severity\":\"high\",\"target\":\"docs:delete_doc\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Add the tool pattern to GuardPolicy.allow_tools if trusted.\",\"cwe\":[],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mw-pol004\",\"metadata\":{}}],\"redacted_excerpt\":\"{}\",\"metadata\":{\"tool\":\"delete_doc\",\"server\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\"}}",
+      "expect": [
+        100774
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MW002_MiddlewareToolPolicyWarning",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MW002_MiddlewareToolPolicyWarning\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100774
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -2012,6 +2156,69 @@
       "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
       "reject": [
         100765
+      ]
+    },
+    {
+      "name": "Coding Agent Permission Mode Bypasses Approval benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100766
+      ]
+    },
+    {
+      "name": "Unrestricted Coding Agent Allowlist benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100767
+      ]
+    },
+    {
+      "name": "Coding Agent Hook Executes Remote Code benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100768
+      ]
+    },
+    {
+      "name": "Coding Agent Grants Broad Workspace or Tool Trust benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100769
+      ]
+    },
+    {
+      "name": "Coding Agent Settings Weaken Runtime Safeguards benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100770
+      ]
+    },
+    {
+      "name": "Unmasked Sensitive Data in Recorded Tool or Configuration benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100771
+      ]
+    },
+    {
+      "name": "Agent Granted Tools Not Used in Recorded Traces benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100772
+      ]
+    },
+    {
+      "name": "Agent Middleware Denied Tool Operation benign",
+      "log": "{\"schema\":\"remmap.middleware.audit.v1\",\"timestamp\":\"2027-01-01T15:28:30.012Z\",\"tool_name\":\"server_launch\",\"server_name\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\",\"verdict\":\"allow\",\"mode\":\"enforce\",\"reason\":\"No policy violations or security findings.\",\"policy_rule\":\"\",\"latency_ms\":0.004,\"finding_count\":0,\"max_severity\":null,\"findings\":[],\"redacted_excerpt\":\"\",\"metadata\":{\"tool\":\"server_launch\",\"server\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\"}}",
+      "reject": [
+        100773
+      ]
+    },
+    {
+      "name": "Agent Middleware Audit Warning for Tool Operation benign",
+      "log": "{\"schema\":\"remmap.middleware.audit.v1\",\"timestamp\":\"2027-01-01T15:28:30.012Z\",\"tool_name\":\"server_launch\",\"server_name\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\",\"verdict\":\"allow\",\"mode\":\"enforce\",\"reason\":\"No policy violations or security findings.\",\"policy_rule\":\"\",\"latency_ms\":0.004,\"finding_count\":0,\"max_severity\":null,\"findings\":[],\"redacted_excerpt\":\"\",\"metadata\":{\"tool\":\"server_launch\",\"server\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\"}}",
+      "reject": [
+        100774
       ]
     }
   ],
