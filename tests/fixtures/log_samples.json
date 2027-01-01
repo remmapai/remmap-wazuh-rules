@@ -1983,6 +1983,86 @@
         100800
       ],
       "reject": []
+    },
+    {
+      "name": "AI Spending Spike Above Session Baseline",
+      "log": "{\"rule_id\":\"TRC032\",\"scanner\":\"cost_anomalies\",\"title\":\"AI Spending Spike Above Session Baseline\",\"message\":\"AI call cost USD 2.00, 20.0 times its session baseline of USD 0.10.\",\"severity\":\"medium\",\"target\":\"agent_trace.jsonl\",\"line\":6,\"evidence\":\"\",\"remediation\":\"Stop or review the session, reduce the request size, and enforce a per-session budget before further calls.\",\"cwe\":[\"CWE-400\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trc032\",\"metadata\":{\"metric\":\"cost\",\"value\":2.0,\"baseline\":0.1}}",
+      "expect": [
+        100801
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRC032_CostSpendingSpike",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRC032_CostSpendingSpike\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100801
+      ],
+      "reject": []
+    },
+    {
+      "name": "Expensive AI Calls Repeat Without Progress",
+      "log": "{\"rule_id\":\"TRC033\",\"scanner\":\"cost_anomalies\",\"title\":\"Expensive AI Calls Repeat Without Progress\",\"message\":\"3 expensive AI calls repeated without recorded progress (USD 0.60, 0 tokens).\",\"severity\":\"medium\",\"target\":\"agent_trace.jsonl\",\"line\":9,\"evidence\":\"\",\"remediation\":\"Stop retrying when calls make no progress. Cache results and require a changed strategy or human review.\",\"cwe\":[\"CWE-835\",\"CWE-400\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trc033\",\"metadata\":{\"calls\":3,\"cost_usd\":0.6,\"tokens\":0}}",
+      "expect": [
+        100802
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRC033_CostRepeatedCallsNoProgress",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRC033_CostRepeatedCallsNoProgress\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100802
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unbounded AI Model or Tool Fan-Out",
+      "log": "{\"rule_id\":\"TRC034\",\"scanner\":\"cost_anomalies\",\"title\":\"Unbounded AI Model or Tool Fan-Out\",\"message\":\"One parent started 20 AI calls (USD 6.00, 0 tokens) without a recorded fan-out or spending limit.\",\"severity\":\"high\",\"target\":\"agent_trace.jsonl\",\"line\":30,\"evidence\":\"\",\"remediation\":\"Cap the number of calls before starting them and enforce a total spending budget for the request or session.\",\"cwe\":[\"CWE-770\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trc034\",\"metadata\":{\"calls\":20,\"cost_usd\":6.0,\"tokens\":0}}",
+      "expect": [
+        100803
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRC034_CostUnboundedFanout",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRC034_CostUnboundedFanout\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100803
+      ],
+      "reject": []
+    },
+    {
+      "name": "Untrusted Input Controls AI Spending",
+      "log": "{\"rule_id\":\"TRC035\",\"scanner\":\"cost_anomalies\",\"title\":\"Untrusted Input Controls AI Spending\",\"message\":\"Recorded AI call allowed untrusted input to control spending parameters: max_tokens.\",\"severity\":\"high\",\"target\":\"agent_trace.jsonl\",\"line\":31,\"evidence\":\"\",\"remediation\":\"Clamp numeric spending parameters to server-defined limits and restrict model selection to a server-side allowlist.\",\"cwe\":[\"CWE-20\",\"CWE-770\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trc035\",\"metadata\":{\"parameters\":[\"max_tokens\"]}}",
+      "expect": [
+        100804
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRC035_CostUntrustedSpendingControl",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRC035_CostUntrustedSpendingControl\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100804
+      ],
+      "reject": []
+    },
+    {
+      "name": "AI Token Amplification Across Linked Calls",
+      "log": "{\"rule_id\":\"TRC037\",\"scanner\":\"cost_anomalies\",\"title\":\"AI Token Amplification Across Linked Calls\",\"message\":\"2000 output tokens fed 3 downstream model calls using 75000 input tokens (37.5 times amplification).\",\"severity\":\"medium\",\"target\":\"agent_trace.jsonl\",\"line\":35,\"evidence\":\"\",\"remediation\":\"Trim, summarize, or deduplicate context passed between model calls and limit repeated distribution of the same context.\",\"cwe\":[\"CWE-400\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trc037\",\"metadata\":{\"source_output_tokens\":2000.0,\"downstream_input_tokens\":75000.0}}",
+      "expect": [
+        100805
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRC037_CostTokenAmplification",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRC037_CostTokenAmplification\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100805
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -2817,6 +2897,41 @@
       "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
       "reject": [
         100800
+      ]
+    },
+    {
+      "name": "AI Spending Spike Above Session Baseline benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100801
+      ]
+    },
+    {
+      "name": "Expensive AI Calls Repeat Without Progress benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100802
+      ]
+    },
+    {
+      "name": "Unbounded AI Model or Tool Fan-Out benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100803
+      ]
+    },
+    {
+      "name": "Untrusted Input Controls AI Spending benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100804
+      ]
+    },
+    {
+      "name": "AI Token Amplification Across Linked Calls benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100805
       ]
     }
   ],

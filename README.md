@@ -8,9 +8,9 @@ High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a *
 
 **v0.2.0 totals:** 90 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-**Current totals:** 181 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
+**Current totals:** 186 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100800`)
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100805`)
 
 Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
 
@@ -38,7 +38,7 @@ Rule ID ranges:
 | `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
 | `100660`–`100671` | Network infrastructure syslog | 12 |
 | `100680`–`100685` | Kubernetes audit | 6 |
-| `100700`–`100800` | Agent security findings, threat-feed tool calls, and AOF activity | 95 |
+| `100700`–`100805` | Agent security findings, threat-feed tool calls, and AOF activity | 100 |
 
 Additional rules in `rules/0958-remmap-agent-security.xml` cover MCP001, MCP032, MCP033, and A2A025–A2A029 findings from RemMap JSONL, OCSF, ECS, and normalized SARIF events, corresponding RemMap Zeek notices, risky MCP tool calls described by CVE-2026-162819 and CVE-2026-162835, ARTEX-family User-Agents, and Zeek agentic offensive framework notices.
 
@@ -324,9 +324,25 @@ The detections also match the corresponding Splunk and Elastic SARIF ingestion e
 
 Examples are in `tests/fixtures/package_behavior_findings.json`.
 
+## AI Cost Anomaly Findings
+
+| Detection | Source | Zeek notice | Wazuh rule |
+| --- | --- | --- | --- |
+| AI Spending Spike Above Session Baseline | [TRC032](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC032_CostSpendingSpike` | `100801` |
+| Expensive AI Calls Repeat Without Progress | [TRC033](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC033_CostRepeatedCallsNoProgress` | `100802` |
+| Unbounded AI Model or Tool Fan-Out | [TRC034](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC034_CostUnboundedFanout` | `100803` |
+| Untrusted Input Controls AI Spending | [TRC035](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC035_CostUntrustedSpendingControl` | `100804` |
+| AI Token Amplification Across Linked Calls | [TRC037](https://github.com/remmapai/remmap/blob/main/docs/COST-ANOMALIES.md) | `RemMap::Agent_TRC037_CostTokenAmplification` | `100805` |
+
+Forward individual findings as JSONL, OCSF, or ECS, one event per line, from `remmap scan . --modules cost-anomalies --format jsonl`.
+
+The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded.
+
+Examples are in `tests/fixtures/cost_anomaly_findings.json`.
+
 ## MITRE ATLAS and ATT&CK
 
-112 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+117 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 Wazuh rules retain ATT&CK IDs in `<mitre>` and add alert groups such as `mitre_atlas_aml_t0051_001`.
 

@@ -132,15 +132,15 @@ class TestWazuhAndMispPack(unittest.TestCase):
             vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertEqual(len(self.rules), 189)
+        self.assertEqual(len(self.rules), 194)
         baseline = [rid for rid in self.rules if rid <= 100599]
         expanded = [rid for rid in self.rules if rid >= 100600]
         self.assertEqual(len(baseline), 36)
-        self.assertEqual(len(expanded), 153)
+        self.assertEqual(len(expanded), 158)
         for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
         for rid in expanded:
-            self.assertLessEqual(rid, 100800)
+            self.assertLessEqual(rid, 100805)
             self.assertGreaterEqual(rid, 100600)
 
     def test_wazuh_regex_size_limit(self) -> None:
@@ -442,6 +442,21 @@ class TestPackageBehaviorFindings(unittest.TestCase):
     def test_package_behavior_findings(self):
         engine = Engine(vp.validate_rules())
         cases = json.loads((ROOT / "tests" / "fixtures" / "package_behavior_findings.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 5)
+        ids = {int(k) for k in cases}
+        for key, case in cases.items():
+            rid = int(key)
+            for kind in ("positive", "negative"):
+                for log in case[kind]:
+                    with self.subTest(rule=rid, kind=kind, log=log):
+                        fired = engine.fired(log) & ids
+                        self.assertEqual(fired, {rid} if kind == "positive" else set())
+
+
+class TestCostAnomalyFindings(unittest.TestCase):
+    def test_cost_anomaly_findings(self):
+        engine = Engine(vp.validate_rules())
+        cases = json.loads((ROOT / "tests" / "fixtures" / "cost_anomaly_findings.json").read_text(encoding="utf-8"))
         self.assertEqual(len(cases), 5)
         ids = {int(k) for k in cases}
         for key, case in cases.items():
