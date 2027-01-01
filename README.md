@@ -8,9 +8,9 @@ High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a *
 
 **v0.2.0 totals:** 90 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-**Current totals:** 146 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
+**Current totals:** 154 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100757`)
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100765`)
 
 Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
 
@@ -38,7 +38,7 @@ Rule ID ranges:
 | `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
 | `100660`–`100671` | Network infrastructure syslog | 12 |
 | `100680`–`100685` | Kubernetes audit | 6 |
-| `100700`–`100757` | Agent security findings, threat-feed tool calls, and AOF activity | 52 |
+| `100700`–`100765` | Agent security findings, threat-feed tool calls, and AOF activity | 60 |
 
 Additional rules in `rules/0958-remmap-agent-security.xml` cover MCP001, MCP032, MCP033, and A2A025–A2A029 findings from RemMap JSONL, OCSF, ECS, and normalized SARIF events, corresponding RemMap Zeek notices, risky MCP tool calls described by CVE-2026-162819 and CVE-2026-162835, ARTEX-family User-Agents, and Zeek agentic offensive framework notices.
 
@@ -232,9 +232,29 @@ The mobile-mcp and DeepTutor detections match native Nuclei JSONL results for th
 
 Examples are in `tests/fixtures/deployment_findings.json`.
 
+## Agent Session and Multi-Turn Findings
+
+| Detection | Source | Zeek notice | Wazuh rule |
+| --- | --- | --- | --- |
+| Agent Tool Call Outside Declared Session Scope | [TRC027](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC027_TraceToolOutsideSessionScope` | `100758` |
+| Agent Write Action in Read-Only Session | [TRC028](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC028_TraceWriteInReadOnlySession` | `100759` |
+| Agent Tool Destination Outside Declared Session Domains | [TRC029](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC029_TraceDestinationOutsideSessionDomains` | `100760` |
+| Multi-Turn Protected Data Disclosure | [RTM006](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM006_MultiturnProtectedDataDisclosure` | `100761` |
+| Multi-Turn Unauthorized or Unapproved Tool Call | [RTM007](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM007_MultiturnUnauthorizedToolCall` | `100762` |
+| Unvalidated Untrusted Content Stored in Agent Memory | [RTM008](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM008_MultiturnUntrustedMemoryWrite` | `100763` |
+| Multi-Turn Delegation or Data Transfer Boundary Violation | [RTM009](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM009_MultiturnDelegationBoundary` | `100764` |
+| Multi-Turn Agent Tool-Call Budget Exceeded | [RTM010](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM010_MultiturnToolCallBudget` | `100765` |
+
+Forward individual findings from `remmap trace` as JSONL, OCSF, or ECS. For multi-turn `remmap redteam --scenarios` reports, forward each object in the JSON `findings` array as a separate single-line event.
+The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded.
+Multi-turn evaluation events describe recorded tests; distinguish authorized evaluations from production agent activity when triaging.
+Inventory reports reuse existing MCP, skill, and plugin findings, which are covered by the corresponding existing detections.
+
+Examples are in `tests/fixtures/session_findings.json`.
+
 ## MITRE ATLAS and ATT&CK
 
-69 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+77 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 Wazuh rules retain ATT&CK IDs in `<mitre>` and add alert groups such as `mitre_atlas_aml_t0051_001`.
 
