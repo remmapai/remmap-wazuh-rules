@@ -1,6 +1,6 @@
 <group name="remmap,ai_agent,mcp,agent_security,">
   <rule id="100700" level="0">
-    <regex type="pcre2">^(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges)\b|"scanner"\s*:\s*\{\s*"vendor"\s*:\s*"RemMap"|RemMap::Agent_(?:TRC|RTM)[0-9]{3}_[A-Za-z0-9_]*|"schema"[ \t]*:[ \t]*"remmap[.]middleware[.]audit[.]v1"|RemMap::Agent_(?:AGP|MW)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MEM|GRD|NHI|PAY)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MCP|MDL)[0-9]{3}_|RemMap::Agent_(?:(?:GWY|PLG)[0-9]{3}|CVE_2026_)[A-Za-z0-9_]*|"(?:checkpoint_policy|tool_approval)"\s*:|"process"\s*:\s*\{[^{}]*"command_line"\s*:\s*"[^"]{0,4096}?(?:allow_dangerous_deserialization=True|JsonPlusSerializer|--permission-mode|VLLM_ALLOW_RUNTIME_LORA_UPDATING|VLLM_SERVER_DEV_MODE|VLLM_ALLOW_INSECURE_SERIALIZATION|trust-request-chat-template|trust_request_chat_template)))</regex>
+    <regex type="pcre2">^(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges)\b|"scanner"\s*:\s*\{\s*"vendor"\s*:\s*"RemMap"|RemMap::Agent_(?:TRC|RTM)[0-9]{3}_[A-Za-z0-9_]*|"schema"[ \t]*:[ \t]*"remmap[.]middleware[.]audit[.]v1"|RemMap::Agent_(?:AGP|MW)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MEM|GRD|NHI|PAY)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:PBH)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MCP|MDL)[0-9]{3}_|RemMap::Agent_(?:(?:GWY|PLG)[0-9]{3}|CVE_2026_)[A-Za-z0-9_]*|"(?:checkpoint_policy|tool_approval)"\s*:|"process"\s*:\s*\{[^{}]*"command_line"\s*:\s*"[^"]{0,4096}?(?:allow_dangerous_deserialization=True|JsonPlusSerializer|--permission-mode|VLLM_ALLOW_RUNTIME_LORA_UPDATING|VLLM_SERVER_DEV_MODE|VLLM_ALLOW_INSECURE_SERIALIZATION|trust-request-chat-template|trust_request_chat_template)))</regex>
     <description>RemMap: Agent security finding or corresponding Zeek notice received.</description>
   </rule>
   <rule id="100701" level="10">
@@ -718,5 +718,45 @@
     <mitre><id>T1499</id></mitre>
     <info type="link">https://remmap.com/tools#rule-pay006</info>
     <group>mitre_atlas_aml_t0034_002,mitre_atlas_aml_t0053,</group>
+  </rule>
+  <rule id="100796" level="7">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH001)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH001)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH001")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH001")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH001)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH001)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_PBH001_PackageInstallNetworkAccess(?:$|[\t"])</regex>
+    <description>RemMap: Network Access During AI Package Installation (PBH001).</description>
+    <mitre><id>T1195.002</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-pbh001</info>
+    <group>mitre_atlas_aml_t0010,mitre_atlas_aml_t0011_001,</group>
+  </rule>
+  <rule id="100797" level="7">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH002)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH002)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH002")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH002")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH002)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH002)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_PBH002_PackageInstallCommandExecution(?:$|[\t"])</regex>
+    <description>RemMap: Command Execution During AI Package Installation (PBH002).</description>
+    <mitre><id>T1059</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-pbh002</info>
+    <group>mitre_atlas_aml_t0011_001,</group>
+  </rule>
+  <rule id="100798" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH003)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH003)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH003")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH003")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH003)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH003)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_PBH003_PackageInstallEncodedPayload(?:$|[\t"])</regex>
+    <description>RemMap: Encoded Payload During AI Package Installation (PBH003).</description>
+    <mitre><id>T1027</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-pbh003</info>
+    <group>mitre_atlas_aml_t0011_001,mitre_atlas_aml_t0120,</group>
+  </rule>
+  <rule id="100799" level="10">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH004)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH004)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH004")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH004")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH004)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH004)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_PBH004_PackageInstallCredentialCollection(?:$|[\t"])</regex>
+    <description>RemMap: Credential or Environment Collection During AI Package Installation (PBH004).</description>
+    <mitre><id>T1552.001</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-pbh004</info>
+    <group>mitre_atlas_aml_t0055,mitre_atlas_aml_t0011_001,</group>
+  </rule>
+  <rule id="100800" level="7">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH005)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(PBH005)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH005")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"PBH005")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH005)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(PBH005)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_PBH005_PackageInstallBinaryDownload(?:$|[\t"])</regex>
+    <description>RemMap: Binary Download During AI Package Installation (PBH005).</description>
+    <mitre><id>T1105</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-pbh005</info>
+    <group>mitre_atlas_aml_t0011_001,</group>
   </rule>
 </group>

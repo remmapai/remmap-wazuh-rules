@@ -1903,6 +1903,86 @@
         100795
       ],
       "reject": []
+    },
+    {
+      "name": "Network Access During AI Package Installation",
+      "log": "{\"rule_id\":\"PBH001\",\"scanner\":\"package_behavior\",\"title\":\"Network Access During AI Package Installation\",\"message\":\"Installation entry point 'preinstall' has a behavioral signal: network access at install time.\",\"severity\":\"medium\",\"target\":\"package_behavior/network.js\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Remove network access from installation hooks or require an explicit, documented setup step after installation.\",\"cwe\":[\"CWE-506\",\"CWE-829\"],\"owasp_agentic\":[\"ASI04\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pbh001\",\"metadata\":{\"install_hook\":\"preinstall\"}}",
+      "expect": [
+        100796
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PBH001_PackageInstallNetworkAccess",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PBH001_PackageInstallNetworkAccess\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100796
+      ],
+      "reject": []
+    },
+    {
+      "name": "Command Execution During AI Package Installation",
+      "log": "{\"rule_id\":\"PBH002\",\"scanner\":\"package_behavior\",\"title\":\"Command Execution During AI Package Installation\",\"message\":\"Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.\",\"severity\":\"medium\",\"target\":\"package_behavior/commands.js\",\"line\":2,\"evidence\":\"\",\"remediation\":\"Replace installation-time command execution with packaged, prebuilt files and review any command that must remain.\",\"cwe\":[\"CWE-78\",\"CWE-94\"],\"owasp_agentic\":[\"ASI04\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pbh002\",\"metadata\":{\"install_hook\":\"install\"}}",
+      "expect": [
+        100797
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PBH002_PackageInstallCommandExecution",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PBH002_PackageInstallCommandExecution\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100797
+      ],
+      "reject": []
+    },
+    {
+      "name": "Encoded Payload During AI Package Installation",
+      "log": "{\"rule_id\":\"PBH003\",\"scanner\":\"package_behavior\",\"title\":\"Encoded Payload During AI Package Installation\",\"message\":\"Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time.\",\"severity\":\"high\",\"target\":\"package_behavior/encoded.js\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Remove the encoded payload and use readable installation code that can be reviewed before installation.\",\"cwe\":[\"CWE-506\",\"CWE-511\"],\"owasp_agentic\":[\"ASI04\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pbh003\",\"metadata\":{\"install_hook\":\"postinstall\"}}",
+      "expect": [
+        100798
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PBH003_PackageInstallEncodedPayload",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PBH003_PackageInstallEncodedPayload\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100798
+      ],
+      "reject": []
+    },
+    {
+      "name": "Credential or Environment Collection During AI Package Installation",
+      "log": "{\"rule_id\":\"PBH004\",\"scanner\":\"package_behavior\",\"title\":\"Credential or Environment Collection During AI Package Installation\",\"message\":\"Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time.\",\"severity\":\"high\",\"target\":\"package_behavior/collect.js\",\"line\":2,\"evidence\":\"\",\"remediation\":\"Stop the installation, remove the package, and rotate any credentials exposed to its installation scripts.\",\"cwe\":[\"CWE-522\",\"CWE-200\"],\"owasp_agentic\":[\"ASI04\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pbh004\",\"metadata\":{\"install_hook\":\"postinstall\"}}",
+      "expect": [
+        100799
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PBH004_PackageInstallCredentialCollection",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PBH004_PackageInstallCredentialCollection\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100799
+      ],
+      "reject": []
+    },
+    {
+      "name": "Binary Download During AI Package Installation",
+      "log": "{\"rule_id\":\"PBH005\",\"scanner\":\"package_behavior\",\"title\":\"Binary Download During AI Package Installation\",\"message\":\"Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time.\",\"severity\":\"medium\",\"target\":\"package_behavior/binary.js\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Use platform-specific package artifacts with verified integrity, or download optional binaries only through an explicit user action.\",\"cwe\":[\"CWE-494\",\"CWE-829\"],\"owasp_agentic\":[\"ASI04\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pbh005\",\"metadata\":{\"install_hook\":\"postinstall\"}}",
+      "expect": [
+        100800
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PBH005_PackageInstallBinaryDownload",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PBH005_PackageInstallBinaryDownload\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100800
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -2702,6 +2782,41 @@
       "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
       "reject": [
         100795
+      ]
+    },
+    {
+      "name": "Network Access During AI Package Installation benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100796
+      ]
+    },
+    {
+      "name": "Command Execution During AI Package Installation benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100797
+      ]
+    },
+    {
+      "name": "Encoded Payload During AI Package Installation benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100798
+      ]
+    },
+    {
+      "name": "Credential or Environment Collection During AI Package Installation benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100799
+      ]
+    },
+    {
+      "name": "Binary Download During AI Package Installation benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100800
       ]
     }
   ],

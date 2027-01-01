@@ -2553,6 +2553,111 @@
           "url": "https://attack.mitre.org/techniques/T1499/"
         }
       ]
+    },
+    {
+      "detection": "100796",
+      "title": "RemMap: Network Access During AI Package Installation (PBH001).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0010",
+          "name": "Supply Chain Compromise",
+          "url": "https://atlas.mitre.org/techniques/AML.T0010"
+        },
+        {
+          "id": "AML.T0011.001",
+          "name": "Malicious Package",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1195.002",
+          "name": "Compromise Software Supply Chain",
+          "url": "https://attack.mitre.org/techniques/T1195/002/"
+        }
+      ]
+    },
+    {
+      "detection": "100797",
+      "title": "RemMap: Command Execution During AI Package Installation (PBH002).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0011.001",
+          "name": "Malicious Package",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1059",
+          "name": "Command and Scripting Interpreter",
+          "url": "https://attack.mitre.org/techniques/T1059/"
+        }
+      ]
+    },
+    {
+      "detection": "100798",
+      "title": "RemMap: Encoded Payload During AI Package Installation (PBH003).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0011.001",
+          "name": "Malicious Package",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.001"
+        },
+        {
+          "id": "AML.T0120",
+          "name": "AI Artifact Repository",
+          "url": "https://atlas.mitre.org/techniques/AML.T0120"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1027",
+          "name": "Obfuscated Files or Information",
+          "url": "https://attack.mitre.org/techniques/T1027/"
+        }
+      ]
+    },
+    {
+      "detection": "100799",
+      "title": "RemMap: Credential or Environment Collection During AI Package Installation (PBH004).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0055",
+          "name": "Unsecured Credentials",
+          "url": "https://atlas.mitre.org/techniques/AML.T0055"
+        },
+        {
+          "id": "AML.T0011.001",
+          "name": "Malicious Package",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1552.001",
+          "name": "Credentials In Files",
+          "url": "https://attack.mitre.org/techniques/T1552/001/"
+        }
+      ]
+    },
+    {
+      "detection": "100800",
+      "title": "RemMap: Binary Download During AI Package Installation (PBH005).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0011.001",
+          "name": "Malicious Package",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1105",
+          "name": "Ingress Tool Transfer",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ]
     }
   ]
 }
