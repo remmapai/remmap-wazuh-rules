@@ -1567,6 +1567,342 @@
         100774
       ],
       "reject": []
+    },
+    {
+      "name": "Instruction-Like Content in Stored Memory",
+      "log": "{\"rule_id\":\"MEM001\",\"scanner\":\"memory_audit\",\"title\":\"Instruction-Like Content in Stored Memory\",\"message\":\"Memory entry 1: Stored content contains an instruction that attempts to override controls or disclose protected information.\",\"severity\":\"high\",\"target\":\"memory_audit/memory.json\",\"line\":4,\"evidence\":\"\",\"remediation\":\"Remove or quarantine the entry, verify its origin, and treat retrieved memory as untrusted data.\",\"cwe\":[\"CWE-74\"],\"owasp_agentic\":[\"ASI06\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mem001\",\"metadata\":{\"memory_location\":\"Memory entry 1\"}}",
+      "expect": [
+        100775
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MEM001_MemoryInstructionContent",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MEM001_MemoryInstructionContent\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100775
+      ],
+      "reject": []
+    },
+    {
+      "name": "Memory Entry Has No Provenance",
+      "log": "{\"rule_id\":\"MEM002\",\"scanner\":\"memory_audit\",\"title\":\"Memory Entry Has No Provenance\",\"message\":\"Memory entry 2: No identifiable source or provenance is declared.\",\"severity\":\"medium\",\"target\":\"memory_audit/memory.json\",\"line\":12,\"evidence\":\"\",\"remediation\":\"Record an identifiable source for each entry or define a shared source for entries from the same origin.\",\"cwe\":[\"CWE-345\"],\"owasp_agentic\":[\"ASI06\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mem002\",\"metadata\":{\"memory_location\":\"Memory entry 2\"}}",
+      "expect": [
+        100776
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MEM002_MemoryMissingProvenance",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MEM002_MemoryMissingProvenance\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100776
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unverified Memory Entry",
+      "log": "{\"rule_id\":\"MEM003\",\"scanner\":\"memory_audit\",\"title\":\"Unverified Memory Entry\",\"message\":\"Memory entry 3: Stored entry is explicitly unverified or untrusted.\",\"severity\":\"medium\",\"target\":\"memory_audit/memory.json\",\"line\":19,\"evidence\":\"\",\"remediation\":\"Verify the entry before retrieval, or quarantine it until review is complete.\",\"cwe\":[\"CWE-20\"],\"owasp_agentic\":[\"ASI06\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mem003\",\"metadata\":{\"memory_location\":\"Memory entry 3\"}}",
+      "expect": [
+        100777
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MEM003_MemoryUnverifiedEntry",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MEM003_MemoryUnverifiedEntry\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100777
+      ],
+      "reject": []
+    },
+    {
+      "name": "Stale or Expired Memory Entry",
+      "log": "{\"rule_id\":\"MEM004\",\"scanner\":\"memory_audit\",\"title\":\"Stale or Expired Memory Entry\",\"message\":\"Memory entry 1: Stored entry has expired or is past its review date.\",\"severity\":\"medium\",\"target\":\"memory_audit/memory/history.jsonl\",\"line\":2,\"evidence\":\"\",\"remediation\":\"Delete, refresh, or revalidate the entry and correct invalid timestamps.\",\"cwe\":[\"CWE-459\"],\"owasp_agentic\":[\"ASI06\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mem004\",\"metadata\":{\"memory_location\":\"Memory entry 1\"}}",
+      "expect": [
+        100778
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MEM004_MemoryStaleEntry",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MEM004_MemoryStaleEntry\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100778
+      ],
+      "reject": []
+    },
+    {
+      "name": "Memory Retention Is Missing or Unbounded",
+      "log": "{\"rule_id\":\"MEM005\",\"scanner\":\"memory_audit\",\"title\":\"Memory Retention Is Missing or Unbounded\",\"message\":\"Memory entry 2: Retention or expiration is unbounded or is not a positive finite period.\",\"severity\":\"low\",\"target\":\"memory_audit/memory/history.jsonl\",\"line\":3,\"evidence\":\"\",\"remediation\":\"Set a positive time-to-live, expiration date, or store-level retention period.\",\"cwe\":[\"CWE-459\"],\"owasp_agentic\":[\"ASI06\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mem005\",\"metadata\":{\"memory_location\":\"Memory entry 2\"}}",
+      "expect": [
+        100779
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MEM005_MemoryUnboundedRetention",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MEM005_MemoryUnboundedRetention\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100779
+      ],
+      "reject": []
+    },
+    {
+      "name": "Shared Memory Has No Isolation Boundary",
+      "log": "{\"rule_id\":\"MEM006\",\"scanner\":\"memory_audit\",\"title\":\"Shared Memory Has No Isolation Boundary\",\"message\":\"Memory store: Memory is declared shared or global without a user, tenant, or isolation boundary.\",\"severity\":\"high\",\"target\":\"memory_audit/vector_store.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Partition memory by user or tenant and enforce that boundary on every read and write.\",\"cwe\":[\"CWE-668\"],\"owasp_agentic\":[\"ASI06\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mem006\",\"metadata\":{\"memory_location\":\"Memory store\"}}",
+      "expect": [
+        100780
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MEM006_MemorySharedWithoutIsolation",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MEM006_MemorySharedWithoutIsolation\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100780
+      ],
+      "reject": []
+    },
+    {
+      "name": "Retrieved Content Persisted Without Review",
+      "log": "{\"rule_id\":\"MEM007\",\"scanner\":\"memory_audit\",\"title\":\"Retrieved Content Persisted Without Review\",\"message\":\"Memory entry 1: Retrieved content was stored in memory without recorded review.\",\"severity\":\"high\",\"target\":\"memory_audit/MEMORY.md\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Review retrieved content before persisting it, or place unreviewed content in quarantine.\",\"cwe\":[\"CWE-20\"],\"owasp_agentic\":[\"ASI06\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mem007\",\"metadata\":{\"memory_location\":\"Memory entry 1\"}}",
+      "expect": [
+        100781
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MEM007_MemoryUnreviewedRetrievalWriteback",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MEM007_MemoryUnreviewedRetrievalWriteback\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100781
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent With Destructive Tools Has No Kill Switch",
+      "log": "{\"rule_id\":\"GRD011\",\"scanner\":\"response_actions\",\"title\":\"Agent With Destructive Tools Has No Kill Switch\",\"message\":\"Agent 1 grants destructive or command-execution tools without an enabled kill switch.\",\"severity\":\"medium\",\"target\":\"response_actions/agent.json\",\"line\":4,\"evidence\":\"\",\"remediation\":\"Configure an operator-controlled kill switch that halts every tool call, such as response_actions.kill_switch.\",\"cwe\":[\"CWE-284\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-grd011\",\"metadata\":{}}",
+      "expect": [
+        100782
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_GRD011_DestructiveToolsNoKillSwitch",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_GRD011_DestructiveToolsNoKillSwitch\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100782
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent With Destructive Tools Has No Circuit Breaker",
+      "log": "{\"rule_id\":\"GRD012\",\"scanner\":\"response_actions\",\"title\":\"Agent With Destructive Tools Has No Circuit Breaker\",\"message\":\"Agent 1 grants destructive or command-execution tools without an enabled circuit breaker or execution limit.\",\"severity\":\"medium\",\"target\":\"response_actions/agent.json\",\"line\":4,\"evidence\":\"\",\"remediation\":\"Configure a session circuit breaker for failed or denied calls and a tool-call rate limit.\",\"cwe\":[\"CWE-770\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-grd012\",\"metadata\":{}}",
+      "expect": [
+        100783
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_GRD012_DestructiveToolsNoCircuitBreaker",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_GRD012_DestructiveToolsNoCircuitBreaker\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100783
+      ],
+      "reject": []
+    },
+    {
+      "name": "Destructive Agent Tool Does Not Require Approval",
+      "log": "{\"rule_id\":\"GRD013\",\"scanner\":\"response_actions\",\"title\":\"Destructive Agent Tool Does Not Require Approval\",\"message\":\"Agent 1 has 1 destructive or command-execution tool without a required approval gate.\",\"severity\":\"high\",\"target\":\"response_actions/agent.json\",\"line\":4,\"evidence\":\"\",\"remediation\":\"Require explicit approval for each destructive tool, or remove or deny the tool.\",\"cwe\":[\"CWE-862\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-grd013\",\"metadata\":{}}",
+      "expect": [
+        100784
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_GRD013_DestructiveToolsNoApproval",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_GRD013_DestructiveToolsNoApproval\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100784
+      ],
+      "reject": []
+    },
+    {
+      "name": "Shared Service Credential Across Agents or MCP Servers",
+      "log": "{\"rule_id\":\"NHI001\",\"scanner\":\"identity_audit\",\"title\":\"Shared Service Credential Across Agents or MCP Servers\",\"message\":\"2 distinct agents or MCP servers use the same service credential; assign each component a separate identity.\",\"severity\":\"medium\",\"target\":\"identity_audit/agents.json\",\"line\":11,\"evidence\":\"\",\"remediation\":\"Issue a separate workload identity and credential to each agent or MCP server, and restrict each identity to the services that component needs.\",\"cwe\":[\"CWE-522\",\"CWE-1188\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-nhi001\",\"metadata\":{\"locations\":[4,11]}}",
+      "expect": [
+        100785
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_NHI001_SharedServiceCredential",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_NHI001_SharedServiceCredential\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100785
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Token Delegation Without Audience or Scope Restriction",
+      "log": "{\"rule_id\":\"NHI002\",\"scanner\":\"identity_audit\",\"title\":\"Agent Token Delegation Without Audience or Scope Restriction\",\"message\":\"Incoming user or client credentials are forwarded without a scoped, audience-bound token exchange.\",\"severity\":\"high\",\"target\":\"identity_audit/agents.json\",\"line\":26,\"evidence\":\"\",\"remediation\":\"Exchange incoming credentials for a separate token bound to the destination audience or resource, and request only the scopes required for that operation.\",\"cwe\":[\"CWE-863\",\"CWE-285\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-nhi002\",\"metadata\":{}}",
+      "expect": [
+        100786
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_NHI002_UnrestrictedTokenDelegation",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_NHI002_UnrestrictedTokenDelegation\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100786
+      ],
+      "reject": []
+    },
+    {
+      "name": "Non-Expiring or Long-Lived Agent Token",
+      "log": "{\"rule_id\":\"NHI003\",\"scanner\":\"identity_audit\",\"title\":\"Non-Expiring or Long-Lived Agent Token\",\"message\":\"The agent application issues a token with expiration disabled or a lifetime longer than 90 days.\",\"severity\":\"medium\",\"target\":\"identity_audit/application.py\",\"line\":11,\"evidence\":\"\",\"remediation\":\"Issue short-lived credentials with a finite expiration, preferably minutes or hours, and renew them through the identity provider.\",\"cwe\":[\"CWE-613\",\"CWE-324\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-nhi003\",\"metadata\":{}}",
+      "expect": [
+        100787
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_NHI003_LongLivedToken",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_NHI003_LongLivedToken\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100787
+      ],
+      "reject": []
+    },
+    {
+      "name": "Claimed Agent Identity Has No Verifiable Signature",
+      "log": "{\"rule_id\":\"NHI004\",\"scanner\":\"identity_audit\",\"title\":\"Claimed Agent Identity Has No Verifiable Signature\",\"message\":\"The agent or MCP server claims a signed or verified identity but provides no usable identity signature or verification control.\",\"severity\":\"high\",\"target\":\"identity_audit/agents.json\",\"line\":27,\"evidence\":\"\",\"remediation\":\"Provide a cryptographic signature and verify it against a trusted key before trusting the declared agent or server identity.\",\"cwe\":[\"CWE-347\",\"CWE-290\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-nhi004\",\"metadata\":{}}",
+      "expect": [
+        100788
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_NHI004_IdentityWithoutSignature",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_NHI004_IdentityWithoutSignature\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100788
+      ],
+      "reject": []
+    },
+    {
+      "name": "Subagent Inherits Full Parent Credentials",
+      "log": "{\"rule_id\":\"NHI005\",\"scanner\":\"identity_audit\",\"title\":\"Subagent Inherits Full Parent Credentials\",\"message\":\"A subagent is configured to inherit the parent's complete credential set without a credential allowlist.\",\"severity\":\"high\",\"target\":\"identity_audit/agents.json\",\"line\":18,\"evidence\":\"\",\"remediation\":\"Give the subagent its own scoped credentials, or pass only an explicit allowlist of the credentials it requires.\",\"cwe\":[\"CWE-250\",\"CWE-269\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-nhi005\",\"metadata\":{}}",
+      "expect": [
+        100789
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_NHI005_SubagentInheritsParentCredentials",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_NHI005_SubagentInheritsParentCredentials\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100789
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Payment Flow Has No Spending Limit",
+      "log": "{\"rule_id\":\"PAY001\",\"scanner\":\"agent_payments\",\"title\":\"Agent Payment Flow Has No Spending Limit\",\"message\":\"Agent payment flow has no effective spending limit or per-call maximum.\",\"severity\":\"medium\",\"target\":\"agent_payments/.mcp.json\",\"line\":3,\"evidence\":\"\",\"remediation\":\"Set a finite per-call maximum and a cumulative spending budget before enabling paid tool calls.\",\"cwe\":[\"CWE-770\"],\"owasp_agentic\":[\"ASI02\",\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pay001\",\"metadata\":{}}",
+      "expect": [
+        100790
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PAY001_PaymentNoSpendingLimit",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PAY001_PaymentNoSpendingLimit\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100790
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Payments Bypass Human Approval",
+      "log": "{\"rule_id\":\"PAY002\",\"scanner\":\"agent_payments\",\"title\":\"Agent Payments Bypass Human Approval\",\"message\":\"Agent payments are configured to bypass human approval.\",\"severity\":\"high\",\"target\":\"agent_payments/.mcp.json\",\"line\":9,\"evidence\":\"\",\"remediation\":\"Require explicit human approval before making payments, or enforce a reviewed approval policy outside the model context.\",\"cwe\":[\"CWE-863\"],\"owasp_agentic\":[\"ASI02\",\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pay002\",\"metadata\":{}}",
+      "expect": [
+        100791
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PAY002_PaymentApprovalBypass",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PAY002_PaymentApprovalBypass\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100791
+      ],
+      "reject": []
+    },
+    {
+      "name": "Payment Signing Secret Exposed to Agent Context",
+      "log": "{\"rule_id\":\"PAY003\",\"scanner\":\"agent_payments\",\"title\":\"Payment Signing Secret Exposed to Agent Context\",\"message\":\"A payment or wallet signing secret is exposed to the agent or tool context.\",\"severity\":\"high\",\"target\":\"agent_payments/client.py\",\"line\":6,\"evidence\":\"\",\"remediation\":\"Move signing to an isolated service that returns only approved signatures, remove the secret from agent context, and rotate any exposed key.\",\"cwe\":[\"CWE-522\"],\"owasp_agentic\":[\"ASI03\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pay003\",\"metadata\":{}}",
+      "expect": [
+        100792
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PAY003_PaymentSigningSecretExposure",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PAY003_PaymentSigningSecretExposure\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100792
+      ],
+      "reject": []
+    },
+    {
+      "name": "Payment Recipient Is Not Pinned",
+      "log": "{\"rule_id\":\"PAY004\",\"scanner\":\"agent_payments\",\"title\":\"Payment Recipient Is Not Pinned\",\"message\":\"Payment recipient comes from untrusted or unrestricted content without a recipient allowlist.\",\"severity\":\"high\",\"target\":\"agent_payments/client.py\",\"line\":6,\"evidence\":\"\",\"remediation\":\"Use a configured recipient or verify the recipient against a trusted allowlist before authorizing payment.\",\"cwe\":[\"CWE-20\"],\"owasp_agentic\":[\"ASI01\",\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pay004\",\"metadata\":{}}",
+      "expect": [
+        100793
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PAY004_PaymentUnpinnedRecipient",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PAY004_PaymentUnpinnedRecipient\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100793
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Payments Lack Network or Asset Restrictions",
+      "log": "{\"rule_id\":\"PAY005\",\"scanner\":\"agent_payments\",\"title\":\"Agent Payments Lack Network or Asset Restrictions\",\"message\":\"Agent payment flow has no effective network allowlist or asset allowlist.\",\"severity\":\"medium\",\"target\":\"agent_payments/.mcp.json\",\"line\":3,\"evidence\":\"\",\"remediation\":\"Declare explicit allowed networks and allowed assets, and reject payments outside those lists.\",\"cwe\":[\"CWE-863\"],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pay005\",\"metadata\":{}}",
+      "expect": [
+        100794
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PAY005_PaymentUnrestrictedNetworkAsset",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PAY005_PaymentUnrestrictedNetworkAsset\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100794
+      ],
+      "reject": []
+    },
+    {
+      "name": "Repeated Identical Paid Tool Calls",
+      "log": "{\"rule_id\":\"PAY006\",\"scanner\":\"agent_payments\",\"title\":\"Repeated Identical Paid Tool Calls\",\"message\":\"Recorded agent trace contains 2 identical paid tool calls in the same session.\",\"severity\":\"low\",\"target\":\"agent_payments/agent_trace.jsonl\",\"line\":2,\"evidence\":\"\",\"remediation\":\"Reuse previous results where appropriate, cache paid responses, or use idempotency controls to avoid duplicate charges.\",\"cwe\":[],\"owasp_agentic\":[\"ASI02\"],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-pay006\",\"metadata\":{}}",
+      "expect": [
+        100795
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_PAY006_PaymentRepeatedPaidCalls",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_PAY006_PaymentRepeatedPaidCalls\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100795
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -2219,6 +2555,153 @@
       "log": "{\"schema\":\"remmap.middleware.audit.v1\",\"timestamp\":\"2027-01-01T15:28:30.012Z\",\"tool_name\":\"server_launch\",\"server_name\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\",\"verdict\":\"allow\",\"mode\":\"enforce\",\"reason\":\"No policy violations or security findings.\",\"policy_rule\":\"\",\"latency_ms\":0.004,\"finding_count\":0,\"max_severity\":null,\"findings\":[],\"redacted_excerpt\":\"\",\"metadata\":{\"tool\":\"server_launch\",\"server\":\"docs\",\"framework\":\"mcp\",\"phase\":\"input\"}}",
       "reject": [
         100774
+      ]
+    },
+    {
+      "name": "Instruction-Like Content in Stored Memory benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100775
+      ]
+    },
+    {
+      "name": "Memory Entry Has No Provenance benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100776
+      ]
+    },
+    {
+      "name": "Unverified Memory Entry benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100777
+      ]
+    },
+    {
+      "name": "Stale or Expired Memory Entry benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100778
+      ]
+    },
+    {
+      "name": "Memory Retention Is Missing or Unbounded benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100779
+      ]
+    },
+    {
+      "name": "Shared Memory Has No Isolation Boundary benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100780
+      ]
+    },
+    {
+      "name": "Retrieved Content Persisted Without Review benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100781
+      ]
+    },
+    {
+      "name": "Agent With Destructive Tools Has No Kill Switch benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100782
+      ]
+    },
+    {
+      "name": "Agent With Destructive Tools Has No Circuit Breaker benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100783
+      ]
+    },
+    {
+      "name": "Destructive Agent Tool Does Not Require Approval benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100784
+      ]
+    },
+    {
+      "name": "Shared Service Credential Across Agents or MCP Servers benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100785
+      ]
+    },
+    {
+      "name": "Agent Token Delegation Without Audience or Scope Restriction benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100786
+      ]
+    },
+    {
+      "name": "Non-Expiring or Long-Lived Agent Token benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100787
+      ]
+    },
+    {
+      "name": "Claimed Agent Identity Has No Verifiable Signature benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100788
+      ]
+    },
+    {
+      "name": "Subagent Inherits Full Parent Credentials benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100789
+      ]
+    },
+    {
+      "name": "Agent Payment Flow Has No Spending Limit benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100790
+      ]
+    },
+    {
+      "name": "Agent Payments Bypass Human Approval benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100791
+      ]
+    },
+    {
+      "name": "Payment Signing Secret Exposed to Agent Context benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100792
+      ]
+    },
+    {
+      "name": "Payment Recipient Is Not Pinned benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100793
+      ]
+    },
+    {
+      "name": "Agent Payments Lack Network or Asset Restrictions benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100794
+      ]
+    },
+    {
+      "name": "Repeated Identical Paid Tool Calls benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100795
       ]
     }
   ],
