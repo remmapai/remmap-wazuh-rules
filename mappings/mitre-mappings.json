@@ -3065,6 +3065,75 @@
           "url": "https://attack.mitre.org/techniques/T1565/001/"
         }
       ]
+    },
+    {
+      "detection": "100821",
+      "title": "RemMap: MCP Tool-List Drift Detected (Unexpected Tool Added or Removed) (MMON003).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0109",
+          "name": "AI Supply Chain Rug Pull",
+          "url": "https://atlas.mitre.org/techniques/AML.T0109"
+        },
+        {
+          "id": "AML.T0010.005",
+          "name": "AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0010.005"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1195.002",
+          "name": "Compromise Software Supply Chain",
+          "url": "https://attack.mitre.org/techniques/T1195/002/"
+        }
+      ]
+    },
+    {
+      "detection": "100822",
+      "title": "RemMap: MCP Tool Definition or Schema Mutated (Rug-Pull Risk) (MMON004).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0109",
+          "name": "AI Supply Chain Rug Pull",
+          "url": "https://atlas.mitre.org/techniques/AML.T0109"
+        },
+        {
+          "id": "AML.T0011.002",
+          "name": "Poisoned AI Agent Tool",
+          "url": "https://atlas.mitre.org/techniques/AML.T0011.002"
+        },
+        {
+          "id": "AML.T0110",
+          "name": "AI Agent Tool Poisoning",
+          "url": "https://atlas.mitre.org/techniques/AML.T0110"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1195.002",
+          "name": "Compromise Software Supply Chain",
+          "url": "https://attack.mitre.org/techniques/T1195/002/"
+        }
+      ]
+    },
+    {
+      "detection": "100823",
+      "title": "RemMap: MCP Tool Lockfile Missing, Invalid, or Unverifiable (MMON007).",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0154",
+          "name": "Tamper with AI Agent Monitoring",
+          "url": "https://atlas.mitre.org/techniques/AML.T0154"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1565/001/"
+        }
+      ]
     }
   ]
 }

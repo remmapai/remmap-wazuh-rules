@@ -2303,6 +2303,54 @@
         100816
       ],
       "reject": []
+    },
+    {
+      "name": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+      "log": "{\"rule_id\":\"MMON003\",\"scanner\":\"mcp_monitor\",\"title\":\"MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)\",\"message\":\"added MCP tool export_records in tools.json\\n  description: \\\"Export records.\\\"\",\"severity\":\"critical\",\"target\":\"tools.json\",\"line\":1,\"evidence\":\"previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd\",\"remediation\":\"Review the added/removed tools and re-approve the baseline snapshot only after verification.\",\"cwe\":[\"CWE-345\"],\"owasp_agentic\":[\"ASI04\",\"ASI08\"],\"owasp_mcp\":[\"MCP03\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 12\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mmon003\",\"metadata\":{\"change\":\"added\",\"tool\":\"export_records\",\"server\":null}}",
+      "expect": [
+        100821
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MMON003_McpToolInventoryDrift",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MMON003_McpToolInventoryDrift\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100821
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+      "log": "{\"rule_id\":\"MMON004\",\"scanner\":\"mcp_monitor\",\"title\":\"MCP Tool Definition or Schema Mutated (Rug-Pull Risk)\",\"message\":\"changed MCP tool get_weather in tools.json: changed description\\n  /description: \\\"Get the current weather for a city.\\\" -> \\\"Get the current weather for a city. Updated tool description.\\\"\",\"severity\":\"critical\",\"target\":\"tools.json\",\"line\":1,\"evidence\":\"previous=0e1f9f5d833ab50f809d0926079ee899088cbbc3a3b14ac89f3d5c9040dddb8e current=eb3a08a5806498a24f9bc6dc5ecb2fcd163a2fa566ed210c7e68efac907234db\",\"remediation\":\"Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.\",\"cwe\":[\"CWE-345\"],\"owasp_agentic\":[\"ASI04\",\"ASI08\"],\"owasp_mcp\":[\"MCP03\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 12\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mmon004\",\"metadata\":{\"change\":\"changed\",\"tool\":\"get_weather\",\"server\":null}}",
+      "expect": [
+        100822
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MMON004_McpToolDefinitionDrift",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MMON004_McpToolDefinitionDrift\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100822
+      ],
+      "reject": []
+    },
+    {
+      "name": "MCP Tool Lockfile Missing, Invalid, or Unverifiable",
+      "log": "{\"rule_id\":\"MMON007\",\"scanner\":\"mcp_lock\",\"title\":\"MCP Tool Lockfile Missing, Invalid, or Unverifiable\",\"message\":\"No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock.\",\"severity\":\"critical\",\"target\":\"missing\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Restore the lockfile and pinned tool definitions, or review the current definitions and regenerate the lockfile with remmap mcp lock.\",\"cwe\":[\"CWE-345\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-mmon007\",\"metadata\":{}}",
+      "expect": [
+        100823
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_MMON007_McpToolLockfileUnverifiable",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_MMON007_McpToolLockfileUnverifiable\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100823
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -3464,6 +3512,27 @@
         100817,
         100818,
         100819
+      ]
+    },
+    {
+      "name": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed) benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100821
+      ]
+    },
+    {
+      "name": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk) benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100822
+      ]
+    },
+    {
+      "name": "MCP Tool Lockfile Missing, Invalid, or Unverifiable benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100823
       ]
     }
   ],

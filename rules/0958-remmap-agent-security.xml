@@ -1,6 +1,6 @@
 <group name="remmap,ai_agent,mcp,agent_security,">
   <rule id="100700" level="0">
-    <regex type="pcre2">^(?![{][ \t\r\n]*"version"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"mode"[ \t\r\n]*:[ \t\r\n]*"regression",[ \t\r\n]*"source"[ \t\r\n]*:[ \t\r\n]*"(?:saved-originals|replacement-recordings)",)(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges)\b|"scanner"\s*:\s*\{\s*"vendor"\s*:\s*"RemMap"|RemMap::Agent_(?:TRC|RTM)[0-9]{3}_[A-Za-z0-9_]*|"schema"[ \t]*:[ \t]*"remmap[.]middleware[.]audit[.]v1"|RemMap::Agent_(?:AGP|MW)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MEM|GRD|NHI|PAY)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:PBH)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MCP|MDL)[0-9]{3}_|RemMap::Agent_(?:(?:GWY|PLG)[0-9]{3}|CVE_2026_)[A-Za-z0-9_]*|"(?:checkpoint_policy|tool_approval)"\s*:|"process"\s*:\s*\{[^{}]*"command_line"\s*:\s*"[^"]{0,4096}?(?:allow_dangerous_deserialization=True|JsonPlusSerializer|--permission-mode|VLLM_ALLOW_RUNTIME_LORA_UPDATING|VLLM_SERVER_DEV_MODE|VLLM_ALLOW_INSECURE_SERIALIZATION|trust-request-chat-template|trust_request_chat_template)))|^(?![{][ \t\r\n]*"version"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"mode"[ \t\r\n]*:[ \t\r\n]*"regression",[ \t\r\n]*"source"[ \t\r\n]*:[ \t\r\n]*"(?:saved-originals|replacement-recordings)",)(?!.*"baselined"\s*:\s*true)(?=.*(?:"mode"[ \t]*:[ \t]*"regression"|RemMap::Agent_(?:REG001|CVE_2026_(?:163973|163756|163791))_[A-Za-z0-9_]*))</regex>
+    <regex type="pcre2">^(?![{][ \t\r\n]*"version"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"mode"[ \t\r\n]*:[ \t\r\n]*"regression",[ \t\r\n]*"source"[ \t\r\n]*:[ \t\r\n]*"(?:saved-originals|replacement-recordings)",)(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges)\b|"scanner"\s*:\s*\{\s*"vendor"\s*:\s*"RemMap"|RemMap::Agent_(?:TRC|RTM)[0-9]{3}_[A-Za-z0-9_]*|"schema"[ \t]*:[ \t]*"remmap[.]middleware[.]audit[.]v1"|RemMap::Agent_(?:AGP|MW)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MEM|GRD|NHI|PAY)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:PBH)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MCP|MDL)[0-9]{3}_|RemMap::Agent_(?:(?:GWY|PLG)[0-9]{3}|CVE_2026_)[A-Za-z0-9_]*|"(?:checkpoint_policy|tool_approval)"\s*:|"process"\s*:\s*\{[^{}]*"command_line"\s*:\s*"[^"]{0,4096}?(?:allow_dangerous_deserialization=True|JsonPlusSerializer|--permission-mode|VLLM_ALLOW_RUNTIME_LORA_UPDATING|VLLM_SERVER_DEV_MODE|VLLM_ALLOW_INSECURE_SERIALIZATION|trust-request-chat-template|trust_request_chat_template)))|^(?![{][ \t\r\n]*"version"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"mode"[ \t\r\n]*:[ \t\r\n]*"regression",[ \t\r\n]*"source"[ \t\r\n]*:[ \t\r\n]*"(?:saved-originals|replacement-recordings)",)(?!.*"baselined"\s*:\s*true)(?=.*(?:"mode"[ \t]*:[ \t]*"regression"|RemMap::Agent_(?:MMON(?:003|004|007)|REG001|CVE_2026_(?:163973|163756|163791))_[A-Za-z0-9_]*))</regex>
     <description>RemMap: Agent security finding or corresponding Zeek notice received.</description>
   </rule>
   <rule id="100820" level="0">
@@ -914,5 +914,29 @@
     <mitre><id>T1565.001</id></mitre>
     <info type="link">https://nvd.nist.gov/vuln/detail/CVE-2026-163791</info>
     <group>mitre_atlas_aml_t0053,</group>
+  </rule>
+  <rule id="100821" level="12">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MMON003)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MMON003)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MMON003")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MMON003")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MMON003)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MMON003)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MMON003_McpToolInventoryDrift(?:$|[\t"])</regex>
+    <description>RemMap: MCP Tool-List Drift Detected (Unexpected Tool Added or Removed) (MMON003).</description>
+    <mitre><id>T1195.002</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mmon003</info>
+    <group>mitre_atlas_aml_t0109,mitre_atlas_aml_t0010_005,</group>
+  </rule>
+  <rule id="100822" level="12">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MMON004)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MMON004)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MMON004")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MMON004")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MMON004)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MMON004)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MMON004_McpToolDefinitionDrift(?:$|[\t"])</regex>
+    <description>RemMap: MCP Tool Definition or Schema Mutated (Rug-Pull Risk) (MMON004).</description>
+    <mitre><id>T1195.002</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mmon004</info>
+    <group>mitre_atlas_aml_t0109,mitre_atlas_aml_t0011_002,mitre_atlas_aml_t0110,</group>
+  </rule>
+  <rule id="100823" level="12">
+    <if_sid>100700</if_sid>
+    <regex type="pcre2">(^(?=.*"rule_id"[ \t]*:[ \t]*"(MMON007)")(?=.*"help_uri"[ \t]*:[ \t]*"https://remmap[.]com/tools\#rule-[^"]*"))|(^(?=.*"rule_id"[ \t]*:[ \t]*"(MMON007)")(?=.*"scanner_vendor"[ \t]*:[ \t]*"(RemMap)"))|(^(?=.*"analytic"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MMON007")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"finding_info"[ \t]*:[ \t]*\{[^{}]*"uid"[ \t]*:[ \t]*"MMON007")(?=.*"vendor_name"[ \t]*:[ \t]*"RemMap"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MMON007)")(?=.*"event"[ \t]*:[ \t]*\{[^{}]*"module"[ \t]*:[ \t]*"(remmap|remmap[.]watch)"))|(^(?=.*"rule"[ \t]*:[ \t]*\{[^{}]*"id"[ \t]*:[ \t]*"(MMON007)")(?=.*"vendor"[ \t]*:[ \t]*"RemMap"))|(?:^|[\t"])RemMap::Agent_MMON007_McpToolLockfileUnverifiable(?:$|[\t"])</regex>
+    <description>RemMap: MCP Tool Lockfile Missing, Invalid, or Unverifiable (MMON007).</description>
+    <mitre><id>T1565.001</id></mitre>
+    <info type="link">https://remmap.com/tools#rule-mmon007</info>
+    <group>mitre_atlas_aml_t0154,</group>
   </rule>
 </group>
