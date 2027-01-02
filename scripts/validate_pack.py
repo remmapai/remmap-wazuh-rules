@@ -14,7 +14,7 @@ RULES_DIR = ROOT / "rules"
 DECODERS_DIR = ROOT / "decoders"
 MISP_DIR = ROOT / "misp"
 
-OPTIMIZATION_RULE_IDS = {100745}
+OPTIMIZATION_RULE_IDS = {100745, 100842, 100843, 100844, 100845, 100846, 100847, 100848, 100849, 100850, 100851}
 MITRE_RE = re.compile(r"^T\d{4}(?:\.\d{3})?$")
 UUID_V4_RE = re.compile(
     r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",

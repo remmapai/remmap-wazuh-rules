@@ -2351,6 +2351,454 @@
         100823
       ],
       "reject": []
+    },
+    {
+      "name": "Agent Uses Tool Outside Learned Behavior",
+      "log": "{\"rule_id\":\"BHV001\",\"scanner\":\"behavior_baseline\",\"title\":\"Agent Uses Tool Outside Learned Behavior\",\"message\":\"Tool 'delete_file' uses a tool absent from the learned behavior baseline (1 call; first at event 1; baseline of 5 sessions).\",\"severity\":\"medium\",\"target\":\"deviating.jsonl\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Review the session and its inputs. If the tool use is authorized, update the behavior baseline from reviewed reference traces.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-bhv001\",\"metadata\":{\"call_count\":1,\"first_event\":1,\"baseline_sessions\":5}}",
+      "expect": [
+        100824
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_BHV001_BehaviorUnexpectedTool",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_BHV001_BehaviorUnexpectedTool\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100824
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Contacts Destination Outside Learned Behavior",
+      "log": "{\"rule_id\":\"BHV002\",\"scanner\":\"behavior_baseline\",\"title\":\"Agent Contacts Destination Outside Learned Behavior\",\"message\":\"Tool 'fetch_page' contacts a destination absent from this tool's learned behavior (1 call; first at event 2; baseline of 5 sessions).\",\"severity\":\"medium\",\"target\":\"deviating.jsonl\",\"line\":2,\"evidence\":\"\",\"remediation\":\"Verify the destination and the input that led to the call. Include authorized destinations only by relearning from reviewed traces.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-bhv002\",\"metadata\":{\"call_count\":1,\"first_event\":2,\"baseline_sessions\":5}}",
+      "expect": [
+        100825
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_BHV002_BehaviorUnexpectedDestination",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_BHV002_BehaviorUnexpectedDestination\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100825
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Write Action Outside Learned Behavior",
+      "log": "{\"rule_id\":\"BHV003\",\"scanner\":\"behavior_baseline\",\"title\":\"Agent Write Action Outside Learned Behavior\",\"message\":\"Tool 'read_file' records a write action that this tool did not perform in reference sessions (1 call; first at event 4; baseline of 5 sessions).\",\"severity\":\"medium\",\"target\":\"deviating.jsonl\",\"line\":4,\"evidence\":\"\",\"remediation\":\"Review the recorded change and require approval before allowing the agent to perform new write actions.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-bhv003\",\"metadata\":{\"call_count\":1,\"first_event\":4,\"baseline_sessions\":5}}",
+      "expect": [
+        100826
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_BHV003_BehaviorUnexpectedWrite",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_BHV003_BehaviorUnexpectedWrite\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100826
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Session Exceeds Learned Tool-Call Volume",
+      "log": "{\"rule_id\":\"BHV004\",\"scanner\":\"behavior_baseline\",\"title\":\"Agent Session Exceeds Learned Tool-Call Volume\",\"message\":\"Agent session records 22 tool calls; learned limit is 20 (maximum 2 across 5 reference sessions).\",\"severity\":\"low\",\"target\":\"deviating.jsonl\",\"line\":21,\"evidence\":\"\",\"remediation\":\"Check the session for unexpected repetition or diverted activity and apply tool-call limits where appropriate.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-bhv004\",\"metadata\":{\"call_count\":22,\"call_limit\":20,\"baseline_sessions\":5}}",
+      "expect": [
+        100827
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_BHV004_BehaviorExcessiveToolCalls",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_BHV004_BehaviorExcessiveToolCalls\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100827
+      ],
+      "reject": []
+    },
+    {
+      "name": "Missing or Unsafe Semantic Cache Similarity Threshold",
+      "log": "{\"rule_id\":\"SMC002\",\"scanner\":\"semantic_cache\",\"title\":\"Missing or Unsafe Semantic Cache Similarity Threshold\",\"message\":\"Semantic cache does not declare an explicit similarity threshold.\",\"severity\":\"medium\",\"target\":\"gateway.json\",\"line\":2,\"evidence\":\"Semantic cache does not declare an explicit similarity threshold.\",\"remediation\":\"Declare a similarity threshold of at least 0.85 and at most 1.0, or a distance threshold no greater than 0.15, and validate it against representative requests.\",\"cwe\":[\"CWE-1188\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-smc002\",\"metadata\":{}}",
+      "expect": [
+        100828
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SMC002_SemanticCacheUnsafeThreshold",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SMC002_SemanticCacheUnsafeThreshold\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100828
+      ],
+      "reject": []
+    },
+    {
+      "name": "LLM Cache Key Missing Context or Isolation Scope",
+      "log": "{\"rule_id\":\"SMC003\",\"scanner\":\"semantic_cache\",\"title\":\"LLM Cache Key Missing Context or Isolation Scope\",\"message\":\"LLM cache key does not include: model, system prompt, tool set, tenant, user.\",\"severity\":\"high\",\"target\":\"gateway.json\",\"line\":2,\"evidence\":\"LLM cache key does not include: model, system prompt, tool set, tenant, user.\",\"remediation\":\"Include the model, system prompt, tool set, tenant, and user or authorization scope in every cache key. Omit tenant and user isolation only for explicitly public content.\",\"cwe\":[\"CWE-524\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-smc003\",\"metadata\":{\"missing_components\":[\"model\",\"system prompt\",\"tool set\",\"tenant\",\"user\"]}}",
+      "expect": [
+        100829
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SMC003_CacheMissingIsolation",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SMC003_CacheMissingIsolation\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100829
+      ],
+      "reject": []
+    },
+    {
+      "name": "LLM Response Cache Without Expiration or Invalidation",
+      "log": "{\"rule_id\":\"SMC004\",\"scanner\":\"semantic_cache\",\"title\":\"LLM Response Cache Without Expiration or Invalidation\",\"message\":\"LLM response cache has no finite TTL or invalidation policy.\",\"severity\":\"medium\",\"target\":\"app.py\",\"line\":3,\"evidence\":\"LLM response cache has no finite TTL or invalidation policy.\",\"remediation\":\"Set a finite positive TTL or invalidate cached responses when the underlying data, prompts, models, or permissions change.\",\"cwe\":[\"CWE-1188\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-smc004\",\"metadata\":{}}",
+      "expect": [
+        100830
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SMC004_CacheMissingExpiration",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SMC004_CacheMissingExpiration\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100830
+      ],
+      "reject": []
+    },
+    {
+      "name": "Secrets Stored in LLM Response Cache",
+      "log": "{\"rule_id\":\"SMC005\",\"scanner\":\"semantic_cache\",\"title\":\"Secrets Stored in LLM Response Cache\",\"message\":\"LLM response cache explicitly permits caching sensitive responses without secret filtering.\",\"severity\":\"high\",\"target\":\"gateway.json\",\"line\":2,\"evidence\":\"LLM response cache explicitly permits caching sensitive responses without secret filtering.\",\"remediation\":\"Redact credentials before caching and do not store responses that contain secrets. Remove any existing entries that contain sensitive data.\",\"cwe\":[\"CWE-532\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-smc005\",\"metadata\":{}}",
+      "expect": [
+        100831
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SMC005_CacheStoresSecrets",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SMC005_CacheStoresSecrets\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100831
+      ],
+      "reject": []
+    },
+    {
+      "name": "Tool Side Effects Stored in LLM Response Cache",
+      "log": "{\"rule_id\":\"SMC006\",\"scanner\":\"semantic_cache\",\"title\":\"Tool Side Effects Stored in LLM Response Cache\",\"message\":\"LLM response cache is configured to cache tool calls or actions with side effects.\",\"severity\":\"high\",\"target\":\"gateway.json\",\"line\":2,\"evidence\":\"LLM response cache is configured to cache tool calls or actions with side effects.\",\"remediation\":\"Bypass response caching for tool calls and actions that send, create, update, delete, or otherwise change external state.\",\"cwe\":[\"CWE-524\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-smc006\",\"metadata\":{}}",
+      "expect": [
+        100832
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SMC006_CacheToolSideEffects",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SMC006_CacheToolSideEffects\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100832
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Handoff or Shared Task Missing Signature",
+      "log": "{\"rule_id\":\"HND001\",\"scanner\":\"signed_handoffs\",\"title\":\"Agent Handoff or Shared Task Missing Signature\",\"message\":\"Agent handoff, delegation, or shared task record has no signature or keyed integrity field.\",\"severity\":\"high\",\"target\":\"app.py\",\"line\":2,\"evidence\":\"Agent handoff, delegation, or shared task record has no signature or keyed integrity field.\",\"remediation\":\"Sign the complete message or record with a digital signature or an HMAC, and require the receiver to verify it.\",\"cwe\":[\"CWE-345\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-hnd001\",\"metadata\":{}}",
+      "expect": [
+        100833
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_HND001_HandoffMissingSignature",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_HND001_HandoffMissingSignature\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100833
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unverified or Insecure Agent Handoff Signature",
+      "log": "{\"rule_id\":\"HND002\",\"scanner\":\"signed_handoffs\",\"title\":\"Unverified or Insecure Agent Handoff Signature\",\"message\":\"Agent handoff receiver has no visible signature verification.\",\"severity\":\"high\",\"target\":\"app.py\",\"line\":5,\"evidence\":\"Agent handoff receiver has no visible signature verification.\",\"remediation\":\"Require verification with an allowlist of secure algorithms and load signing keys from an environment variable or secret manager.\",\"cwe\":[\"CWE-347\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-hnd002\",\"metadata\":{}}",
+      "expect": [
+        100834
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_HND002_HandoffUnverifiedSignature",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_HND002_HandoffUnverifiedSignature\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100834
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Handoff Missing Replay Protection",
+      "log": "{\"rule_id\":\"HND003\",\"scanner\":\"signed_handoffs\",\"title\":\"Agent Handoff Missing Replay Protection\",\"message\":\"Agent handoff receiver has no visible replay check.\",\"severity\":\"medium\",\"target\":\"app.py\",\"line\":5,\"evidence\":\"Agent handoff receiver has no visible replay check.\",\"remediation\":\"Include a unique nonce or sequence number and an expiration time in the signed content, store seen nonces, and reject expired or repeated messages.\",\"cwe\":[\"CWE-294\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-hnd003\",\"metadata\":{}}",
+      "expect": [
+        100835
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_HND003_HandoffMissingReplayProtection",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_HND003_HandoffMissingReplayProtection\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100835
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Audit Log or Ledger Without Hash Chaining",
+      "log": "{\"rule_id\":\"HND004\",\"scanner\":\"signed_handoffs\",\"title\":\"Agent Audit Log or Ledger Without Hash Chaining\",\"message\":\"Agent audit log or ledger appends records without visible hash chaining.\",\"severity\":\"medium\",\"target\":\"app.py\",\"line\":13,\"evidence\":\"Agent audit log or ledger appends records without visible hash chaining.\",\"remediation\":\"Append records with a sequence number, the previous record hash, and a hash of the current record; keep a trusted final hash separately or authenticate the chain with an HMAC.\",\"cwe\":[\"CWE-778\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-hnd004\",\"metadata\":{}}",
+      "expect": [
+        100836
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_HND004_HandoffAuditLogWithoutChain",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_HND004_HandoffAuditLogWithoutChain\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100836
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Memory or Handoff Store Writable by Any Agent",
+      "log": "{\"rule_id\":\"HND005\",\"scanner\":\"signed_handoffs\",\"title\":\"Agent Memory or Handoff Store Writable by Any Agent\",\"message\":\"Agent memory or handoff store is made writable by everyone.\",\"severity\":\"high\",\"target\":\"app.py\",\"line\":18,\"evidence\":\"Agent memory or handoff store is made writable by everyone.\",\"remediation\":\"Restrict writes to named agents and use owner-only file permissions.\",\"cwe\":[\"CWE-732\"],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-hnd005\",\"metadata\":{}}",
+      "expect": [
+        100837
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_HND005_SharedAgentStoreUnrestrictedWrite",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_HND005_SharedAgentStoreUnrestrictedWrite\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100837
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unreviewed Agent Self-Modification",
+      "log": "{\"rule_id\":\"SLF001\",\"scanner\":\"self_improvement\",\"title\":\"Unreviewed Agent Self-Modification\",\"message\":\"An agent can apply changes to its own prompts, skills, tools, policies, or code without independent review.\",\"severity\":\"high\",\"target\":\"agent.json\",\"line\":4,\"evidence\":\"\",\"remediation\":\"Save proposed changes separately and require approval from a human or an independent reviewer before applying them.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-slf001\",\"metadata\":{}}",
+      "expect": [
+        100838
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SLF001_UnreviewedAgentSelfModification",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SLF001_UnreviewedAgentSelfModification\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100838
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unbounded Agent Self-Improvement Loop",
+      "log": "{\"rule_id\":\"SLF002\",\"scanner\":\"self_improvement\",\"title\":\"Unbounded Agent Self-Improvement Loop\",\"message\":\"An agent self-improvement loop has no finite iteration, time, token, or cost limit.\",\"severity\":\"medium\",\"target\":\"agent.json\",\"line\":2,\"evidence\":\"\",\"remediation\":\"Set a finite positive iteration or generation limit and a token, time, or cost budget for each self-improvement process.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-slf002\",\"metadata\":{}}",
+      "expect": [
+        100839
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SLF002_UnboundedAgentSelfImprovement",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SLF002_UnboundedAgentSelfImprovement\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100839
+      ],
+      "reject": []
+    },
+    {
+      "name": "Agent Can Grant Itself Permissions",
+      "log": "{\"rule_id\":\"SLF003\",\"scanner\":\"self_improvement\",\"title\":\"Agent Can Grant Itself Permissions\",\"message\":\"An agent can grant itself additional permissions or disable its own controls without independent approval.\",\"severity\":\"high\",\"target\":\"agent.json\",\"line\":6,\"evidence\":\"\",\"remediation\":\"Keep permissions and safeguard settings outside the agent's control and require an independent administrator to approve changes.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-slf003\",\"metadata\":{}}",
+      "expect": [
+        100840
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SLF003_SelfGrantedPermissions",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SLF003_SelfGrantedPermissions\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100840
+      ],
+      "reject": []
+    },
+    {
+      "name": "Automatic Merge of Self-Generated Agent Changes",
+      "log": "{\"rule_id\":\"SLF004\",\"scanner\":\"self_improvement\",\"title\":\"Automatic Merge of Self-Generated Agent Changes\",\"message\":\"Self-generated agent changes can be merged automatically without independent review.\",\"severity\":\"high\",\"target\":\"agent.json\",\"line\":7,\"evidence\":\"\",\"remediation\":\"Open a pull request for self-generated changes and require independent approval before merging.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-slf004\",\"metadata\":{}}",
+      "expect": [
+        100841
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_SLF004_AutomaticMergeAgentChanges",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_SLF004_AutomaticMergeAgentChanges\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100841
+      ],
+      "reject": []
+    },
+    {
+      "name": "Independent Agent Tool Calls Executed Serially",
+      "log": "{\"rule_id\":\"TRJ001\",\"scanner\":\"trajectory_analysis\",\"title\":\"Independent Agent Tool Calls Executed Serially\",\"message\":\"Independent tool calls ran serially; parallel execution could save an estimated 2000 ms.\",\"severity\":\"low\",\"target\":\"agent_trace.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Verify that the calls are independent and do not change shared state, then execute them concurrently with a bounded concurrency limit.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trj001\",\"metadata\":{\"trace_id\":\"parallel\",\"estimated_savings_ms\":2000.0,\"groups\":[{\"operations\":[\"tool:get_weather\",\"tool:get_schedule\",\"tool:get_location\"],\"calls\":3,\"recorded_ms\":3000.0,\"parallel_ms\":1000.0,\"estimated_savings_ms\":2000.0,\"basis\":\"declared parallel execution\"}]}}",
+      "expect": [
+        100842
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRJ001_SerialIndependentToolCalls",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRJ001_SerialIndependentToolCalls\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100842
+      ],
+      "reject": []
+    },
+    {
+      "name": "Cumulative Agent Latency Concentrated in One Operation",
+      "log": "{\"rule_id\":\"TRJ002\",\"scanner\":\"trajectory_analysis\",\"title\":\"Cumulative Agent Latency Concentrated in One Operation\",\"message\":\"tool:render_document accounts for 40000 ms (70%) of cumulative tool and model time across 4 calls.\",\"severity\":\"low\",\"target\":\"agent_trace.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Review the attributed tool or model, cache reusable results, reduce unnecessary calls, or move suitable work to a faster model or service.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trj002\",\"metadata\":{\"trace_id\":\"attribution\",\"operation\":\"tool:render_document\",\"exclusive_ms\":40000.0,\"share\":0.7042,\"calls\":4}}",
+      "expect": [
+        100843
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRJ002_ConcentratedAgentLatency",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRJ002_ConcentratedAgentLatency\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100843
+      ],
+      "reject": []
+    },
+    {
+      "name": "Repeated Agent Failures with a Shared Cause",
+      "log": "{\"rule_id\":\"TRJ003\",\"scanner\":\"trajectory_analysis\",\"title\":\"Repeated Agent Failures with a Shared Cause\",\"message\":\"3 failures classified as timeout share a root-cause group (8a34a466d1c4) across tool:alpha, tool:beta, tool:gamma.\",\"severity\":\"low\",\"target\":\"agent_trace.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Address the shared cause, such as request timeouts, provider rate limits, or input and output schemas, before rerunning affected operations.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trj003\",\"metadata\":{\"trace_id\":\"failures\",\"failure_class\":\"timeout\",\"group\":\"8a34a466d1c4\",\"basis\":\"normalized error\",\"count\":3,\"operations\":{\"tool:alpha\":1,\"tool:beta\":1,\"tool:gamma\":1}}}",
+      "expect": [
+        100844
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRJ003_RepeatedAgentFailures",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRJ003_RepeatedAgentFailures\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100844
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unhandled Tool Error Forwarded to a Model",
+      "log": "{\"rule_id\":\"TRJ004\",\"scanner\":\"trajectory_analysis\",\"title\":\"Unhandled Tool Error Forwarded to a Model\",\"message\":\"tool:load_record returned errors to a model 1 time(s) without a recorded handling or recovery step.\",\"severity\":\"low\",\"target\":\"agent_trace.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Handle tool errors before sending them to a model: sanitize the error, provide a bounded recovery instruction, use a fallback, or stop the run.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trj004\",\"metadata\":{\"trace_id\":\"feedback\",\"operation\":\"tool:load_record\",\"count\":1,\"traces\":1}}",
+      "expect": [
+        100845
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRJ004_ForwardedUnhandledToolError",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRJ004_ForwardedUnhandledToolError\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100845
+      ],
+      "reject": []
+    },
+    {
+      "name": "Tail Latency in Repeated Agent Operations",
+      "log": "{\"rule_id\":\"TRJ005\",\"scanner\":\"trajectory_analysis\",\"title\":\"Tail Latency in Repeated Agent Operations\",\"message\":\"model:compute_answer has a long latency tail: p50 100 ms, p95 6000 ms, with 2 of 10 calls at or above 2000 ms.\",\"severity\":\"low\",\"target\":\"agent_trace.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Investigate queueing, cold starts, input size, and provider variability for the affected operation; consider caching or a timeout appropriate to its latency distribution.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trj005\",\"metadata\":{\"trace_id\":\"tail\",\"operation\":\"model:compute_answer\",\"p50_ms\":100.0,\"p95_ms\":6000.0,\"tail_calls\":2,\"calls\":10}}",
+      "expect": [
+        100846
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRJ005_TailLatency",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRJ005_TailLatency\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100846
+      ],
+      "reject": []
+    },
+    {
+      "name": "Configured Agent Fallback Did Not Trigger",
+      "log": "{\"rule_id\":\"TRJ006\",\"scanner\":\"trajectory_analysis\",\"title\":\"Configured Agent Fallback Did Not Trigger\",\"message\":\"Configured fallback (backup_lookup) did not trigger after 1 failure(s) of tool:primary_lookup.\",\"severity\":\"low\",\"target\":\"agent_trace.json\",\"line\":1,\"evidence\":\"\",\"remediation\":\"Check fallback trigger conditions and error propagation, and verify with a recorded failure that the configured fallback runs.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-trj006\",\"metadata\":{\"trace_id\":\"fallback\",\"operation\":\"tool:primary_lookup\",\"fallback\":\"backup_lookup\",\"count\":1}}",
+      "expect": [
+        100847
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_TRJ006_FallbackNotTriggered",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_TRJ006_FallbackNotTriggered\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100847
+      ],
+      "reject": []
+    },
+    {
+      "name": "Full File Delivered After a Small Change",
+      "log": "{\"rule_id\":\"CTD001\",\"scanner\":\"context_delivery\",\"title\":\"Full File Delivered After a Small Change\",\"message\":\"File src/parser.py was delivered in full after a small change; a diff would suffice; estimated savings: 18619 characters.\",\"severity\":\"low\",\"target\":\"session.json\",\"line\":1,\"evidence\":\"19329 characters delivered; 18619 characters avoidable\",\"remediation\":\"Send a unified diff against the version already in the agent's context, or the changed line ranges.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-ctd001\",\"metadata\":{\"path\":\"src/parser.py\",\"deliveries\":1,\"delivered_chars\":19329,\"estimated_saved_chars\":18619,\"estimated_saved_tokens\":4654,\"recommendation\":\"Send a diff against the file content already in the agent's context.\"}}",
+      "expect": [
+        100848
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_CTD001_WholeFileAfterSmallChange",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_CTD001_WholeFileAfterSmallChange\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100848
+      ],
+      "reject": []
+    },
+    {
+      "name": "Unchanged File Repeatedly Delivered to Context",
+      "log": "{\"rule_id\":\"CTD002\",\"scanner\":\"context_delivery\",\"title\":\"Unchanged File Repeatedly Delivered to Context\",\"message\":\"File src/helper.py was delivered again in full without any change; estimated savings: 3110 characters.\",\"severity\":\"low\",\"target\":\"session.json\",\"line\":1,\"evidence\":\"3190 characters delivered; 3110 characters avoidable\",\"remediation\":\"Reuse the content already in context or return a short notice that the file has not changed.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-ctd002\",\"metadata\":{\"path\":\"src/helper.py\",\"deliveries\":1,\"delivered_chars\":3190,\"estimated_saved_chars\":3110,\"estimated_saved_tokens\":777,\"recommendation\":\"Reuse the file content already in context or return a short unchanged-file notice.\"}}",
+      "expect": [
+        100849
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_CTD002_RepeatedUnchangedFileContext",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_CTD002_RepeatedUnchangedFileContext\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100849
+      ],
+      "reject": []
+    },
+    {
+      "name": "Large File Delivered for a Localized Task",
+      "log": "{\"rule_id\":\"CTD003\",\"scanner\":\"context_delivery\",\"title\":\"Large File Delivered for a Localized Task\",\"message\":\"File src/parser.py was delivered in full although the recorded task used only a small region; estimated savings: 17639 characters.\",\"severity\":\"low\",\"target\":\"session.json\",\"line\":1,\"evidence\":\"19330 characters delivered; 17639 characters avoidable\",\"remediation\":\"Use a line-range or symbol read with limited surrounding context, and request the whole file only when the task needs it.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-ctd003\",\"metadata\":{\"path\":\"src/parser.py\",\"deliveries\":1,\"delivered_chars\":19330,\"estimated_saved_chars\":17639,\"estimated_saved_tokens\":4409,\"recommendation\":\"Read only the selected lines or the region surrounding the intended edit, with a small amount of surrounding context.\"}}",
+      "expect": [
+        100850
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_CTD003_LargeFileForLocalizedTask",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_CTD003_LargeFileForLocalizedTask\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100850
+      ],
+      "reject": []
+    },
+    {
+      "name": "Coding Agent Configured to Always Deliver Whole Files",
+      "log": "{\"rule_id\":\"CTD004\",\"scanner\":\"context_delivery\",\"title\":\"Coding Agent Configured to Always Deliver Whole Files\",\"message\":\"Coding agent context configuration always delivers whole files: after_edit, repeat_reads, default_read.\",\"severity\":\"low\",\"target\":\"session.json\",\"line\":1,\"evidence\":\"after_edit, repeat_reads, default_read\",\"remediation\":\"Configure the coding agent to deliver diffs after edits, reuse unchanged context, and read selected ranges with a bounded file size.\",\"cwe\":[],\"owasp_agentic\":[],\"owasp_mcp\":[],\"mitre_atlas\":[],\"eu_ai_act\":[],\"help_uri\":\"https://remmap.com/tools#rule-ctd004\",\"metadata\":{\"settings\":[\"after_edit\",\"repeat_reads\",\"default_read\"]}}",
+      "expect": [
+        100851
+      ],
+      "reject": []
+    },
+    {
+      "name": "Zeek Agent_CTD004_ConfiguredWholeFileContext",
+      "log": "{\"ts\":1766700000.123456,\"uid\":\"CTestRemMap\",\"note\":\"RemMap::Agent_CTD004_ConfiguredWholeFileContext\",\"msg\":\"RemMap agent security notice\"}",
+      "expect": [
+        100851
+      ],
+      "reject": []
     }
   ],
   "negative": [
@@ -3533,6 +3981,202 @@
       "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
       "reject": [
         100823
+      ]
+    },
+    {
+      "name": "Agent Uses Tool Outside Learned Behavior benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100824
+      ]
+    },
+    {
+      "name": "Agent Contacts Destination Outside Learned Behavior benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100825
+      ]
+    },
+    {
+      "name": "Agent Write Action Outside Learned Behavior benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100826
+      ]
+    },
+    {
+      "name": "Agent Session Exceeds Learned Tool-Call Volume benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100827
+      ]
+    },
+    {
+      "name": "Missing or Unsafe Semantic Cache Similarity Threshold benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100828
+      ]
+    },
+    {
+      "name": "LLM Cache Key Missing Context or Isolation Scope benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100829
+      ]
+    },
+    {
+      "name": "LLM Response Cache Without Expiration or Invalidation benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100830
+      ]
+    },
+    {
+      "name": "Secrets Stored in LLM Response Cache benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100831
+      ]
+    },
+    {
+      "name": "Tool Side Effects Stored in LLM Response Cache benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100832
+      ]
+    },
+    {
+      "name": "Agent Handoff or Shared Task Missing Signature benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100833
+      ]
+    },
+    {
+      "name": "Unverified or Insecure Agent Handoff Signature benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100834
+      ]
+    },
+    {
+      "name": "Agent Handoff Missing Replay Protection benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100835
+      ]
+    },
+    {
+      "name": "Agent Audit Log or Ledger Without Hash Chaining benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100836
+      ]
+    },
+    {
+      "name": "Agent Memory or Handoff Store Writable by Any Agent benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100837
+      ]
+    },
+    {
+      "name": "Unreviewed Agent Self-Modification benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100838
+      ]
+    },
+    {
+      "name": "Unbounded Agent Self-Improvement Loop benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100839
+      ]
+    },
+    {
+      "name": "Agent Can Grant Itself Permissions benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100840
+      ]
+    },
+    {
+      "name": "Automatic Merge of Self-Generated Agent Changes benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100841
+      ]
+    },
+    {
+      "name": "Independent Agent Tool Calls Executed Serially benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100842
+      ]
+    },
+    {
+      "name": "Cumulative Agent Latency Concentrated in One Operation benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100843
+      ]
+    },
+    {
+      "name": "Repeated Agent Failures with a Shared Cause benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100844
+      ]
+    },
+    {
+      "name": "Unhandled Tool Error Forwarded to a Model benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100845
+      ]
+    },
+    {
+      "name": "Tail Latency in Repeated Agent Operations benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100846
+      ]
+    },
+    {
+      "name": "Configured Agent Fallback Did Not Trigger benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100847
+      ]
+    },
+    {
+      "name": "Full File Delivered After a Small Change benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100848
+      ]
+    },
+    {
+      "name": "Unchanged File Repeatedly Delivered to Context benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100849
+      ]
+    },
+    {
+      "name": "Large File Delivered for a Localized Task benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100850
+      ]
+    },
+    {
+      "name": "Coding Agent Configured to Always Deliver Whole Files benign",
+      "log": "{\"rule_id\":\"MCP029\",\"scanner\":\"mcp\",\"title\":\"HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation\",\"message\":\"An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.\",\"severity\":\"high\",\"target\":\"agent.py\",\"line\":1,\"evidence\":\"\",\"remediation\":\"\",\"cwe\":[\"CWE-1327\",\"CWE-306\"],\"owasp_agentic\":[\"ASI02\",\"ASI04\"],\"owasp_mcp\":[\"MCP07\"],\"mitre_atlas\":[],\"eu_ai_act\":[\"Art. 14\",\"Art. 15\"],\"help_uri\":\"https://remmap.com/tools#rule-mcp029\",\"metadata\":{}}",
+      "reject": [
+        100851
       ]
     }
   ],

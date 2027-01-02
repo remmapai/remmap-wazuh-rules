@@ -132,15 +132,15 @@ class TestWazuhAndMispPack(unittest.TestCase):
             vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertEqual(len(self.rules), 212)
+        self.assertEqual(len(self.rules), 240)
         baseline = [rid for rid in self.rules if rid <= 100599]
         expanded = [rid for rid in self.rules if rid >= 100600]
         self.assertEqual(len(baseline), 36)
-        self.assertEqual(len(expanded), 176)
+        self.assertEqual(len(expanded), 204)
         for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
         for rid in expanded:
-            self.assertLessEqual(rid, 100823)
+            self.assertLessEqual(rid, 100851)
             self.assertGreaterEqual(rid, 100600)
 
     def test_wazuh_regex_size_limit(self) -> None:
@@ -531,6 +531,37 @@ class TestToolDriftFindings(unittest.TestCase):
         engine = Engine(vp.validate_rules())
         cases = json.loads((ROOT / "tests" / "fixtures" / "tool_drift_findings.json").read_text(encoding="utf-8"))
         self.assertEqual(len(cases), 3)
+        ids = {int(k) for k in cases}
+        for key, case in cases.items():
+            rid = int(key)
+            for kind in ("positive", "negative"):
+                for log in case[kind]:
+                    with self.subTest(rule=rid, kind=kind, log=log):
+                        fired = engine.fired(log) & ids
+                        if kind == "positive":
+                            self.assertEqual(fired, {rid})
+                        else:
+                            self.assertNotIn(rid, fired)
+                            other = {
+                                c["key"]: int(k)
+                                for k, c in cases.items()
+                            }
+                            try:
+                                event = json.loads(log)
+                            except json.JSONDecodeError:
+                                event = {}
+                            expected = set()
+                            if isinstance(event, dict) and event.get("rule_id") in other:
+                                if not event.get("metadata", {}).get("baselined", False):
+                                    expected.add(other[event["rule_id"]])
+                            self.assertEqual(fired, expected)
+
+
+class TestAgentBehaviorCacheFindings(unittest.TestCase):
+    def test_agent_behavior_cache_findings(self):
+        engine = Engine(vp.validate_rules())
+        cases = json.loads((ROOT / "tests" / "fixtures" / "agent_behavior_cache_findings.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 28)
         ids = {int(k) for k in cases}
         for key, case in cases.items():
             rid = int(key)
