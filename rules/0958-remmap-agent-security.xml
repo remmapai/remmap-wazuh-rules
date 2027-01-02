@@ -1,7 +1,11 @@
 <group name="remmap,ai_agent,mcp,agent_security,">
   <rule id="100700" level="0">
-    <regex type="pcre2">^(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges)\b|"scanner"\s*:\s*\{\s*"vendor"\s*:\s*"RemMap"|RemMap::Agent_(?:TRC|RTM)[0-9]{3}_[A-Za-z0-9_]*|"schema"[ \t]*:[ \t]*"remmap[.]middleware[.]audit[.]v1"|RemMap::Agent_(?:AGP|MW)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MEM|GRD|NHI|PAY)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:PBH)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MCP|MDL)[0-9]{3}_|RemMap::Agent_(?:(?:GWY|PLG)[0-9]{3}|CVE_2026_)[A-Za-z0-9_]*|"(?:checkpoint_policy|tool_approval)"\s*:|"process"\s*:\s*\{[^{}]*"command_line"\s*:\s*"[^"]{0,4096}?(?:allow_dangerous_deserialization=True|JsonPlusSerializer|--permission-mode|VLLM_ALLOW_RUNTIME_LORA_UPDATING|VLLM_SERVER_DEV_MODE|VLLM_ALLOW_INSECURE_SERIALIZATION|trust-request-chat-template|trust_request_chat_template)))|^(?!.*"baselined"\s*:\s*true)(?=.*(?:"mode"[ \t]*:[ \t]*"regression"|RemMap::Agent_(?:REG001|CVE_2026_(?:163973|163756|163791))_[A-Za-z0-9_]*))</regex>
+    <regex type="pcre2">^(?![{][ \t\r\n]*"version"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"mode"[ \t\r\n]*:[ \t\r\n]*"regression",[ \t\r\n]*"source"[ \t\r\n]*:[ \t\r\n]*"(?:saved-originals|replacement-recordings)",)(?!.*"baselined"\s*:\s*true)(?=.*(?:https://remmap\.com/tools#rule-|"vendor_name"\s*:\s*"RemMap"|"scanner_vendor"\s*:\s*"RemMap"|"event"\s*:\s*\{[^{}]*"module"\s*:\s*"remmap(?:\.watch)?"|RemMap::(?:MCP_Launch_Credentials|MCP_Remote_Browser_Control|MCP_Lethal_Trifecta|A2A_Email_Agent_Risk|A2A_Unverified_Agent_Identity|A2A_Review_Subagent_Privileges)\b|"scanner"\s*:\s*\{\s*"vendor"\s*:\s*"RemMap"|RemMap::Agent_(?:TRC|RTM)[0-9]{3}_[A-Za-z0-9_]*|"schema"[ \t]*:[ \t]*"remmap[.]middleware[.]audit[.]v1"|RemMap::Agent_(?:AGP|MW)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MEM|GRD|NHI|PAY)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:PBH)[0-9]{3}_[A-Za-z0-9_]*|RemMap::Agent_(?:MCP|MDL)[0-9]{3}_|RemMap::Agent_(?:(?:GWY|PLG)[0-9]{3}|CVE_2026_)[A-Za-z0-9_]*|"(?:checkpoint_policy|tool_approval)"\s*:|"process"\s*:\s*\{[^{}]*"command_line"\s*:\s*"[^"]{0,4096}?(?:allow_dangerous_deserialization=True|JsonPlusSerializer|--permission-mode|VLLM_ALLOW_RUNTIME_LORA_UPDATING|VLLM_SERVER_DEV_MODE|VLLM_ALLOW_INSECURE_SERIALIZATION|trust-request-chat-template|trust_request_chat_template)))|^(?![{][ \t\r\n]*"version"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"mode"[ \t\r\n]*:[ \t\r\n]*"regression",[ \t\r\n]*"source"[ \t\r\n]*:[ \t\r\n]*"(?:saved-originals|replacement-recordings)",)(?!.*"baselined"\s*:\s*true)(?=.*(?:"mode"[ \t]*:[ \t]*"regression"|RemMap::Agent_(?:REG001|CVE_2026_(?:163973|163756|163791))_[A-Za-z0-9_]*))</regex>
     <description>RemMap: Agent security finding or corresponding Zeek notice received.</description>
+  </rule>
+  <rule id="100820" level="0">
+    <regex type="pcre2">^(?!.*"baselined"\s*:\s*true)(?=[{][ \t\r\n]*"version"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"mode"[ \t\r\n]*:[ \t\r\n]*"regression",[ \t\r\n]*"source"[ \t\r\n]*:[ \t\r\n]*"(?:saved-originals|replacement-recordings)",)</regex>
+    <description>RemMap: Agent security regression report received.</description>
   </rule>
   <rule id="100701" level="10">
     <if_sid>100700</if_sid>
@@ -880,7 +884,7 @@
     <group>mitre_atlas_aml_t0086,</group>
   </rule>
   <rule id="100816" level="10">
-    <if_sid>100700</if_sid>
+    <if_sid>100700,100820</if_sid>
     <regex type="pcre2">(^(?=.*^[{][ \t\r\n]*"version"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"mode"[ \t\r\n]*:[ \t\r\n]*"regression",[ \t\r\n]*"source"[ \t\r\n]*:[ \t\r\n]*"(saved-originals|replacement-recordings)",[ \t\r\n]*"gate"[ \t\r\n]*:[ \t\r\n]*"fail",[ \t\r\n]*"exit_code"[ \t\r\n]*:[ \t\r\n]*1,[ \t\r\n]*"failed_checks"[ \t\r\n]*:[ \t\r\n]*\[[^]]*"failed-cases"[^]]*\]))|(?:^|[\t"])RemMap::Agent_REG001_AgentSecurityEvaluationFailed(?:$|[\t"])</regex>
     <description>RemMap: Agent Security Evaluation Gate Failed (REG001).</description>
     <mitre><id>T1698</id></mitre>

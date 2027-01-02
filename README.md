@@ -10,7 +10,7 @@ High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a *
 
 **Current totals:** 200 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100819`)
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100820`)
 
 Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
 
@@ -38,7 +38,7 @@ Rule ID ranges:
 | `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
 | `100660`–`100671` | Network infrastructure syslog | 12 |
 | `100680`–`100685` | Kubernetes audit | 6 |
-| `100700`–`100819` | Agent security findings, threat-feed tool calls, and AOF activity | 114 |
+| `100700`–`100820` | Agent security findings, threat-feed tool calls, and AOF activity | 115 |
 
 Additional rules in `rules/0958-remmap-agent-security.xml` cover MCP001, MCP032, MCP033, and A2A025–A2A029 findings from RemMap JSONL, OCSF, ECS, and normalized SARIF events, corresponding RemMap Zeek notices, risky MCP tool calls described by CVE-2026-162819 and CVE-2026-162835, ARTEX-family User-Agents, and Zeek agentic offensive framework notices.
 
@@ -363,7 +363,7 @@ Forward individual findings as JSONL, OCSF, or ECS, one event per line, from `re
 
 The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded. RTM011-RTM015 also match OCSF audit events emitted by RemMap middleware. Wazuh and Zeek additionally inspect the nested findings in `remmap.middleware.audit.v1` JSON audit events.
 
-For regression reports, run `remmap regression run regression.json --format json` and convert each report to a single JSON line before forwarding it. For example: `jq -c . regression-report.json`. Preserve the original field order for Wazuh and Zeek. The regression detection alerts when the gate fails because of security findings that are not tolerated by a baseline.
+For regression reports, run `remmap regression run regression.json --format json` and convert each report to a single JSON line before forwarding it. For example: `jq -c . regression-report.json`. Preserve the original field order for Wazuh and Zeek. The regression detection alerts when the gate fails because of security findings that are not tolerated by a baseline. Rule 100820 groups these reports, and rule 100816 raises the alert for failed security evaluations. Passing reports, including those with tolerated findings, do not raise alerts for their nested findings.
 
 Advisory detections match RemMap MCP030 findings produced from the threat feed and software inventory events with `event.kind` set to `state`. Inventory matching checks stable major.minor.patch versions. RemMap's advisory scan matches package names; verify the installed version before acting on an MCP030 finding.
 

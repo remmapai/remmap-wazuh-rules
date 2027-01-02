@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Routed agent security regression reports through rule 100820 so Wazuh alerts on failed evaluation gates and does not alert on nested findings in passing reports with tolerated failures.
+
 ### Added
 
 - Added detections for agent session chains and untrusted content (RTM011-RTM015, TRC038-TRC042), failed agent security evaluation gates, and AI advisories (CVE-2026-163973, CVE-2026-163756, CVE-2026-163791), with MITRE mappings and positive and negative fixtures.

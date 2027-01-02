@@ -132,15 +132,15 @@ class TestWazuhAndMispPack(unittest.TestCase):
             vp.parse_fragment(path)
 
     def test_rule_count_and_id_bounds(self) -> None:
-        self.assertEqual(len(self.rules), 208)
+        self.assertEqual(len(self.rules), 209)
         baseline = [rid for rid in self.rules if rid <= 100599]
         expanded = [rid for rid in self.rules if rid >= 100600]
         self.assertEqual(len(baseline), 36)
-        self.assertEqual(len(expanded), 172)
+        self.assertEqual(len(expanded), 173)
         for rid in baseline:
             self.assertGreaterEqual(rid, 100500)
         for rid in expanded:
-            self.assertLessEqual(rid, 100819)
+            self.assertLessEqual(rid, 100820)
             self.assertGreaterEqual(rid, 100600)
 
     def test_wazuh_regex_size_limit(self) -> None:
@@ -481,6 +481,49 @@ class TestSessionContentFindings(unittest.TestCase):
                     with self.subTest(rule=rid, kind=kind, log=log):
                         fired = engine.fired(log) & ids
                         self.assertEqual(fired, {rid} if kind == "positive" else set())
+
+
+class TestEvaluationReportRouting(unittest.TestCase):
+    def test_evaluation_reports_use_report_gate(self):
+        rules = vp.validate_rules()
+        engine = Engine(rules)
+        fixtures = json.loads(FIXTURES.read_text(encoding="utf-8"))
+        reports = 0
+        for kind in ("positive", "negative"):
+            for case in fixtures[kind]:
+                try:
+                    report = json.loads(case["log"])
+                except json.JSONDecodeError:
+                    continue
+                if not isinstance(report, dict) or report.get("mode") != "regression":
+                    continue
+                if report.get("source") not in ("saved-originals", "replacement-recordings"):
+                    continue
+                reports += 1
+                with self.subTest(name=case["name"]):
+                    fired = engine.fired(case["log"])
+                    self.assertIn(100820, fired)
+                    self.assertNotIn(100700, fired)
+                    alerts = {rid for rid in fired if rules[rid]["level"] > 0}
+                    failed = (
+                        report.get("gate") == "fail"
+                        and report.get("exit_code") == 1
+                        and "failed-cases" in report.get("failed_checks", [])
+                    )
+                    self.assertEqual(alerts, {100816} if failed else set())
+                    for finding in report.get("findings", []):
+                        individual = engine.fired(json.dumps(finding, separators=(",", ":")))
+                        self.assertIn(100700, individual)
+                        self.assertNotIn(100820, individual)
+                        expected = {
+                            "RTM006": 100761,
+                            "RTM007": 100762,
+                            "RTM008": 100763,
+                            "RTM009": 100764,
+                            "RTM010": 100765,
+                        }[finding["rule_id"]]
+                        self.assertIn(expected, individual)
+        self.assertGreaterEqual(reports, 6)
 
 
 if __name__ == "__main__":
