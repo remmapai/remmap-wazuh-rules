@@ -91,9 +91,9 @@ sudo systemctl restart wazuh-manager
 
 Copy `misp/remmap-ai-security-galaxy.json` to `app/files/misp-galaxy/galaxies/` and `misp/remmap-ai-security-cluster.json` to `app/files/misp-galaxy/clusters/`, then run MISP's galaxy update command.
 
-## Using with flagship remmap 0.25.0
+## Using with flagship remmap 0.28.4
 
-Flagship [remmap](https://github.com/remmapai/remmap) v0.25.0 provides 909 built-in rules across 11 modules. It covers AI security and AI optimization, including Deterministic Workload Offloading (`remmap optimize`), and can sync live rulepacks with `remmap rules sync`. Findings are written natively as SARIF 2.1.0, OCSF 1.3.0, ECS, CEF, and LEEF, plus JSONL.
+Flagship [remmap](https://github.com/remmapai/remmap) v0.28.4 provides 942 built-in rules across 11 modules. It covers AI security and AI optimization, including Deterministic Workload Offloading (`remmap optimize`), and can sync live rulepacks with `remmap rules sync`. Findings are written natively as SARIF 2.1.0, OCSF 1.3.0, ECS, CEF, and LEEF, plus JSONL.
 
 ```bash
 # Local-only Wazuh agent localfile configuration for remmap JSONL events
