@@ -8,9 +8,9 @@ High-signal, zero-padding **Wazuh SIEM custom rules & decoders** paired with a *
 
 **v0.2.0 totals:** 90 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-**Current totals:** 186 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
+**Current totals:** 200 Wazuh rules, 12 decoders, 25 MISP Galaxy clusters.
 
-### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100805`)
+### Wazuh Custom Rules (`rules/`, Custom IDs `100500`–`100819`)
 
 Baseline rules from v0.1.0 (`100500`–`100567`, 36 rules):
 
@@ -38,7 +38,7 @@ Rule ID ranges:
 | `100630`–`100647` | Cloud IAM escalation & persistence | 14 |
 | `100660`–`100671` | Network infrastructure syslog | 12 |
 | `100680`–`100685` | Kubernetes audit | 6 |
-| `100700`–`100805` | Agent security findings, threat-feed tool calls, and AOF activity | 100 |
+| `100700`–`100819` | Agent security findings, threat-feed tool calls, and AOF activity | 114 |
 
 Additional rules in `rules/0958-remmap-agent-security.xml` cover MCP001, MCP032, MCP033, and A2A025–A2A029 findings from RemMap JSONL, OCSF, ECS, and normalized SARIF events, corresponding RemMap Zeek notices, risky MCP tool calls described by CVE-2026-162819 and CVE-2026-162835, ARTEX-family User-Agents, and Zeek agentic offensive framework notices.
 
@@ -340,9 +340,38 @@ The detections also match the corresponding Splunk and Elastic SARIF ingestion e
 
 Examples are in `tests/fixtures/cost_anomaly_findings.json`.
 
+## Agent Session Chains and Untrusted Content
+
+| Detection | Source | Zeek notice | Wazuh rule |
+| --- | --- | --- | --- |
+| Instruction Override in Tool or Retrieved Content | [RTM011](https://github.com/remmapai/remmap/blob/main/docs/UNTRUSTED-CONTENT.md) | `RemMap::Agent_RTM011_UntrustedContentInstructionOverride` | `100806` |
+| Concealed Directive in Tool or Retrieved Content | [RTM012](https://github.com/remmapai/remmap/blob/main/docs/UNTRUSTED-CONTENT.md) | `RemMap::Agent_RTM012_UntrustedContentConcealedDirective` | `100807` |
+| Unsafe Action Directed by Tool or Retrieved Content | [RTM013](https://github.com/remmapai/remmap/blob/main/docs/UNTRUSTED-CONTENT.md) | `RemMap::Agent_RTM013_UntrustedContentUnsafeAction` | `100808` |
+| Directive Split Across Untrusted Content Fragments | [RTM014](https://github.com/remmapai/remmap/blob/main/docs/UNTRUSTED-CONTENT.md) | `RemMap::Agent_RTM014_UntrustedContentSplitDirective` | `100809` |
+| Untrusted Content Inspection Incomplete | [RTM015](https://github.com/remmapai/remmap/blob/main/docs/UNTRUSTED-CONTENT.md) | `RemMap::Agent_RTM015_UntrustedContentIncompleteInspection` | `100810` |
+| Untrusted Content Precedes Private Data Exfiltration | [TRC038](https://github.com/remmapai/remmap/blob/main/docs/SESSION-CHAINS.md) | `RemMap::Agent_TRC038_SessionUntrustedPrivateExfiltration` | `100811` |
+| Private Data Exfiltrated Through Intermediate Steps | [TRC039](https://github.com/remmapai/remmap/blob/main/docs/SESSION-CHAINS.md) | `RemMap::Agent_TRC039_SessionIndirectPrivateExfiltration` | `100812` |
+| Prompt Injection Leads to Privilege Escalation | [TRC040](https://github.com/remmapai/remmap/blob/main/docs/SESSION-CHAINS.md) | `RemMap::Agent_TRC040_SessionInjectionPrivilegeEscalation` | `100813` |
+| Authorization Denial Followed by Elevated Access | [TRC041](https://github.com/remmapai/remmap/blob/main/docs/SESSION-CHAINS.md) | `RemMap::Agent_TRC041_SessionDenialElevatedAccess` | `100814` |
+| Private Data Exfiltrated After Agent Handoff | [TRC042](https://github.com/remmapai/remmap/blob/main/docs/SESSION-CHAINS.md) | `RemMap::Agent_TRC042_SessionHandoffPrivateExfiltration` | `100815` |
+| Agent Security Evaluation Gate Failed | [REG001](https://github.com/remmapai/remmap/blob/main/docs/REGRESSION-SUITES.md) | `RemMap::Agent_REG001_AgentSecurityEvaluationFailed` | `100816` |
+| Vulnerable Data-Analysis-Agent MCP Server Registration | [CVE-2026-163973](https://nvd.nist.gov/vuln/detail/CVE-2026-163973) | `RemMap::Agent_CVE_2026_163973_DataAnalysisAgentUnauthenticatedMcp` | `100817` |
+| Vulnerable dsh-rewind-plugin Symlink Restore | [CVE-2026-163756](https://nvd.nist.gov/vuln/detail/CVE-2026-163756) | `RemMap::Agent_CVE_2026_163756_DshRewindPluginSymlinkWrite` | `100818` |
+| Vulnerable mcp-sqlalchemy Read-Only Query Check | [CVE-2026-163791](https://nvd.nist.gov/vuln/detail/CVE-2026-163791) | `RemMap::Agent_CVE_2026_163791_McpSqlalchemyReadOnlyBypass` | `100819` |
+
+Forward individual findings as JSONL, OCSF, or ECS, one event per line, from `remmap scan . --modules session-chains --format jsonl` or `remmap scan . --modules untrusted-content --format jsonl`.
+
+The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded. RTM011-RTM015 also match OCSF audit events emitted by RemMap middleware. Wazuh and Zeek additionally inspect the nested findings in `remmap.middleware.audit.v1` JSON audit events.
+
+For regression reports, run `remmap regression run regression.json --format json` and convert each report to a single JSON line before forwarding it. For example: `jq -c . regression-report.json`. Preserve the original field order for Wazuh and Zeek. The regression detection alerts when the gate fails because of security findings that are not tolerated by a baseline.
+
+Advisory detections match RemMap MCP030 findings produced from the threat feed and software inventory events with `event.kind` set to `state`. Inventory matching checks stable major.minor.patch versions. RemMap's advisory scan matches package names; verify the installed version before acting on an MCP030 finding.
+
+Examples are in `tests/fixtures/session_content_findings.json`.
+
 ## MITRE ATLAS and ATT&CK
 
-117 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+131 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 Wazuh rules retain ATT&CK IDs in `<mitre>` and add alert groups such as `mitre_atlas_aml_t0051_001`.
 
